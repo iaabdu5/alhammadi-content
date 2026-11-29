@@ -624,3 +624,65 @@ def globe(cx,cy,r=150):
 def speech_bubble(x,y,w,h,tail='left'):
     t=f'M{x+60} {y+h} l-10 46 l52 -46' if tail=='left' else f'M{x+w-110} {y+h} l58 46 l-6 -46'
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="#fff"/><path d="{t}" fill="#fff"/><path d="M{x+18} {y+h-1.5} L{x+w-18} {y+h-1.5}" stroke="#fff" stroke-width="3"/>'+f'<path d="{t}"/>'
+
+# ---- added 29 Nov 2026 ----
+def umbrella(x,y,h=150,r=80):
+    # beach parasol with scalloped canopy
+    out=f'<path d="M{x} {y} L{x} {y-h}"/>'
+    out+=f'<path d="M{x-r} {y-h+28} Q{x} {y-h-50} {x+r} {y-h+28}"/>'
+    d=f'M{x-r} {y-h+28}'
+    for i in range(4): d+=f' q{r/4} 14 {r/2} 0'
+    out+=f'<path d="{d}"/><path d="M{x} {y-h-11} L{x} {y-h+28} M{x} {y-h-11} Q{x-r*0.45} {y-h-4} {x-r*0.5} {y-h+28} M{x} {y-h-11} Q{x+r*0.45} {y-h-4} {x+r*0.5} {y-h+28}" stroke="{L}" stroke-width="1.3"/>'
+    return out
+
+def lounger(x,y,s=1):
+    return f'<path d="M{x} {y} L{x+8*s} {y-20*s} L{x+90*s} {y-20*s} L{x+124*s} {y-58*s} M{x+86*s} {y-20*s} L{x+96*s} {y} M{x+18*s} {y-20*s} L{x+12*s} {y}"/>'
+
+def grass(x,y,s=1):
+    return f'<path d="M{x} {y} q{-6*s} {-24*s} {-18*s} {-34*s} M{x} {y} q{2*s} {-30*s} {-2*s} {-46*s} M{x} {y} q{8*s} {-22*s} {20*s} {-30*s}" stroke="{L}" stroke-width="1.4"/>'
+
+def saadiyat_beach_scene(w=1080,h=560):
+    # Saadiyat beach: low-rise beachfront residences + dunes + parasols + calm sea
+    b=h-200
+    body=DEFS+sun(w*0.72,b-170,200)
+    body+=midrise(110,b,160,170,4)+midrise(290,b,120,130,3)+villa(470,b,0.9)
+    body+=palm(80,b,130,1)+palm(450,b,120,-1)+palm(700,b,150,1)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/>'
+    body+=f'<path d="M20 {b+40} Q{w*0.3} {b+20} {w*0.55} {b+44} T{w-20} {b+36}" stroke="{L}" stroke-width="1.5"/>'
+    body+=grass(60,b+34)+grass(130,b+30,0.8)+grass(980,b+36,0.9)
+    body+=umbrella(640,b+80,130,70)+lounger(670,b+80,0.8)+umbrella(860,b+86,120,62)+lounger(880,b+86,0.7)
+    body+=water(b+110,w,4,16)
+    return _svg(w,h,body)
+
+def doc(x,y,w=220,h=290,fold=46,lines=5,seal=False,rot=0):
+    # paper document with folded corner, text lines, optional round seal
+    cx,cy=x+w/2,y+h/2
+    out=f'<g transform="rotate({rot} {cx} {cy})"><path d="M{x} {y} L{x+w-fold} {y} L{x+w} {y+fold} L{x+w} {y+h} L{x} {y+h} Z" fill="#fff"/><path d="M{x+w-fold} {y} L{x+w-fold} {y+fold} L{x+w} {y+fold}"/>'
+    for k in range(lines):
+        yy=y+fold+20+k*28
+        if yy>y+h-30: break
+        out+=f'<path d="M{x+26} {yy} L{x+w-(60 if k%2 else 30)} {yy}" stroke="{L}" stroke-width="1.5"/>'
+    if seal:
+        out+=f'<circle cx="{x+w-56}" cy="{y+h-56}" r="30"/><circle cx="{x+w-56}" cy="{y+h-56}" r="20" stroke="{L}" stroke-width="1.2"/><path d="M{x+w-66} {y+h-56} l7 8 l13 -16"/>'
+    return out+'</g>'
+
+def doc_stack(w=620,h=520):
+    body=DEFS
+    body+=doc(70,110,230,300,46,6,False,-12)+doc(330,90,230,300,46,6,False,10)+doc(190,70,250,330,50,7,True,0)
+    body+=f'<path d="M60 {h-60} L{w-60} {h-60}" stroke="{L}" stroke-width="1.4"/>'
+    return _svg(w,h,body)
+
+def envelope(x,y,w=760,h=480):
+    # open envelope with a letter sliding out
+    out=f'<rect x="{x+60}" y="{y-150}" width="{w-120}" height="{h}" fill="#fff"/>'
+    for k in range(4): out+=f'<path d="M{x+110} {y-90+k*34} L{x+w-(150 if k%2 else 110)} {y-90+k*34}" stroke="{L}" stroke-width="1.5"/>'
+    out+=f'<path d="M{x} {y} L{x} {y+h} L{x+w} {y+h} L{x+w} {y} L{x+w/2} {y+h*0.55} Z" fill="#fff"/>'
+    out+=f'<path d="M{x} {y+h} L{x+w*0.4} {y+h*0.45} M{x+w} {y+h} L{x+w*0.6} {y+h*0.45}" stroke="{L}" stroke-width="1.5"/>'
+    out+=f'<path d="M{x} {y} L{x+w/2} {y-h*0.42} L{x+w} {y}" stroke="{L}" stroke-width="1.5"/>'
+    return out
+
+def arrow_up(x0,y0,x1,y1):
+    # rising zig-zag trend line with arrow head
+    mx=(x0+x1)/2
+    d=f'M{x0} {y0} L{x0+(x1-x0)*0.3} {y0-(y0-y1)*0.35} L{x0+(x1-x0)*0.48} {y0-(y0-y1)*0.22} L{x0+(x1-x0)*0.75} {y0-(y0-y1)*0.7} L{x1} {y1}'
+    return f'<path d="{d}" stroke-width="3"/><path d="M{x1-34} {y1+4} L{x1} {y1} L{x1-6} {y1+34}" stroke-width="3"/>'
