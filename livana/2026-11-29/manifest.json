@@ -1,0 +1,56 @@
+{
+ "date": "2026-11-29",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/story-1-saadiyat-morning.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/story-2-word-noc.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/listings/post-02-parkview-1br.jpg",
+    "caption": "شقة للبيع في بارك فيو، جزيرة السعديات 🏡\n• غرفة وصالة\n• المساحة: 1,013 قدم مربع\n• الحالة: جاهز للسكن\n• السعر: 1,600,000 درهم\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nApartment for sale at Park View, Saadiyat Island\n• 1 Bedroom\n• Size: 1,013 sq ft\n• Status: Ready\n• Price: AED 1,600,000\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #السعديات #Saadiyat #للبيع #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/listings/story-02-parkview-1br.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/story-4-didyouknow.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/story-5-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/post-a3.jpg"
+    ],
+    "caption": "شقة جاهزة؟ اطلب هالأوراق الخمس قبل ما توقّع 📑\n1. سند الملكية: تأكد إن الاسم يطابق هوية البائع.\n2. شهادة عدم ممانعة (NOC) من المطوّر: تثبت إن رسوم الخدمات مسددة وتسمح بالنقل.\n3. خطاب المديونية أو براءة الذمة: لو الشقة مرهونة للبنك.\n4. عقد الإيجار الحالي: لو فيها مستأجر، اعرف متى ينتهي عقده.\n5. هوية البائع أو وكالة رسمية: إذا اللي يبيع وكيل.\nاحفظ البوست، وإذا تبي أحد يمشي معك من العرض لين المفاتيح، راسلنا.\n\nBuying a ready (resale) apartment in Abu Dhabi? Ask to see these 5 documents before you sign: the title deed (name matches the seller's ID), the developer NOC (service charges cleared), the bank liability/clearance letter if the unit is mortgaged, the current tenancy contract if it's leased, and the seller's ID or a valid power of attorney. DM us and we'll guide you from offer to keys.\n\nالمصدر / Source: General guidance by Livana, not legal or financial advice. Confirm the latest requirements with ADREC / your developer.\n\n#عقارات_أبوظبي #أبوظبي #شراء_عقار #نصائح_عقارية #AbuDhabiRealEstate #AbuDhabi #ReadyHomes #PropertyTips #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/story-6-teaser-a.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "post-b1": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/893c714297090544d97d281985b537d4fd7a29e3/livana/2026-11-29/post-b1-backup.jpg",
+  "note": "3 questions for the seller, single image, not scheduled"
+ }
+}
