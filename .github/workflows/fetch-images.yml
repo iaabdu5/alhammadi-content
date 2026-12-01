@@ -1,0 +1,26 @@
+name: fetch-images
+on:
+  push:
+    paths: ['livana/_fetch/list.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p livana/_fetch/img
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sL -m 60 -o "livana/_fetch/img/$name" "$url"
+            file "livana/_fetch/img/$name"
+          done < livana/_fetch/list.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add livana/_fetch/img
+          git commit -m "fetched images [skip ci]" || echo nothing
+          git pull --rebase && git push
