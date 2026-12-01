@@ -15,10 +15,7 @@ jobs:
           mkdir -p livana/_fetch/img
           while read -r name url; do
             [ -z "$name" ] && continue
-            UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-            img=$(curl -sL -A "$UA" -m 60 "$url" | grep -o 'https://images.unsplash.com/photo-[^"?& ]*' | head -1)
-            echo "$name -> $img"
-            [ -n "$img" ] && curl -sL -A "$UA" -m 60 -o "livana/_fetch/img/$name" "$img?w=2000&q=85&fm=jpg"
+            curl -sL -m 60 -o "livana/_fetch/img/$name" "$url"
             file "livana/_fetch/img/$name"
           done < livana/_fetch/list.txt
       - name: Commit

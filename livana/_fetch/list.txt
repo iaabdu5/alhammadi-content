@@ -1,7 +1,6 @@
-mosque_reflection.jpg https://unsplash.com/photos/kZ1zThg6G40
-mosque_arches.jpg https://unsplash.com/photos/LiGnI_CfsZE
-mosque_purple.jpg https://unsplash.com/photos/0tqo107SNyE
-flag_closeup.jpg https://unsplash.com/photos/uMFajVnZ7GY
-flag_palm.jpg https://unsplash.com/photos/Pzmzj7Sxi1k
-corniche_night.jpg https://unsplash.com/photos/S5SQzWdUhoE
-mosque_marble.jpg https://unsplash.com/photos/nGE6oEBeUjE
+mosque_reflection.jpg https://images.unsplash.com/photo-1512632578888-169bbbc64f33?fm=jpg&q=85&w=2400
+mosque_arches.jpg https://images.unsplash.com/photo-1769428197774-2dfdffe4a723?fm=jpg&q=85&w=2400
+mosque_purple.jpg https://images.unsplash.com/photo-1569924259088-6b21697907e5?fm=jpg&q=85&w=2400
+flag_closeup.jpg https://images.unsplash.com/photo-1676970133027-f763acd59749?fm=jpg&q=85&w=2400
+flag_palm.jpg https://images.unsplash.com/photo-1713668834451-d47330647707?fm=jpg&q=85&w=2400
+corniche_night.jpg https://images.unsplash.com/photo-1624317937315-0ced8736c9e9?fm=jpg&q=85&w=2400
