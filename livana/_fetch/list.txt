@@ -1,7 +1,7 @@
-mosque_reflection.jpg https://unsplash.com/photos/kZ1zThg6G40/download?force=true&w=2000
-mosque_arches.jpg https://unsplash.com/photos/LiGnI_CfsZE/download?force=true&w=2000
-mosque_purple.jpg https://unsplash.com/photos/0tqo107SNyE/download?force=true&w=2000
-flag_closeup.jpg https://unsplash.com/photos/uMFajVnZ7GY/download?force=true&w=2000
-flag_palm.jpg https://unsplash.com/photos/Pzmzj7Sxi1k/download?force=true&w=2000
-corniche_night.jpg https://unsplash.com/photos/S5SQzWdUhoE/download?force=true&w=2000
-mosque_marble.jpg https://unsplash.com/photos/nGE6oEBeUjE/download?force=true&w=2000
+mosque_reflection.jpg https://unsplash.com/photos/kZ1zThg6G40
+mosque_arches.jpg https://unsplash.com/photos/LiGnI_CfsZE
+mosque_purple.jpg https://unsplash.com/photos/0tqo107SNyE
+flag_closeup.jpg https://unsplash.com/photos/uMFajVnZ7GY
+flag_palm.jpg https://unsplash.com/photos/Pzmzj7Sxi1k
+corniche_night.jpg https://unsplash.com/photos/S5SQzWdUhoE
+mosque_marble.jpg https://unsplash.com/photos/nGE6oEBeUjE
