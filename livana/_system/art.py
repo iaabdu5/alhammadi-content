@@ -686,3 +686,100 @@ def arrow_up(x0,y0,x1,y1):
     mx=(x0+x1)/2
     d=f'M{x0} {y0} L{x0+(x1-x0)*0.3} {y0-(y0-y1)*0.35} L{x0+(x1-x0)*0.48} {y0-(y0-y1)*0.22} L{x0+(x1-x0)*0.75} {y0-(y0-y1)*0.7} L{x1} {y1}'
     return f'<path d="{d}" stroke-width="3"/><path d="M{x1-34} {y1+4} L{x1} {y1} L{x1-6} {y1+34}" stroke-width="3"/>'
+
+# ---- added 3 Dec 2026 ----
+def yacht(x,y,s=1):
+    # small motor yacht, side view
+    out=f'<path d="M{x} {y} L{x+170*s} {y} Q{x+200*s} {y-6*s} {x+214*s} {y-26*s} L{x+10*s} {y-26*s} Z" fill="#fff"/>'
+    out+=f'<path d="M{x+40*s} {y-26*s} L{x+56*s} {y-50*s} L{x+150*s} {y-50*s} L{x+170*s} {y-26*s}"/>'
+    out+=f'<path d="M{x+66*s} {y-40*s} L{x+96*s} {y-40*s} M{x+108*s} {y-40*s} L{x+140*s} {y-40*s}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<path d="M{x+92*s} {y-50*s} L{x+92*s} {y-74*s} L{x+118*s} {y-50*s}" stroke="{L}" stroke-width="1.3"/>'
+    return out
+
+def lamp(x,y,h=120):
+    # promenade street lamp
+    return f'<path d="M{x} {y} L{x} {y-h} q0 -16 18 -16 L{x+30} {y-h-16}"/><path d="M{x+22} {y-h-16} l8 12 l8 -12" stroke="{L}" stroke-width="1.4"/><path d="M{x-10} {y} L{x+10} {y}"/>'
+
+def curve_block(x,y,w,h,floors=6):
+    # low-rise waterfront block with a curved roof (Al Raha Beach / Al Bandar feel)
+    out=f'<path d="M{x} {y} L{x} {y-h} Q{x+w/2} {y-h-40} {x+w} {y-h} L{x+w} {y}" fill="#fff"/>'
+    for k in range(1,floors):
+        yy=y-k*h/floors
+        out+=f'<path d="M{x} {yy} L{x+w} {yy}" stroke="{L}" stroke-width="1.1"/>'
+    for k in range(1,int(w/40)):
+        out+=f'<path d="M{x+k*40} {y} L{x+k*40} {y-h+6}" stroke="{L}" stroke-width="1"/>'
+    return out
+
+def pontoon(x0,x1,y,n=5):
+    out=f'<path d="M{x0} {y} L{x1} {y}"/>'
+    for i in range(n+1):
+        xx=x0+i*(x1-x0)/n
+        out+=f'<path d="M{xx} {y} L{xx} {y+22}" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def raha_marina_scene(w=1080,h=560):
+    # Al Raha Beach marina: curved low-rise waterfront blocks, promenade lamps, pontoon, yachts
+    b=h-210
+    body=DEFS+sun(w*0.22,b-230,190)
+    body+=curve_block(300,b,220,230,7)+curve_block(540,b,180,190,6)+curve_block(740,b,240,260,8)
+    body+=tower(140,b,70,300)+palm(90,b,120,1)+palm(1010,b,130,-1)
+    for xx in (330,560,780,960): body+=lamp(xx,b+40,90)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/><path d="M20 {b+40} L{w-20} {b+40}"/>'
+    body+=pontoon(180,760,b+100,8)
+    body+=yacht(220,b+150,0.9)+yacht(520,b+156,0.75)+dhow(820,b+150,0.7)
+    body+=water(b+170,w,3,14)
+    return _svg(w,h,body)
+
+def compass(cx,cy,r=220):
+    # compass rose: double ring, ticks, N/E/S/W star
+    out=f'<circle cx="{cx}" cy="{cy}" r="{r}"/><circle cx="{cx}" cy="{cy}" r="{r-18}" stroke="{L}" stroke-width="1.3"/>'
+    import math
+    for i in range(72):
+        a=math.radians(i*5); l=16 if i%18==0 else (10 if i%2==0 else 5)
+        out+=f'<path d="M{cx+(r-18)*math.sin(a):.1f} {cy-(r-18)*math.cos(a):.1f} L{cx+(r-18-l)*math.sin(a):.1f} {cy-(r-18-l)*math.cos(a):.1f}" stroke="{L}" stroke-width="1.2"/>'
+    k=r*0.72; m=r*0.13
+    for ang in (0,90,180,270):
+        a=math.radians(ang); p=math.radians(ang+90)
+        tx,ty=cx+k*math.sin(a),cy-k*math.cos(a)
+        lx,ly=cx+m*math.sin(p),cy-m*math.cos(p); rx,ry=cx-m*math.sin(p),cy+m*math.cos(p)
+        fill=G if ang==0 else '#fff'
+        out+=f'<path d="M{lx:.1f} {ly:.1f} L{tx:.1f} {ty:.1f} L{rx:.1f} {ry:.1f} Z" fill="{fill}"/>'
+    k2=r*0.45; m2=r*0.08
+    for ang in (45,135,225,315):
+        a=math.radians(ang); p=math.radians(ang+90)
+        tx,ty=cx+k2*math.sin(a),cy-k2*math.cos(a)
+        lx,ly=cx+m2*math.sin(p),cy-m2*math.cos(p); rx,ry=cx-m2*math.sin(p),cy+m2*math.cos(p)
+        out+=f'<path d="M{lx:.1f} {ly:.1f} L{tx:.1f} {ty:.1f} L{rx:.1f} {ry:.1f} Z" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<circle cx="{cx}" cy="{cy}" r="10" fill="#fff"/>'
+    return out
+
+def balance(cx,top,w=520,h=420):
+    # balance scale: post, beam, two hanging pans (left slightly lower)
+    out=f'<path d="M{cx} {top} L{cx} {top+h}"/><path d="M{cx-90} {top+h} L{cx+90} {top+h}"/><path d="M{cx-50} {top+h} Q{cx} {top+h-40} {cx+50} {top+h}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<circle cx="{cx}" cy="{top}" r="12"/><path d="M{cx-w/2} {top+24} L{cx+w/2} {top-4}"/>'
+    for px,py in ((cx-w/2,top+24),(cx+w/2,top-4)):
+        out+=f'<path d="M{px} {py} L{px-70} {py+150} M{px} {py} L{px+70} {py+150}" stroke="{L}" stroke-width="1.4"/><path d="M{px-90} {py+150} Q{px} {py+200} {px+90} {py+150} Z" fill="#fff"/>'
+    return out
+
+def stamp_frame(x,y,w,h,r=12):
+    # postage stamp: perforated edge made of half-circle bites
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>'
+    nx=int(w/(2.6*r)); ny=int(h/(2.6*r))
+    for i in range(nx+1):
+        xx=x+i*w/nx
+        out+=f'<circle cx="{xx}" cy="{y}" r="{r*0.6}" fill="#fff" stroke="#fff"/><circle cx="{xx}" cy="{y+h}" r="{r*0.6}" fill="#fff" stroke="#fff"/>'
+    for j in range(ny+1):
+        yy=y+j*h/ny
+        out+=f'<circle cx="{x}" cy="{yy}" r="{r*0.6}" fill="#fff" stroke="#fff"/><circle cx="{x+w}" cy="{yy}" r="{r*0.6}" fill="#fff" stroke="#fff"/>'
+    out+=f'<rect x="{x+28}" y="{y+28}" width="{w-56}" height="{h-56}" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def moon_sun(cx,cy,r=60,kind='sun'):
+    if kind=='sun':
+        import math
+        out=f'<circle cx="{cx}" cy="{cy}" r="{r*0.5}"/>'
+        for i in range(8):
+            a=math.radians(i*45)
+            out+=f'<path d="M{cx+r*0.68*math.cos(a):.1f} {cy+r*0.68*math.sin(a):.1f} L{cx+r*math.cos(a):.1f} {cy+r*math.sin(a):.1f}"/>'
+        return out
+    return f'<path d="M{cx+r*0.3} {cy-r*0.8} A{r*0.8} {r*0.8} 0 1 0 {cx+r*0.6} {cy+r*0.5} A{r*0.65} {r*0.65} 0 1 1 {cx+r*0.3} {cy-r*0.8} Z"/>'+star4(cx+r*0.9,cy-r*0.7,10)
