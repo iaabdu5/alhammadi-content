@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-04",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/story-1-jumuah.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/story-2-word-escrow.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/listings/post-06-manarat3-1br.jpg",
+    "caption": "شقة للبيع في منارات ليفنج 3، جزيرة السعديات 🏡\n• غرفة وصالة\n• المساحة: 758 قدم مربع\n• الحالة: على الخارطة\n• السعر: 1,850,000 درهم\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nApartment for sale at Manarat Living 3, Saadiyat Island\n• 1 Bedroom\n• Size: 758 sq ft\n• Status: Off-plan\n• Price: AED 1,850,000\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #السعديات #Saadiyat #للبيع #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/listings/story-06-manarat3-1br.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/story-4-saadiyat-spotlight.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/story-5-show-apartment-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/post-a3.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/post-a4.jpg"
+    ],
+    "caption": "صح ولا خطأ؟ 🤔 فلوسك في الأوف بلان، وين تروح بالضبط؟\nجاوب على الـ 3 أسئلة قبل ما تقلب السلايد، واكتب إجاباتك بالتعليقات 👇\n1. تقدر تحوّل دفعات الأوف بلان على أي حساب يعطيك إياه المطوّر ← خطأ: كل مشروع على الخارطة له حساب ضمان خاص فيه في بنك معتمد\n2. المطوّر يقدر يسحب من حساب الضمان من أول يوم ← خطأ: ما ينصرف شي قبل إنجاز 20% على الأقل من البناء، إلا بضمان بنكي يوافق عليه مركز أبوظبي العقاري\n3. فلوس حساب الضمان مخصصة للبناء، مو لسعر الأرض أو عمولة الوسيط ← صح\nتفكر في مشروع على الخارطة؟ راسلنا هنا أو واتساب +971 50 647 5663\n\nFriday quiz: true or false? Where does your off-plan money go in Abu Dhabi? Every off-plan project has its own escrow account at an approved bank; nothing can be withdrawn before 20% of construction unless backed by an approved bank guarantee; escrow funds can't pay for the land or broker commissions. Thinking about off-plan? DM us or WhatsApp +971 50 647 5663.\n\nSource: Abu Dhabi Law No. 3 of 2015 as amended by Law No. 2 of 2025; DMT Administrative Decision No. 24 of 2025 (Abu Dhabi Media Office, Mar 2026). General guidance only, not legal advice.\n\n#عقارات_أبوظبي #أبوظبي #أوف_بلان #AbuDhabiRealEstate #OffPlan #Escrow #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/story-6-teaser-a.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "post_b1": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/6d9f6a763f8939bd189c838ecfb6c3783264422b/livana/2026-12-04/post-b1-backup.jpg"
+ }
+}
