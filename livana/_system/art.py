@@ -783,3 +783,80 @@ def moon_sun(cx,cy,r=60,kind='sun'):
             out+=f'<path d="M{cx+r*0.68*math.cos(a):.1f} {cy+r*0.68*math.sin(a):.1f} L{cx+r*math.cos(a):.1f} {cy+r*math.sin(a):.1f}"/>'
         return out
     return f'<path d="M{cx+r*0.3} {cy-r*0.8} A{r*0.8} {r*0.8} 0 1 0 {cx+r*0.6} {cy+r*0.5} A{r*0.65} {r*0.65} 0 1 1 {cx+r*0.3} {cy-r*0.8} Z"/>'+star4(cx+r*0.9,cy-r*0.7,10)
+
+# ---- added 4 Dec 2026 ----
+def star8(cx,cy,r=40,fill='#fff'):
+    # Islamic 8-point star (two overlapping squares) with inner circle
+    import math
+    pts=lambda off:' '.join(f'{cx+r*math.cos(math.radians(a+off)):.1f},{cy+r*math.sin(math.radians(a+off)):.1f}' for a in (0,90,180,270))
+    return f'<polygon points="{pts(0)}" fill="{fill}"/><polygon points="{pts(45)}" fill="{fill}"/><circle cx="{cx}" cy="{cy}" r="{r*0.38}" stroke="{L}" stroke-width="1.4"/>'
+
+def ogee_arch(x,y,w,h,inner=26):
+    # pointed (ogee-tipped) mosque arch frame: outer + inner line, x,y = bottom-left
+    def p(o):
+        x0,x1=x+o,x+w-o; top=y-h+o*1.2; sh=y-h+w*0.55
+        return f'M{x0} {y} L{x0} {sh} Q{x0} {top+w*0.12} {(x0+x1)/2-14} {top+18} Q{(x0+x1)/2} {top+6} {(x0+x1)/2} {top-16} Q{(x0+x1)/2} {top+6} {(x0+x1)/2+14} {top+18} Q{x1} {top+w*0.12} {x1} {sh} L{x1} {y}'
+    return f'<path d="{p(0)}" fill="#fff"/><path d="{p(inner)}" stroke="{L}" stroke-width="1.5"/>'
+
+def vault(cx,cy,w=360,h=320):
+    # bank safe / escrow vault: box, door with dial + spoke handle, hinges, feet
+    import math
+    x,y=cx-w/2,cy-h/2
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff"/><rect x="{x+22}" y="{y+22}" width="{w-44}" height="{h-44}" rx="8" stroke="{L}" stroke-width="1.5"/>'
+    out+=f'<path d="M{x+30} {y+h} l0 18 l40 0 l0 -18 M{x+w-70} {y+h} l0 18 l40 0 l0 -18"/>'
+    out+=f'<rect x="{x+12}" y="{y+60}" width="14" height="40" rx="4" fill="#fff"/><rect x="{x+12}" y="{y+h-100}" width="14" height="40" rx="4" fill="#fff"/>'
+    r=min(w,h)*0.28; dx=cx+w*0.06
+    out+=f'<circle cx="{dx}" cy="{cy}" r="{r}"/><circle cx="{dx}" cy="{cy}" r="{r*0.72}" stroke="{L}" stroke-width="1.4"/>'
+    for i in range(24):
+        a=math.radians(i*15); l=10 if i%6==0 else 5
+        out+=f'<path d="M{dx+r*0.72*math.cos(a):.1f} {cy+r*0.72*math.sin(a):.1f} L{dx+(r*0.72-l)*math.cos(a):.1f} {cy+(r*0.72-l)*math.sin(a):.1f}" stroke="{L}" stroke-width="1.2"/>'
+    for i in range(3):
+        a=math.radians(i*120-90)
+        out+=f'<path d="M{dx} {cy} L{dx+r*1.25*math.cos(a):.1f} {cy+r*1.25*math.sin(a):.1f}" stroke-width="3"/><circle cx="{dx+r*1.25*math.cos(a):.1f}" cy="{cy+r*1.25*math.sin(a):.1f}" r="9" fill="#fff"/>'
+    out+=f'<circle cx="{dx}" cy="{cy}" r="16" fill="{G}"/>'
+    return out
+
+def escrow_scene(w=1080,h=560):
+    # protected off-plan money: vault + coin stacks on the left, dotted flow to a tower under construction with crane
+    b=h-90
+    body=sun(w*0.86,b-330,120)
+    body+=vault(300,b-170,330,300)+coins(90,b,4,40)+coins(520,b,3,36)
+    body+=f'<path d="M480 {b-250} C 600 {b-360}, 700 {b-360}, 770 {b-300}" stroke-dasharray="3 11"/><path d="M752 {b-316} L772 {b-298} L746 {b-290}"/>'
+    body+=frame_tower(720,b,170,330,4)+crane(900,b,420,240)
+    body+=f'<path d="M30 {b} L{w-30} {b}"/>'
+    body+=palm(640,b,110,1)
+    return _svg(w,h,body)
+
+def tick_circle(cx,cy,r=60,kind='tick',filled=False):
+    f=G if filled else '#fff'; s='#fff' if filled else G
+    mark=(f'<path d="M{cx-r*0.4} {cy+r*0.02} L{cx-r*0.1} {cy+r*0.32} L{cx+r*0.45} {cy-r*0.3}" stroke="{s}" stroke-width="5"/>' if kind=='tick'
+          else f'<path d="M{cx-r*0.32} {cy-r*0.32} L{cx+r*0.32} {cy+r*0.32} M{cx+r*0.32} {cy-r*0.32} L{cx-r*0.32} {cy+r*0.32}" stroke="{s}" stroke-width="5"/>')
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{f}"/>'+mark
+
+def tape_measure(x,y,h=900,w=90,marks=4):
+    # vertical measuring tape strip with cm ticks and a case at the top
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff"/>'
+    n=int(h/12)
+    for i in range(1,n):
+        l=w*0.5 if i%10==0 else (w*0.32 if i%5==0 else w*0.18)
+        out+=f'<path d="M{x} {y+i*12} L{x+l} {y+i*12}" stroke="{L if i%5 else G}" stroke-width="1.3"/>'
+    out+=f'<rect x="{x-40}" y="{y-150}" width="{w+80}" height="150" rx="40" fill="#fff"/><circle cx="{x+w/2}" cy="{y-75}" r="38" stroke="{L}" stroke-width="1.5"/><circle cx="{x+w/2}" cy="{y-75}" r="8" fill="{G}"/>'
+    return out
+
+def house_frame(x,y,w,h,roof=200):
+    # house outline: gable roof + walls (frame for a checklist), x,y = top-left of walls
+    return f'<path d="M{x-24} {y+10} L{x+w/2} {y-roof} L{x+w+24} {y+10}" stroke-width="2.5"/><path d="M{x} {y} L{x} {y+h} L{x+w} {y+h} L{x+w} {y}" fill="#fff"/><path d="M{x+w*0.74} {y-roof*0.52} L{x+w*0.74} {y-roof*0.86} L{x+w*0.84} {y-roof*0.86} L{x+w*0.84} {y-roof*0.36}"/>'
+
+def film_strip(x,y,w,h,n=3,hole=18):
+    # vertical film strip with sprocket holes and n frames; returns (svg, frame boxes)
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff"/>'
+    k=int(h/(hole*2.2))
+    for i in range(k):
+        yy=y+14+i*h/k
+        out+=f'<rect x="{x+16}" y="{yy}" width="{hole}" height="{hole*0.8}" rx="3" stroke="{L}" stroke-width="1.4"/><rect x="{x+w-16-hole}" y="{yy}" width="{hole}" height="{hole*0.8}" rx="3" stroke="{L}" stroke-width="1.4"/>'
+    boxes=[]; fh=(h-30-(n-1)*20)/n
+    for i in range(n):
+        bx,by,bw=x+60,y+15+i*(fh+20),w-120
+        out+=f'<rect x="{bx}" y="{by}" width="{bw}" height="{fh}" stroke="{L}" stroke-width="1.5"/>'
+        boxes.append((bx,by,bw,fh))
+    return out,boxes
