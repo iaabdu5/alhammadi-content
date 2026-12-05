@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-05",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/story-1-corniche-morning.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/story-2-word-townhouse.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/listings/post-07-aldeem-th.jpg",
+    "caption": "تاون هاوس للبيع في الديم تاون هاوس، الباهية 🏡\n• 4 غرف نوم\n• المساحة: 4,412 قدم مربع\n• الحالة: على الخارطة\n• السعر: 4,700,000 درهم\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nTownhouse for sale at Al Deem Townhouse, Al Bahia\n• 4 Bedrooms\n• Size: 4,412 sq ft\n• Status: Off-plan\n• Price: AED 4,700,000\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #الباهية #AlBahia #للبيع #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/listings/story-07-aldeem-th.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/story-4-adfw-75.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/story-5-townhouse-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/post-a3.jpg"
+    ],
+    "caption": "أسبوع أبوظبي المالي يرجع الإثنين 🗓️ من 7 إلى 10 ديسمبر في سوق أبوظبي العالمي (ADGM)\n• النسخة الخامسة: 75 فعالية على 8 مسارح\n• 4 أيام، كل يوم له محور: الاقتصاد والأسواق العالمية، الأصول والثروات، التقنية والابتكار، والتمويل المستدام\n• من الفعاليات الجديدة هالسنة: قمة أبوظبي للعقار\nتابعنا لأهم أخبار عقار أبوظبي، وأي سؤال عن السوق راسلنا هنا أو واتساب +971 50 647 5663\n\nThe week ahead: Abu Dhabi Finance Week returns 7–10 December, hosted by ADGM. The 5th edition brings 75 events across 8 stages over four themed days (global markets, asset management & wealth, AI & fintech, sustainable finance), with the new Abu Dhabi Real Estate Summit among this year's additions. Follow us for Abu Dhabi property news; DM or WhatsApp +971 50 647 5663.\n\nSource: Abu Dhabi Media Office / ADGM (ADFW 2026 programme). Programme as announced; details may change.\n\n#أبوظبي #عقارات_أبوظبي #أسبوع_أبوظبي_المالي #ADFW #ADGM #AbuDhabi #AbuDhabiRealEstate #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/story-6-teaser-a.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "post_b1": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c0ead0aea105cc85a6ec2c6285de406966566761/livana/2026-12-05/post-b1-backup.jpg"
+ }
+}
