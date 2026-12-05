@@ -860,3 +860,78 @@ def film_strip(x,y,w,h,n=3,hole=18):
         out+=f'<rect x="{bx}" y="{by}" width="{bw}" height="{fh}" stroke="{L}" stroke-width="1.5"/>'
         boxes.append((bx,by,bw,fh))
     return out,boxes
+
+# ---- added 5 Dec 2026 ----
+def podium(x,y,w=200,h=230):
+    # lectern with slanted top, front panel line, microphone on gooseneck
+    out=f'<path d="M{x} {y} L{x+w*0.1} {y-h} L{x+w*0.9} {y-h} L{x+w} {y} Z" fill="#fff"/>'
+    out+=f'<path d="M{x-10} {y-h} L{x+w+10} {y-h} L{x+w-6} {y-h-26} L{x+6} {y-h-26} Z" fill="#fff"/>'
+    out+=f'<path d="M{x+w*0.22} {y-h*0.7} L{x+w*0.78} {y-h*0.7}" stroke="{L}" stroke-width="1.4"/><circle cx="{x+w/2}" cy="{y-h*0.45}" r="{w*0.12}" stroke="{L}" stroke-width="1.4"/>'
+    mx=x+w*0.5
+    out+=f'<path d="M{mx} {y-h-26} q-6 -50 30 -70"/><rect x="{mx+24}" y="{y-h-118}" width="16" height="30" rx="8" fill="{G}" stroke="none" transform="rotate(30 {mx+32} {y-h-103})"/>'
+    return out
+
+def seats(x,y,cols=8,rows=3,gap=58):
+    # rows of audience chairs (seen from behind), back row smaller
+    out=''
+    for r in range(rows):
+        s=1-r*0.16; yy=y-r*50; g=gap*s; off=x+r*g*0.5
+        for c in range(cols-r):
+            cx=off+c*g
+            out+=f'<path d="M{cx} {yy} L{cx} {yy-34*s} Q{cx+g*0.35} {yy-46*s} {cx+g*0.7} {yy-34*s} L{cx+g*0.7} {yy}" stroke="{L if r else G}" stroke-width="{1.4 if r else 2}"/>'
+    return out
+
+def stage_scene(w=1080,h=560):
+    # conference stage: big screen with skyline line + rising chart, podium, audience rows in front
+    b=h-40
+    body=DEFS+sun(w*0.5,b-330,260)
+    sx,sy,sw,sh=250,40,580,300
+    body+=f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="8" fill="#fff"/><rect x="{sx+16}" y="{sy+16}" width="{sw-32}" height="{sh-32}" stroke="{L}" stroke-width="1.3"/>'
+    bl=sy+sh-40
+    body+=f'<path d="M{sx+50} {bl} L{sx+50} {bl-90} L{sx+90} {bl-90} L{sx+90} {bl} M{sx+110} {bl} L{sx+110} {bl-150} L{sx+150} {bl-160} L{sx+150} {bl} M{sx+170} {bl} L{sx+170} {bl-60} L{sx+220} {bl-60} L{sx+220} {bl}" stroke="{L}" stroke-width="1.5"/>'
+    body+=f'<path d="M{sx+260} {bl-30} L{sx+330} {bl-80} L{sx+390} {bl-60} L{sx+460} {bl-150} L{sx+520} {bl-200}" stroke-width="2.5"/><path d="M{sx+500} {bl-200} L{sx+522} {bl-202} L{sx+516} {bl-180}" stroke-width="2.5"/>'
+    body+=f'<path d="M{sx+sw/2-50} {sy+sh} L{sx+sw/2-70} {b-150} M{sx+sw/2+50} {sy+sh} L{sx+sw/2+70} {b-150}" stroke="{L}" stroke-width="1.3"/>'
+    body+=f'<path d="M60 {b-150} L{w-60} {b-150}"/><path d="M90 {b-130} L{w-90} {b-130}" stroke="{L}" stroke-width="1.3"/>'
+    body+=podium(780,b-150,150,170)
+    body+=f'<circle cx="170" cy="{b-200}" r="6" fill="{G}" stroke="none"/><path d="M170 {b-150} L170 {b-200} M140 {b-150} L170 {b-200} L200 {b-150}" stroke="{L}" stroke-width="1.4"/>'
+    body+=seats(150,b,13,3,62)
+    return _svg(w,h,body)
+
+def badge(cx,top,w=320,h=440,strap=260):
+    # event lanyard pass: strap V to a clip, card with hole, photo box and text lines (overlay text in HTML)
+    x=cx-w/2; y=top+strap
+    out=f'<path d="M{cx-150} {top} L{cx-14} {y-30} M{cx+150} {top} L{cx+14} {y-30}" stroke-width="7" stroke="{L}"/>'
+    out+=f'<rect x="{cx-24}" y="{y-40}" width="48" height="34" rx="6" fill="#fff"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#fff" stroke-width="2.5"/><rect x="{cx-36}" y="{y+22}" width="72" height="14" rx="7" stroke="{L}" stroke-width="1.5"/>'
+    out+=f'<path d="M{x} {y+h-80} L{x+w} {y+h-80}" stroke="{L}" stroke-width="1.4"/><rect x="{x}" y="{y+h-80}" width="{w}" height="80" rx="0" fill="{G}" stroke="none"/><path d="M{x} {y+h-80} L{x} {y+h-22} Q{x} {y+h} {x+22} {y+h} L{x+w-22} {y+h} Q{x+w} {y+h} {x+w} {y+h-22} L{x+w} {y+h-80}" fill="{G}" stroke="none"/>'
+    return out
+
+def corniche_scene(w=1080,h=560):
+    # Abu Dhabi Corniche: promenade with lamps & palms, beach with umbrellas, towers behind, big flagpole, sea
+    b=h-200
+    body=DEFS+sun(w*0.8,b-250,200)
+    for t in [(380,64,300),(450,54,350,1),(512,70,260),(600,60,390),(668,66,320,1),(744,58,280),(810,70,340)]:
+        body+=tower(t[0],b,t[1],t[2],t[3] if len(t)>3 else 0)
+    body+=f'<path d="M150 {b} L150 {b-420}" stroke-width="3"/><path d="M150 {b-420} q40 14 80 0 t80 0 l0 90 q-40 14 -80 0 t-80 0" stroke="{L}" stroke-width="1.6"/><path d="M178 {b-415} L178 {b-325}" stroke="{L}" stroke-width="1.4"/>'
+    body+=f'<path d="M20 {b} L{w-20} {b}"/><path d="M20 {b+36} L{w-20} {b+36}" stroke="{L}" stroke-width="1.4"/>'
+    for xx in (260,880,1000): body+=palm(xx,b,120,1 if xx<500 else -1)
+    for xx in (330,560,780): body+=lamp(xx,b,80)
+    body+=f'<path d="M20 {b+70} Q300 {b+60} 540 {b+76} T{w-20} {b+70}" stroke="{L}" stroke-width="1.5"/>'
+    body+=umbrella(420,b+150,90,50)+umbrella(640,b+146,80,44)+lounger(470,b+150,0.7)
+    body+=water(b+165,w,2,14)
+    return _svg(w,h,body)
+
+def townhouse_row(x,y,n=4,uw=150,h=210):
+    # attached townhouses sharing walls: alternating flat/pitched roofs, doors, windows, small front gardens
+    out=''
+    for i in range(n):
+        ux=x+i*uw; pitched=i%2==0
+        top=y-h if pitched else y-h+30
+        if pitched: out+=f'<path d="M{ux} {top+40} L{ux+uw/2} {top} L{ux+uw} {top+40}"/>'
+        else: out+=f'<path d="M{ux-4} {top} L{ux+uw+4} {top}"/>'
+        out+=f'<path d="M{ux} {top+(40 if pitched else 0)} L{ux} {y} M{ux+uw} {top+(40 if pitched else 0)} L{ux+uw} {y}"/>'
+        out+=f'<rect x="{ux+uw*0.18}" y="{y-h*0.62}" width="{uw*0.26}" height="{h*0.18}" stroke="{L}" stroke-width="1.4"/><rect x="{ux+uw*0.56}" y="{y-h*0.62}" width="{uw*0.26}" height="{h*0.18}" stroke="{L}" stroke-width="1.4"/>'
+        out+=f'<path d="M{ux+uw*0.38} {y} L{ux+uw*0.38} {y-h*0.32} L{ux+uw*0.62} {y-h*0.32} L{ux+uw*0.62} {y}"/>'
+        out+=f'<path d="M{ux+8} {y+24} q10 -18 20 0 q10 -18 20 0" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<path d="M{x-30} {y} L{x+n*uw+30} {y}"/>'
+    return out
