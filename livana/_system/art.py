@@ -935,3 +935,68 @@ def townhouse_row(x,y,n=4,uw=150,h=210):
         out+=f'<path d="M{ux+8} {y+24} q10 -18 20 0 q10 -18 20 0" stroke="{L}" stroke-width="1.4"/>'
     out+=f'<path d="M{x-30} {y} L{x+n*uw+30} {y}"/>'
     return out
+
+# ---------- added 6 Dec 2026 ----------
+def fort(x,y,s=1):
+    # Al Ain mud-brick fort impression: round crenellated tower + walls + gate
+    w=300*s; h=120*s; tr=56*s; th=190*s
+    out=f'<path d="M{x} {y} L{x} {y-h} L{x+w} {y-h} L{x+w} {y}"/>'
+    for i in range(int(w/(24*s))):  # crenellations on wall
+        xx=x+i*24*s; out+=f'<path d="M{xx} {y-h} L{xx} {y-h-12*s} L{xx+12*s} {y-h-12*s} L{xx+12*s} {y-h}"/>'
+    gx=x+w*0.62
+    out+=f'<path d="M{gx} {y} L{gx} {y-60*s} Q{gx+26*s} {y-84*s} {gx+52*s} {y-60*s} L{gx+52*s} {y}"/>'
+    cx=x+tr*0.2
+    out+=f'<path d="M{cx-tr} {y} L{cx-tr+8*s} {y-th} L{cx+tr-8*s} {y-th} L{cx+tr} {y}"/>'
+    for i in range(5):
+        xx=cx-tr+8*s+i*22*s; out+=f'<path d="M{xx} {y-th} L{xx} {y-th-14*s} L{xx+11*s} {y-th-14*s} L{xx+11*s} {y-th}"/>'
+    for k in (0.35,0.62): out+=f'<path d="M{cx-tr+6*s} {y-th*k} L{cx+tr-6*s} {y-th*k}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<rect x="{cx-7*s}" y="{y-th*0.85}" width="{14*s}" height="{22*s}"/>'
+    for xx in (x+w*0.25,x+w*0.88): out+=f'<rect x="{xx}" y="{y-h*0.7}" width="{12*s}" height="{20*s}"/>'
+    return out
+
+def falaj(x0,x1,y):
+    return f'<path d="M{x0} {y} L{x1} {y}"/><path d="M{x0} {y+14} L{x1} {y+14}"/>'+''.join(f'<path d="M{x} {y+7} q10 -5 20 0" stroke="{L}" stroke-width="1.3"/>' for x in range(int(x0)+20,int(x1)-20,60))
+
+def alain_oasis_scene(w=1080,h=560):
+    # Jebel Hafeet ridge behind, fort, date-palm oasis, falaj water channel
+    b=h-120
+    body=DEFS+sun(w*0.78,b-300,170)
+    body+=f'<path d="M0 {b-110} L120 {b-170} L260 {b-200} L380 {b-290} L470 {b-330} L560 {b-300} L700 {b-250} L840 {b-200} L980 {b-150} L{w} {b-120}"/>'
+    body+=f'<path d="M300 {b-240} L380 {b-270} M520 {b-300} L600 {b-280} M760 {b-215} L830 {b-205}" stroke="{L}" stroke-width="1.4"/>'
+    body+=fort(400,b,1)
+    for x,hh,s in ((90,170,1),(170,140,-1),(250,190,1),(330,120,-1),(780,180,1),(860,150,-1),(940,200,1),(1010,130,-1)):
+        body+=palm(x,b,hh,s)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/>'+falaj(120,w-120,b+34)
+    return _svg(w,h,body)
+
+def building_elev(x,y,w=420,floors=5,fh=110,tanks=True):
+    # whole residential building elevation: ground floor shops/entrance, floors with windows, roof tanks
+    top=y-floors*fh-70
+    out=f'<rect x="{x}" y="{top}" width="{w}" height="{y-top}"/><path d="M{x-14} {top} L{x+w+14} {top}"/>'
+    out+=f'<path d="M{x} {y-70} L{x+w} {y-70}"/>'
+    out+=f'<path d="M{x+w/2-34} {y} L{x+w/2-34} {y-56} L{x+w/2+34} {y-56} L{x+w/2+34} {y}"/>'
+    for i in range(floors):
+        fy=y-70-(i+1)*fh
+        if i<floors-1: out+=f'<path d="M{x} {fy} L{x+w} {fy}" stroke="{L}" stroke-width="1.4"/>'
+        n=4
+        for j in range(n):
+            wx=x+30+j*(w-60)/n+8; ww=(w-60)/n-16
+            out+=f'<rect x="{wx}" y="{fy+28}" width="{ww}" height="{fh-52}"/><path d="M{wx} {fy+fh-18} L{wx+ww} {fy+fh-18}" stroke="{L}" stroke-width="1.4"/>'
+    if tanks:
+        for tx in (x+40,x+110):
+            out+=f'<rect x="{tx}" y="{top-46}" width="52" height="40" rx="8"/><path d="M{tx+8} {top} L{tx+8} {top-6} M{tx+44} {top} L{tx+44} {top-6}"/>'
+        out+=f'<path d="M{x+w-90} {top} L{x+w-90} {top-50} L{x+w-40} {top-50} L{x+w-40} {top}"/>'
+    return out
+
+def dim_line(x0,y0,x1,y1,tick=12):
+    # architect dimension line with end ticks (horizontal or vertical)
+    if y0==y1: t=f'M{x0} {y0-tick} L{x0} {y0+tick} M{x1} {y1-tick} L{x1} {y1+tick}'
+    else: t=f'M{x0-tick} {y0} L{x0+tick} {y0} M{x1-tick} {y1} L{x1+tick} {y1}'
+    return f'<path d="M{x0} {y0} L{x1} {y1}" stroke="{L}" stroke-width="1.5"/><path d="{t}"/>'
+
+def scroll(x,y,w=760,h=560,r=34):
+    # paper scroll with rolled top and bottom ends
+    out=f'<path d="M{x+r} {y+r} L{x+r} {y+h-r} M{x+w-r} {y+r} L{x+w-r} {y+h-r}"/>'
+    for yy in (y,y+h-2*r):
+        out+=f'<rect x="{x}" y="{yy}" width="{w}" height="{2*r}" rx="{r}" fill="#fff"/><ellipse cx="{x+r}" cy="{yy+r}" rx="{r*0.45}" ry="{r*0.8}"/><ellipse cx="{x+w-r}" cy="{yy+r}" rx="{r*0.45}" ry="{r*0.8}"/>'
+    return out
