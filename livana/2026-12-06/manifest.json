@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-06",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/story-1-alain-morning.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/story-2-word-rentroll.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/listings/post-08-alain-building.jpg",
+    "caption": "بناية كاملة للبيع في حي المربعة، العين 🏢\n• المساحة: 7,233 قدم مربع\n• الحالة: جاهز للسكن\n• السعر: 4,000,000 درهم\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nWhole building for sale in Hai Al Murabaa, Al Ain\n• Size: 7,233 sq ft\n• Status: Ready\n• Price: AED 4,000,000\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #العين #AlAin #للبيع #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/listings/story-08-alain-building.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/story-4-unesco-alain.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/story-5-building-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/post-a3.jpg"
+    ],
+    "caption": "تفكر تشتري بناية كاملة للاستثمار؟ 🏢 قبل ما توقّع، افحص هالخمس:\n1. سند الملكية والمخططات: تأكد من المالك ومن إن البناية مطابقة للمخطط المعتمد وما عليها رهن\n2. كشف الإيجارات: قائمة المستأجرين، والعقود مسجلة في توثيق، ومتى تنتهي\n3. الفحص الفني: فحص مستقل للهيكل والتكييف والكهرباء والمصاعد\n4. المصاريف السنوية: صيانة، تأمين، حارس وخدمات… كلها تنقص من دخلك\n5. التقييم والتمويل: تقييم معتمد قبل الدفع، وتمويل البنايات يختلف عن الشقق\nوالأهم: قارن العروض على العائد الصافي (الإيجار ناقص المصاريف ÷ السعر)، مو الإجمالي.\nراسلنا ونحسبها معك.\n\nBuying a whole building as an investment? 5 checks before you sign: title deed & approved plans, rent roll & registered (Tawtheeq) leases, independent technical inspection, annual running costs, and valuation & financing. Compare deals on NET yield, not gross.\n\nإرشادات عامة وليست نصيحة مالية أو قانونية | General guidance, not financial or legal advice.\n\n#عقارات_أبوظبي #استثمار_عقاري #العين #أبوظبي #AbuDhabiRealEstate #RealEstateInvestment #AlAin #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/story-6-teaser-building.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "type": "image",
+  "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/27ebd52ec506c4f8251777eca31c530889431e45/livana/2026-12-06/post-b1-backup.jpg"
+ }
+}
