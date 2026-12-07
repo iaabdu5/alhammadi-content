@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-07",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/story-1-mangroves-morning.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/story-2-word-saleable-area.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/e7709e3abeec910bc6b125a3ddd62a384bb4c718/livana/listings/post-09-manarat2-1br.jpg",
+    "caption": "شقة للبيع في منارات ليفنج 2، جزيرة السعديات 🏡\n• غرفة وصالة\n• المساحة: 749 قدم مربع\n• الحالة: على الخارطة\n• السعر: 1,950,000 درهم\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nApartment for sale at Manarat Living 2, Saadiyat Island\n• 1 Bedroom\n• Size: 749 sq ft\n• Status: Off-plan\n• Price: AED 1,950,000\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #السعديات #Saadiyat #للبيع #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/e7709e3abeec910bc6b125a3ddd62a384bb4c718/livana/listings/story-09-manarat2-1br.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/story-4-sqm-sqft.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/story-5-floorplan-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/post-a3.jpg"
+    ],
+    "caption": "قبل ما تقارن شقتين، اقرأ المساحة صح 📐\n1. حوّل الوحدة: المتر المربع = 10.764 قدم مربع، قارن دايماً بنفس الوحدة.\n2. بيعية ولا صافية؟ المساحة المعلنة ممكن تكون بيعية تشمل الجدران، والداخلية الصافية أصغر. اسأل المطوّر عن التعريف.\n3. البلكونة والتراس: هل داخلة في الرقم؟ وكم مساحتها لحالها؟\n4. سعر القدم = السعر ÷ المساحة، وقارنه مع نفس النوع وبنفس المنطقة.\nمثال توضيحي: شقة بمليون درهم، 800 قدم مع البلكونة = 1,250 درهم للقدم، لكن 700 قدم داخلي = 1,429 درهم للقدم.\nتبي نحسبها لك لأي شقة؟ راسلنا.\n\nBefore you compare two apartments, read the size right: convert m² to ft² (1 m² = 10.764 ft²), ask whether the area is saleable or internal, check if the balcony is included, and compare price per sq ft on the same basis. Illustrative numbers only.\n\nإرشادات عامة، والتعريفات تختلف حسب المطوّر | General guidance; area definitions vary by developer. Conversion: 1 ft = 0.3048 m (international definition).\n\n#عقارات_أبوظبي #نصائح_عقارية #شراء_شقة #أبوظبي #AbuDhabiRealEstate #PropertyTips #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/story-6-teaser-size.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "type": "image",
+  "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/c68a7f550307a8f1d9b32f63f542f531a867e8e3/livana/2026-12-07/post-b1-backup.jpg",
+  "note": "floor plan: 3 questions (not scheduled)"
+ }
+}
