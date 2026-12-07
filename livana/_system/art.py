@@ -1000,3 +1000,54 @@ def scroll(x,y,w=760,h=560,r=34):
     for yy in (y,y+h-2*r):
         out+=f'<rect x="{x}" y="{yy}" width="{w}" height="{2*r}" rx="{r}" fill="#fff"/><ellipse cx="{x+r}" cy="{yy+r}" rx="{r*0.45}" ry="{r*0.8}"/><ellipse cx="{x+w-r}" cy="{yy+r}" rx="{r*0.45}" ry="{r*0.8}"/>'
     return out
+
+# ---- added 7 Dec 2026 ----
+def apt_plan(x,y,w,h,balc=True,dims=True):
+    # one-bedroom apartment floor plan: bedroom, living, kitchen, bath, hatched balcony strip + dimension lines
+    bh=h*0.18 if balc else 0
+    ih=h-bh
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{ih}" stroke-width="3.2" fill="#fff"/>'
+    bx=x+w*0.45
+    o+=f'<path d="M{bx} {y} L{bx} {y+ih*0.42} M{bx} {y+ih*0.6} L{bx} {y+ih}"/>'
+    o+=f'<path d="M{x} {y+ih*0.4} L{x+w*0.2} {y+ih*0.4} M{x+w*0.3} {y+ih*0.4} L{bx} {y+ih*0.4}"/>'
+    o+=f'<path d="M{x+w*0.2} {y+ih*0.4} A{w*0.1} {w*0.1} 0 0 1 {x+w*0.3} {y+ih*0.4+w*0.1}" stroke="{L}" stroke-width="1.4"/>'
+    o+=f'<path d="M{bx} {y+ih*0.42} A{ih*0.18} {ih*0.18} 0 0 0 {bx-ih*0.18} {y+ih*0.6}" stroke="{L}" stroke-width="1.4"/>'
+    # bed
+    o+=f'<rect x="{x+w*0.06}" y="{y+ih*0.52}" width="{w*0.3}" height="{ih*0.38}" rx="6" stroke="{L}" stroke-width="1.5"/><rect x="{x+w*0.08}" y="{y+ih*0.55}" width="{w*0.11}" height="{ih*0.07}" rx="4" stroke="{L}" stroke-width="1.4"/><rect x="{x+w*0.23}" y="{y+ih*0.55}" width="{w*0.11}" height="{ih*0.07}" rx="4" stroke="{L}" stroke-width="1.4"/>'
+    # bath: tub + basin
+    o+=f'<rect x="{x+w*0.04}" y="{y+ih*0.05}" width="{w*0.24}" height="{ih*0.12}" rx="14" stroke="{L}" stroke-width="1.4"/><circle cx="{x+w*0.36}" cy="{y+ih*0.25}" r="{w*0.03}" stroke="{L}" stroke-width="1.4"/>'
+    # kitchen counter L
+    o+=f'<path d="M{x+w*0.95} {y+ih*0.05} L{x+w*0.62} {y+ih*0.05} L{x+w*0.62} {y+ih*0.12} L{x+w*0.88} {y+ih*0.12} L{x+w*0.88} {y+ih*0.35} L{x+w*0.95} {y+ih*0.35}" stroke="{L}" stroke-width="1.5"/>'
+    o+=''.join(f'<circle cx="{x+w*(0.68+i*0.07)}" cy="{y+ih*0.085}" r="{w*0.015}" stroke="{L}" stroke-width="1.2"/>' for i in range(2))
+    # sofa + table
+    o+=f'<path d="M{x+w*0.56} {y+ih*0.86} L{x+w*0.56} {y+ih*0.62} L{x+w*0.62} {y+ih*0.62} L{x+w*0.62} {y+ih*0.8} L{x+w*0.86} {y+ih*0.8} L{x+w*0.86} {y+ih*0.86} Z" stroke="{L}" stroke-width="1.5"/><rect x="{x+w*0.68}" y="{y+ih*0.6}" width="{w*0.12}" height="{ih*0.12}" rx="4" stroke="{L}" stroke-width="1.3"/>'
+    if balc:
+        by=y+ih
+        o+=f'<rect x="{x+w*0.1}" y="{by}" width="{w*0.8}" height="{bh-6}" stroke-dasharray="10 7"/>'
+        o+=f'<clipPath id="bc"><rect x="{x+w*0.1}" y="{by}" width="{w*0.8}" height="{bh-6}"/></clipPath><g clip-path="url(#bc)" stroke="{L}" stroke-width="1.2">'+''.join(f'<path d="M{x+w*0.1+i*26} {by+bh} L{x+w*0.1+i*26+bh} {by}"/>' for i in range(-6,int(w*0.8/26)+2))+'</g>'
+        o+=f'<path d="M{x+w*0.52} {by} L{x+w*0.82} {by}" stroke="#fff" stroke-width="5"/><path d="M{x+w*0.52} {by-4} L{x+w*0.82} {by-4} M{x+w*0.52} {by+4} L{x+w*0.82} {by+4}" stroke-width="1.4"/>'
+    if dims:
+        o+=f'<path d="M{x} {y-34} L{x+w} {y-34} M{x} {y-46} L{x} {y-22} M{x+w} {y-46} L{x+w} {y-22}" stroke-width="1.4"/>'
+        o+=f'<path d="M{x-34} {y} L{x-34} {y+ih} M{x-46} {y} L{x-22} {y} M{x-46} {y+ih} L{x-22} {y+ih}" stroke-width="1.4"/>'
+        o+=f'<path d="M{x} {y-34} l14 -6 M{x} {y-34} l14 6 M{x+w} {y-34} l-14 -6 M{x+w} {y-34} l-14 6 M{x-34} {y} l-6 14 M{x-34} {y} l6 14 M{x-34} {y+ih} l-6 -14 M{x-34} {y+ih} l6 -14" stroke-width="1.4"/>'
+    return o
+
+def mangrove_scene(w=1080,h=520):
+    # Saadiyat / Jubail mangroves: wooden boardwalk over water, mangrove shrubs with arching roots, heron, low sun
+    b=h-170
+    o=DEFS+sun(w*0.3,b-110,220)+f'<circle cx="{w*0.3}" cy="{b-110}" r="54" stroke="{L}" stroke-width="1.5"/>'
+    for i,(cx,s) in enumerate([(120,1),(300,.8),(760,1.1),(950,.9),(560,.7)]):
+        r=70*s
+        o+=f'<path d="M{cx-r} {b-30*s} Q{cx-r*.9} {b-r*1.5} {cx-r*.2} {b-r*1.4} Q{cx+r*.2} {b-r*1.9} {cx+r*.7} {b-r*1.3} Q{cx+r*1.2} {b-r*1.1} {cx+r} {b-30*s} Z" fill="#fff"/>'
+        o+=''.join(f'<path d="M{cx+k*r*0.35} {b-30*s} Q{cx+k*r*0.5} {b-6} {cx+k*r*0.75} {b+18}" stroke="{L}" stroke-width="1.5"/>' for k in (-2,-1,0,1,2))
+    # boardwalk with railing, perspective toward right
+    o+=f'<path d="M0 {b+70} L{w} {b+30} M0 {b+100} L{w} {b+52}" stroke-width="2.4"/>'
+    for i in range(0,w+1,60):
+        y1=b+70-40*i/w; y2=b+100-48*i/w
+        o+=f'<path d="M{i} {y1} L{i} {y1-46} M{i} {y2} L{i} {y2+40}" stroke-width="1.6"/>'
+    o+=f'<path d="M0 {b+24} L{w} {b-16}" stroke-width="1.8"/>'
+    # heron
+    hx,hy=w*0.66,b-6
+    o+=f'<path d="M{hx} {hy} L{hx+6} {hy-60} Q{hx+30} {hy-80} {hx+20} {hy-104} Q{hx+12} {hy-120} {hx+30} {hy-124} L{hx+58} {hy-118} M{hx+6} {hy-60} Q{hx-30} {hy-50} {hx-46} {hy-70} M{hx+4} {hy} L{hx+14} {hy+26} M{hx+10} {hy-30} L{hx+22} {hy+26}"/>'
+    o+=water(b+150,w)
+    return _svg(w,h,o)
