@@ -1051,3 +1051,54 @@ def mangrove_scene(w=1080,h=520):
     o+=f'<path d="M{hx} {hy} L{hx+6} {hy-60} Q{hx+30} {hy-80} {hx+20} {hy-104} Q{hx+12} {hy-120} {hx+30} {hy-124} L{hx+58} {hy-118} M{hx+6} {hy-60} Q{hx-30} {hy-50} {hx-46} {hy-70} M{hx+4} {hy} L{hx+14} {hy+26} M{hx+10} {hy-30} L{hx+22} {hy+26}"/>'
     o+=water(b+150,w)
     return _svg(w,h,o)
+
+# ---- added 8 Dec 2026 ----
+def ghost_tower(x,y,w,h,top=0):
+    # future tower: dashed outline + faint floor lines (planned / not yet built)
+    d='M{0} {1} L{0} {2} L{3} {2} L{3} {1}'.format(x,y,y-h,x+w)
+    if top==1: d='M{0} {1} L{0} {2} L{4} {5} L{3} {2} L{3} {1}'.format(x,y,y-h,x+w,x+w/2,y-h-40)
+    if top==2: d='M{0} {1} L{0} {2} Q{4} {5} {3} {2} L{3} {1}'.format(x,y,y-h,x+w,x+w/2,y-h-50)
+    out=f'<path d="{d}" stroke-dasharray="9 7" stroke-width="2"/>'
+    for k in range(1,int(h/34)):
+        out+=f'<path d="M{x+8} {y-k*34} L{x+w-8} {y-k*34}" stroke="{L}" stroke-width="1" stroke-dasharray="3 6"/>'
+    return out
+
+def expansion_scene(w=1080,h=560):
+    # Al Maryah expansion: existing towers (solid) on the left, planned towers (dashed) + cranes on the right, waterfront homes, promenade
+    b=h-130
+    body=DEFS+sun(w*0.72,b-300,220)
+    body+=sowwah(90,b,58,280)+sowwah(160,b,58,320)+sowwah(230,b,58,300)+tower(305,b,70,230)
+    body+=f'<path d="M400 {b} L400 {b-330}" stroke="{L}" stroke-width="1.4" stroke-dasharray="2 8"/>'
+    body+=ghost_tower(440,b,70,300,2)+ghost_tower(530,b,62,360,1)+ghost_tower(612,b,74,260)+ghost_tower(706,b,60,320,2)
+    body+=crane(800,b,330,200)
+    for i in range(5):
+        xx=850+i*42; body+=f'<path d="M{xx} {b} L{xx} {b-60} L{xx+18} {b-78} L{xx+36} {b-60} L{xx+36} {b}" stroke-dasharray="6 6"/>'
+    body+=palm(395,b,90,1)+palm(1040,b,96,-1)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/><path d="M20 {b+14} L{w-20} {b+14}" stroke="{L}" stroke-width="1.2"/>'
+    body+=water(b+42,w,3)+dhow(520,b+86,0.8)
+    return _svg(w,h,body)
+
+def slab_stack(w=600,h=560,n=5):
+    # isometric stack of floor slabs (for gross floor area)
+    body=DEFS+sun(w/2,h/2,240)
+    cx=w/2; sw=230; sd=110; t=16; gap=74; base=h-90
+    for i in range(n):
+        y=base-i*gap
+        top=f'M{cx} {y-sd} L{cx+sw} {y} L{cx} {y+sd} L{cx-sw} {y} Z'
+        fill='#F3E7CC' if i==n-1 else '#fff'
+        body+=f'<path d="M{cx-sw} {y} L{cx-sw} {y+t} L{cx} {y+sd+t} L{cx+sw} {y+t} L{cx+sw} {y}" fill="#fff"/>'
+        body+=f'<path d="{top}" fill="{fill}"/>'
+        if i<n-1:
+            for px in (-0.55,0.55):
+                body+=f'<path d="M{cx+px*sw} {y-gap+t+2} L{cx+px*sw} {y-4}" stroke="{L}" stroke-width="1.4"/>'
+    return _svg(w,h,body)
+
+def fill_tower(x,y,w,h,pct):
+    # office tower outline with a fill level (occupancy)
+    fh=h*pct
+    out=f'<rect x="{x}" y="{y+h-fh}" width="{w}" height="{fh}" fill="#F3E7CC" stroke="none"/>'
+    out+=f'<path d="M{x} {y+h} L{x} {y+30} L{x+w*0.5} {y} L{x+w} {y+30} L{x+w} {y+h}" stroke-width="2.6"/>'
+    for k in range(1,int(h/46)):
+        out+=f'<path d="M{x+10} {y+h-k*46} L{x+w-10} {y+h-k*46}" stroke="{L}" stroke-width="1.2"/>'
+    out+=f'<path d="M{x-30} {y+h-fh} L{x+w+30} {y+h-fh}" stroke-width="1.6" stroke-dasharray="6 5"/>'
+    return out
