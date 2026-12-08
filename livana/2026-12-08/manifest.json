@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-08",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/story-1-louvre-morning.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/story-3-word-gfa.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/listings/post-10-reeman-studio-rent.jpg",
+    "caption": "استوديو للإيجار في ريمان ليفنج، الشامخة 🔑\n• المساحة: 280 قدم مربع\n• الحالة: جاهز للسكن\n• الإيجار: 45,000 درهم سنوياً\nللتفاصيل والمعاينة راسلنا هنا أو واتساب: +971 50 647 5663\n\nStudio for rent at Reeman Living, Al Shamkha\n• Size: 280 sq ft\n• Status: Ready\n• Rent: AED 45,000 per year\nDM us or WhatsApp +971 50 647 5663 for details and viewings.\n\n#عقارات_أبوظبي #أبوظبي #الشامخة #AlShamkha #للإيجار #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/listings/story-10-reeman-studio-rent.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/story-4-occupancy-99.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/story-5-commute-checklist.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/post-a3.jpg"
+    ],
+    "caption": "توسعة جزيرة المارية بأكثر من 60 مليار درهم 🏙️\nأعلنت مبادلة والدار إن أعمال المرحلة الأولى من توسعة الحي المالي في جزيرة المارية تبدأ في 2027.\nالمرحلة الأولى تشمل:\n• أكثر من 770,000 م² مساحة طوابق إجمالية\n• أكثر من 460,000 م² مكاتب فئة A، تضاعف مساحة المكاتب الحالية في الجزيرة\n• أكثر من 1,100 منزل على الواجهة البحرية و3 فنادق\n• 19,000 م² تجزئة ومطاعم، وأكثر من 12,000 ساكن عند الاكتمال\nوأبراج مكاتب سوق أبوظبي العالمي الأربعة الحالية مشغولة بنسبة 99%.\nتفكر تشتري قريب من المارية؟ راسلنا ونساعدك تقرأ المنطقة صح.\n\nMubadala and Aldar will begin works on the AED 60bn+ Al Maryah Island expansion in 2027. Phase one: 770,000+ sq m GFA, 460,000+ sq m of Grade A offices (doubling the island's office space), 1,100+ waterfront homes, three hotels, 19,000 sq m of retail and 12,000+ residents on completion. ADGM's four existing office towers are 99% occupied.\n\nالمصدر | Source: Mubadala & Aldar announcement via The National and Gulf News, 7 Dec 2026.\n\n#عقارات_أبوظبي #جزيرة_المارية #أبوظبي #AlMaryahIsland #ADGM #AbuDhabiRealEstate #AbuDhabi #Livana"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/story-6-teaser-maryah.jpg"
+   }
+  ]
+ },
+ "backup": {
+  "post_b1": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/edf725fa5e4e16a07df7c8a8b832f1e99462e287/livana/2026-12-08/post-b1-backup.jpg"
+ }
+}
