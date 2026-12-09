@@ -113,3 +113,53 @@ def render(S,outdir,jpgdir):
   for i,im in enumerate(ims):
     t=im.resize((W,int(im.height*W/im.width))); sh.paste(t,((i%cols)*(W+10),(i//cols)*RH))
   sh.save(os.path.join(D,'sheet.jpg'),quality=85)
+
+# ---- variety helpers (9 Dec 2026) ----
+def dpage(body,n=None,tot=6,h=1350):
+  """solid maroon page, white text, inverted logo"""
+  cnt=f'<div dir="ltr" style="position:absolute;right:72px;top:92px;font-family:Kufi;font-weight:700;font-size:25px;letter-spacing:3px;color:{GOLD[3]}">{n:02d} — {tot:02d}</div>' if n else ''
+  lg=f'<img src="{LOGO}" style="position:absolute;left:455px;top:55px;width:170px;filter:invert(1);mix-blend-mode:screen">'
+  b=40 if h==1350 else 240
+  ft=f'''<div style="position:absolute;left:84px;right:84px;bottom:{b+28}px;display:flex;align-items:center;gap:22px;direction:ltr">
+<b style="font-family:Kufi;font-size:21px;color:#fff">@alhammadiahmad.ae</b><i style="flex:1;height:2px;background:linear-gradient(90deg,{GOLD[2]},{GOLD[4]})"></i>
+<span style="width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center">{ic('chat','#fff',18,2)}</span>
+<b style="font-family:Kufi;font-size:21px;color:#fff">056 667 8643</b></div>'''
+  rings=''.join(f'<i style="position:absolute;left:{-260+i*40}px;bottom:{-260+i*40}px;width:{760-i*80}px;height:{760-i*80}px;border:1.5px solid rgba(230,205,170,.{14-i*2});border-radius:50%"></i>' for i in range(5))
+  return f'<div style="position:relative;width:1080px;height:{h}px;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#8E3538 0%,{MAR} 55%,#5E1F22 100%);color:#fff">{rings}{lg}{cnt}{body}{ft}</div>'
+def cover_type(kick,big,title,sub,tint=False,tot=6):
+  """typographic cover: one huge word/number"""
+  return (page(f'''<div style="position:absolute;right:70px;left:70px;top:230px;text-align:center">
+<div>{dots()}</div><div style="font-size:30px;color:{MUTE};margin-top:20px">{kick}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:250px;line-height:1.15;color:{MAR};margin-top:10px">{big}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:58px;line-height:1.45;color:{INK};margin-top:10px">{title}</div>
+<div style="font-size:30px;color:{MUTE};margin-top:18px">{sub}</div></div>''',1,tot,1350,tint),1350)
+def cover_dark(kick,big,title,sub,tot=6):
+  return (dpage(f'''<div style="position:absolute;right:80px;left:80px;top:250px;text-align:right">
+<div style="text-align:left">{dots(True)}</div>
+<div style="font-size:32px;color:{GOLD[4]};margin-top:30px">{kick}</div>
+<div dir="ltr" style="font-family:Kufi;font-weight:700;font-size:210px;line-height:1.1;color:#fff;text-align:right;margin-top:10px">{big}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:64px;line-height:1.4;color:#fff;margin-top:16px">{title}</div>
+<div style="font-size:31px;color:{GOLD[4]};margin-top:18px">{sub}</div></div>''',1,tot),1350)
+def dstat(n,label,big,unit,body,srct,tot=6):
+  """maroon big-number slide"""
+  return (dpage(f'''<div style="position:absolute;right:84px;left:84px;top:250px">
+<div style="display:flex;align-items:center;gap:20px;direction:ltr;justify-content:flex-end">{dots(False,14)}<b style="font-family:Kufi;font-size:34px;color:{GOLD[3]}">{label}</b></div>
+<div dir="ltr" style="font-family:Kufi;font-weight:700;font-size:240px;line-height:1.1;text-align:right;margin-top:40px">{big}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:44px;margin-top:6px">{unit}</div>
+<div style="font-size:33px;line-height:1.7;color:#F3E6D6;margin-top:36px">{body}</div></div>
+<div style="position:absolute;right:84px;left:84px;bottom:125px;font-size:19px;color:{GOLD[4]}">{srct}</div>''',n,tot),1350)
+def mythfact(myth,fact,top=520):
+  x=f'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="{MUTE}" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  v=f'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
+  return f'''<div style="position:absolute;right:84px;left:84px;top:{top}px;display:flex;flex-direction:column;gap:26px">
+<div style="background:#EFECE8;border-radius:26px;padding:30px 36px;display:flex;gap:26px;align-items:flex-start"><div style="flex:none;width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">{x}</div><div><div style="font-family:Kufi;font-weight:700;font-size:26px;color:{MUTE};letter-spacing:1px">الخرافة</div><div style="font-size:34px;line-height:1.6;color:{MUTE};text-decoration:line-through;text-decoration-color:rgba(118,112,107,.5);margin-top:4px">{myth}</div></div></div>
+<div style="background:#fff;border:2px solid {MAR};border-radius:26px;padding:30px 36px;display:flex;gap:26px;align-items:flex-start;box-shadow:0 14px 30px rgba(122,43,46,.08)"><div style="flex:none;width:70px;height:70px;border-radius:50%;background:{MAR};display:flex;align-items:center;justify-content:center">{v}</div><div><div style="font-family:Kufi;font-weight:700;font-size:26px;color:{MAR};letter-spacing:1px">الحقيقة</div><div style="font-family:Kufi;font-weight:500;font-size:34px;line-height:1.6;color:{INK};margin-top:4px">{fact}</div></div></div></div>'''
+def timeline(items,top=520):
+  rows=''.join(f'''<div style="position:relative;padding:0 70px 34px 0"><i style="position:absolute;right:13px;top:14px;width:18px;height:18px;background:{GOLD[0]};transform:rotate(45deg)"></i>
+<div dir="ltr" style="font-family:Kufi;font-weight:700;font-size:44px;color:{MAR};text-align:right">{y}</div><div style="font-size:30px;line-height:1.55;color:{INK}">{t}</div></div>''' for y,t in items)
+  return f'<div style="position:absolute;right:84px;left:84px;top:{top}px"><i style="position:absolute;right:21px;top:20px;bottom:40px;width:2px;background:{GOLD[3]}"></i>{rows}</div>'
+def steps(items,top=520):
+  rows=''.join(f'''<div style="display:flex;gap:28px;align-items:center;padding:22px 0;border-bottom:1.5px solid {LINE}"><div style="flex:none;width:76px;height:76px;border-radius:22px;background:{MAR};color:#fff;font-family:Kufi;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center">{i+1}</div><div><div style="font-family:Kufi;font-weight:700;font-size:33px;color:{INK}">{t}</div><div style="font-size:26px;color:{MUTE};margin-top:4px;line-height:1.5">{d}</div></div></div>''' for i,(t,d) in enumerate(items))
+  return f'<div style="position:absolute;right:84px;left:84px;top:{top}px">{rows}</div>'
+def dstory(body):
+  return (dpage(body,None,0,1920),1920)
