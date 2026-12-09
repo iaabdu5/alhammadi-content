@@ -1102,3 +1102,80 @@ def fill_tower(x,y,w,h,pct):
         out+=f'<path d="M{x+10} {y+h-k*46} L{x+w-10} {y+h-k*46}" stroke="{L}" stroke-width="1.2"/>'
     out+=f'<path d="M{x-30} {y+h-fh} L{x+w+30} {y+h-fh}" stroke-width="1.6" stroke-dasharray="6 5"/>'
     return out
+
+# ---- added 9 Dec 2026 ----
+def hsr_train(x,y,w=620,h=90):
+    # high-speed train side view: long aerodynamic nose on the right, windows, bogies, rail
+    n=w*0.22
+    out=f'<path d="M{x} {y} L{x} {y-h+18} Q{x} {y-h} {x+18} {y-h} L{x+w-n} {y-h} Q{x+w-n*0.25} {y-h} {x+w} {y-12} Q{x+w+4} {y} {x+w-14} {y} Z" fill="#fff" stroke-width="2.4"/>'
+    out+=f'<path d="M{x+w-n} {y-h+8} Q{x+w-n*0.45} {y-h+10} {x+w-n*0.18} {y-h*0.55} L{x+w-n} {y-h*0.55} Z" fill="#F3E7CC"/>'
+    k=x+30
+    while k<x+w-n-50:
+        out+=f'<rect x="{k}" y="{y-h+20}" width="34" height="24" rx="5"/>'; k+=48
+    out+=f'<path d="M{x+6} {y-22} L{x+w-30} {y-22}" stroke="{L}" stroke-width="1.6"/>'
+    for c in range(1,int((w-n)/160)+1):
+        out+=f'<path d="M{x+c*160} {y-h} L{x+c*160} {y-4}" stroke="{L}" stroke-width="1.2"/>'
+    for bx in (x+50,x+w*0.48,x+w-n-40):
+        out+=f'<circle cx="{bx-16}" cy="{y+8}" r="9"/><circle cx="{bx+16}" cy="{y+8}" r="9"/>'
+    out+=f'<path d="M{x-60} {y+18} L{x+w+80} {y+18}" stroke-width="2.4"/><path d="M{x-60} {y+26} L{x+w+80} {y+26}" stroke="{L}" stroke-width="1.2"/>'
+    for t in range(int(x-50),int(x+w+80),36):
+        out+=f'<path d="M{t} {y+26} L{t+12} {y+36}" stroke="{L}" stroke-width="1.2"/>'
+    for j,(sx,ln) in enumerate(((x-40,60),(x-80,90),(x-50,50))):
+        out+=f'<path d="M{sx-ln} {y-h*0.25-j*22} L{sx} {y-h*0.25-j*22}" stroke="{L}" stroke-width="1.6"/>'
+    return out
+
+def boat(x,y,s=1):
+    # small yacht moored, bow to the right
+    return (f'<path d="M{x} {y} L{x+70*s} {y} L{x+86*s} {y-14*s} L{x-6*s} {y-14*s} Z" fill="#fff"/>'
+            f'<path d="M{x+14*s} {y-14*s} L{x+20*s} {y-30*s} L{x+56*s} {y-30*s} L{x+64*s} {y-14*s}"/>'
+            f'<path d="M{x+36*s} {y-30*s} L{x+36*s} {y-74*s}" stroke-width="1.4"/>')
+
+def marina(x,y,w=500,n=5):
+    # pontoon with finger berths and moored yachts
+    out=f'<path d="M{x} {y} L{x+w} {y}" stroke-width="2.6"/>'
+    gap=w/n
+    for i in range(n+1):
+        px=x+i*gap; out+=f'<path d="M{px} {y} L{px} {y+70}" stroke-width="1.8"/>'
+    for i in range(n):
+        if i%3!=2: out+=boat(x+i*gap+10,y+56,gap/110)
+    return out
+
+def green_spine(x0,x1,y,legs=5,lh=106):
+    # elevated landscaped deck on columns with small trees on top
+    out=f'<path d="M{x0} {y} L{x1} {y}" stroke-width="2.6"/><path d="M{x0} {y+14} L{x1} {y+14}"/>'
+    sp=(x1-x0)/(legs-1)
+    for i in range(legs):
+        cx=x0+i*sp; out+=f'<path d="M{cx} {y+14} L{cx} {y+14+lh}" stroke-width="1.8"/><path d="M{cx-12} {y+14+lh} L{cx+12} {y+14+lh}"/>'
+    t=x0+30
+    while t<x1-20:
+        out+=f'<path d="M{t} {y} L{t} {y-26}" stroke-width="1.4"/><circle cx="{t}" cy="{y-40}" r="18" fill="#fff"/>'; t+=64
+    return out
+
+def almarkaz_scene(w=1080,h=600):
+    # impression of a new city-centre business district: twin office towers, mid-rise homes, elevated green spine, marina, rail
+    b=h-150
+    body=DEFS+sun(w*0.3,b-300,210)
+    body+=tower(470,b,96,390,0)+tower(580,b,96,350,1)
+    body+=f'<path d="M566 {b-250} L580 {b-250}" stroke-width="2"/><path d="M566 {b-180} L580 {b-180}" stroke-width="2"/>'
+    body+=midrise(110,b,150,170,4)+midrise(280,b,130,220,3)+midrise(720,b,140,200,4)+midrise(880,b,120,150,3)
+    body+=green_spine(90,1000,b-60,6,46)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/>'
+    body+=marina(140,b+20,520,5)
+    body+=water(b+104,w,3)
+    return _svg(w,h,body)
+
+def station_sign(x,y,w=760,h=230):
+    # hanging platform sign on two rods
+    out=f'<path d="M{x+w*0.2} {y-120} L{x+w*0.2} {y}" stroke-width="2"/><path d="M{x+w*0.8} {y-120} L{x+w*0.8} {y}" stroke-width="2"/>'
+    out+=f'<path d="M{x+w*0.1} {y-120} L{x+w*0.9} {y-120}" stroke-width="3"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" stroke-width="3"/><rect x="{x+14}" y="{y+14}" width="{w-28}" height="{h-28}" rx="10" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def folded_map(x,y,w=840,h=1060,panels=3):
+    # tri-fold paper map: alternating panel shading, faint roads in the background
+    pw=w/panels; out=''
+    for i in range(panels):
+        px=x+i*pw; sk=14 if i%2 else 0
+        out+=f'<path d="M{px} {y+sk} L{px+pw} {y+(14-sk)} L{px+pw} {y+h+(14-sk)} L{px} {y+h+sk} Z" fill="{"#FCFAF5" if i%2 else "#fff"}" stroke-width="2"/>'
+    out+=f'<path d="M{x+40} {y+h-120} C{x+260} {y+h-300} {x+520} {y+h-60} {x+w-40} {y+h-260}" stroke="{L}" stroke-width="1.4" stroke-dasharray="4 8"/>'
+    return out
