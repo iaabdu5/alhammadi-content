@@ -1179,3 +1179,72 @@ def folded_map(x,y,w=840,h=1060,panels=3):
         out+=f'<path d="M{px} {y+sk} L{px+pw} {y+(14-sk)} L{px+pw} {y+h+(14-sk)} L{px} {y+h+sk} Z" fill="{"#FCFAF5" if i%2 else "#fff"}" stroke-width="2"/>'
     out+=f'<path d="M{x+40} {y+h-120} C{x+260} {y+h-300} {x+520} {y+h-60} {x+w-40} {y+h-260}" stroke="{L}" stroke-width="1.4" stroke-dasharray="4 8"/>'
     return out
+
+# ---- added 10 Dec 2026 ----
+def office6(x,y,w=300,floors=6,fh=46):
+    # six-storey Grade A office block: glass curtain wall grid, entrance canopy, roof plant
+    h=floors*fh
+    out=f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" fill="#fff"/>'
+    out+=f'<path d="M{x-12} {y-h} L{x+w+12} {y-h}"/>'
+    out+=f'<rect x="{x+w*0.3}" y="{y-h-26}" width="{w*0.4}" height="26" stroke="{L}" stroke-width="1.4"/>'
+    for k in range(1,floors): out+=f'<path d="M{x} {y-k*fh} L{x+w} {y-k*fh}" stroke="{L}" stroke-width="1.2"/>'
+    n=int(w/34)
+    for i in range(1,n): out+=f'<path d="M{x+i*w/n} {y-h+4} L{x+i*w/n} {y-fh}" stroke="{L}" stroke-width="0.9"/>'
+    out+=f'<path d="M{x+w*0.35} {y} L{x+w*0.35} {y-fh+8} L{x+w*0.65} {y-fh+8} L{x+w*0.65} {y} M{x+w*0.25} {y-fh+8} L{x+w*0.75} {y-fh+8}"/>'
+    return out
+
+def accom_block(x,y,w=150,floors=3,fh=40):
+    h=floors*fh
+    out=f'<rect x="{x}" y="{y-h}" width="{w}" height="{h}" fill="#fff"/>'
+    out+=f'<path d="M{x-8} {y-h} L{x+w+8} {y-h}"/>'
+    for k in range(floors):
+        for i in range(4):
+            out+=f'<rect x="{x+12+i*(w-24)/4+4}" y="{y-h+10+k*fh}" width="{(w-24)/4-8}" height="{fh-20}" stroke="{L}" stroke-width="1.1"/>'
+    return out
+
+def village_scene(w=520,h=360):
+    # corporate accommodation village: low-rise blocks around a courtyard with palms + shade sail
+    b=h-40
+    body=accom_block(30,b-40,150,3)+accom_block(340,b-40,150,3)+accom_block(150,b,210,2)
+    body+=palm(230,b-90,70,0.7)+palm(300,b-96,80,0.7)
+    body+=f'<path d="M190 {b-150} L330 {b-170} L300 {b-130} Z" stroke="{L}" stroke-width="1.4"/>'
+    body+=f'<path d="M10 {b} L{w-10} {b}"/>'
+    return _svg(w,h,body)
+
+def office_scene(w=520,h=360):
+    b=h-40
+    body=DEFS+sun(w*0.75,b-250,90)+office6(110,b,300,6,44)+tree(70,b,90,32)+tree(460,b,80,28)
+    body+=f'<path d="M10 {b} L{w-10} {b}"/>'
+    return _svg(w,h,body)
+
+def fund_scene(w=1080,h=520):
+    # portfolio: a central fund ring linked by dotted lines to an office block and an accommodation village (+ future asset ghosts)
+    b=h-70
+    body=DEFS+sun(w/2,150,170)
+    body+=office6(70,b,260,6,40)
+    body+=accom_block(760,b,130,3,40)+accom_block(890,b,130,2,40)+palm(735,b,90,0.8)
+    cx,cy=w/2,b-170
+    body+=f'<circle cx="{cx}" cy="{cy}" r="96" fill="#fff"/><circle cx="{cx}" cy="{cy}" r="80" stroke="{L}" stroke-width="1.4"/>'
+    body+=f'<path d="M340 {b-200} Q{cx-150} {cy-40} {cx-96} {cy}" stroke-dasharray="3 9"/><path d="M{cx+96} {cy} Q{cx+170} {cy-30} 760 {b-140}" stroke-dasharray="3 9"/>'
+    for gx in (cx-250,cx+190): body+=ghost_tower(gx,b,60,150)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/>'
+    return _svg(w,h,body)
+
+def anchor(cx,cy,s=1):
+    out=f'<circle cx="{cx}" cy="{cy-150*s}" r="{26*s}" fill="#fff"/>'
+    out+=f'<path d="M{cx} {cy-124*s} L{cx} {cy+150*s}"/><path d="M{cx-80*s} {cy-80*s} L{cx+80*s} {cy-80*s}"/>'
+    out+=f'<path d="M{cx-150*s} {cy+30*s} Q{cx-140*s} {cy+150*s} {cx} {cy+150*s} Q{cx+140*s} {cy+150*s} {cx+150*s} {cy+30*s}"/>'
+    out+=f'<path d="M{cx-150*s} {cy+30*s} L{cx-176*s} {cy+60*s} M{cx-150*s} {cy+30*s} L{cx-118*s} {cy+50*s} M{cx+150*s} {cy+30*s} L{cx+176*s} {cy+60*s} M{cx+150*s} {cy+30*s} L{cx+118*s} {cy+50*s}"/>'
+    out+=f'<path d="M{cx} {cy-176*s} Q{cx+120*s} {cy-260*s} {cx+60*s} {cy-330*s}" stroke="{L}" stroke-width="1.6" stroke-dasharray="10 6"/>'
+    return out
+
+def bookmark(x,y,w=760,h=1180,notch=120):
+    # ribbon bookmark with a V notch at the bottom
+    return f'<path d="M{x} {y} L{x+w} {y} L{x+w} {y+h} L{x+w/2} {y+h-notch} L{x} {y+h} Z" fill="#fff"/><path d="M{x+18} {y+18} L{x+w-18} {y+18} L{x+w-18} {y+h-34} L{x+w/2} {y+h-notch-26} L{x+18} {y+h-34} Z" stroke="{L}" stroke-width="1.4"/>'
+
+def coin_face(cx,cy,r=120,label=''):
+    out=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff"/><circle cx="{cx}" cy="{cy}" r="{r-14}" stroke="{L}" stroke-width="1.4"/>'
+    for k in range(36):
+        import math
+        a=k*math.pi/18; out+=f'<path d="M{cx+(r-4)*math.cos(a):.1f} {cy+(r-4)*math.sin(a):.1f} L{cx+(r-10)*math.cos(a):.1f} {cy+(r-10)*math.sin(a):.1f}" stroke="{L}" stroke-width="1"/>'
+    return out
