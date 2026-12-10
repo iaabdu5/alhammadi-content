@@ -163,3 +163,15 @@ def steps(items,top=520):
   return f'<div style="position:absolute;right:84px;left:84px;top:{top}px">{rows}</div>'
 def dstory(body):
   return (dpage(body,None,0,1920),1920)
+def cover_split(kick,big,title,sub,tint=False,tot=6):
+  """maroon block top with big white text, title below"""
+  blk=f'''<div style="position:absolute;left:60px;right:60px;top:200px;height:520px;border-radius:44px;overflow:hidden;background:radial-gradient(120% 100% at 85% 0%,#8E3538 0%,{MAR} 60%,#5E1F22 100%)">
+{''.join(f'<i style="position:absolute;left:{-200+i*40}px;bottom:{-260+i*40}px;width:{640-i*80}px;height:{640-i*80}px;border:1.5px solid rgba(230,205,170,.{14-i*2});border-radius:50%"></i>' for i in range(5))}
+<div style="position:absolute;right:60px;left:60px;top:70px;text-align:center"><div style="font-size:30px;color:{GOLD[4]}">{kick}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:200px;line-height:1.2;color:#fff">{big}</div></div></div>'''
+  return (page(f'''{blk}<div style="position:absolute;right:70px;left:70px;top:770px;text-align:center"><div>{dots()}</div>
+<div style="font-family:Kufi;font-weight:700;font-size:60px;line-height:1.4;color:{MAR};margin-top:18px">{title}</div>
+<div style="font-size:30px;color:{MUTE};margin-top:14px">{sub}</div></div>''',1,tot,1350,tint),1350)
+def qcard(n,q,opts):
+  o=''.join(f'<div style="flex:1;background:{SOFT};border-radius:18px;padding:16px 10px;text-align:center;font-family:Kufi;font-weight:500;font-size:27px;color:{INK}"><b style="color:{MAR}">{l}</b> {t}</div>' for l,t in zip(['أ','ب','ج'],opts))
+  return f'<div style="{CARD};position:relative;padding:30px 34px"><i style="position:absolute;right:0;top:22px;bottom:22px;width:6px;border-radius:6px 0 0 6px;background:{GOLD[0]}"></i><div style="font-family:Kufi;font-weight:700;font-size:33px;line-height:1.5;color:{INK}"><span style="color:{MAR}">س{"٠١٢٣٤٥٦٧٨٩"[n]}.</span> {q}</div><div style="display:flex;gap:14px;margin-top:20px">{o}</div></div>'
