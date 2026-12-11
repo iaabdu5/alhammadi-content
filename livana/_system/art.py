@@ -1248,3 +1248,81 @@ def coin_face(cx,cy,r=120,label=''):
         import math
         a=k*math.pi/18; out+=f'<path d="M{cx+(r-4)*math.cos(a):.1f} {cy+(r-4)*math.sin(a):.1f} L{cx+(r-10)*math.cos(a):.1f} {cy+(r-10)*math.sin(a):.1f}" stroke="{L}" stroke-width="1"/>'
     return out
+
+# ---- added 11 Dec 2026 ----
+def picture_frame(x,y,w,h,nail=True,inner=22,drop=150):
+    # gallery picture frame hanging from a nail on a wire; put the drawing inside via HTML/clip
+    out=''
+    if nail:
+        nx=x+w/2; ny=y-drop
+        out+=f'<circle cx="{nx}" cy="{ny}" r="7" fill="{G}"/><path d="M{x+w*0.18} {y+8} L{nx} {ny} L{x+w*0.82} {y+8}" stroke="{L}" stroke-width="1.6"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="3"/>'
+    out+=f'<rect x="{x+10}" y="{y+10}" width="{w-20}" height="{h-20}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<rect x="{x+inner}" y="{y+inner}" width="{w-2*inner}" height="{h-2*inner}" stroke-width="1.6"/>'
+    for cx,cy in ((x,y),(x+w,y),(x,y+h),(x+w,y+h)):
+        out+=f'<path d="M{cx} {cy} L{x+inner if cx==x else x+w-inner} {y+inner if cy==y else y+h-inner}" stroke="{L}" stroke-width="1.2"/>'
+    return out
+
+def spotlight(cx,top,w,h):
+    # gallery ceiling spotlight with a soft light cone
+    out=f'<path d="M{cx-w/2} {top+h} L{cx-18} {top+40} L{cx+18} {top+40} L{cx+w/2} {top+h} Z" fill="#F7EFDC" stroke="none" opacity="0.7"/>'
+    out+=f'<path d="M{cx} {top} L{cx} {top+18}"/><rect x="{cx-22}" y="{top+18}" width="44" height="26" rx="6" fill="#fff"/>'
+    return out
+
+def cone_bars(w=900,h=640,vals=(1,1,1)):
+    # three Gehry cones whose heights follow vals (relative); labels as HTML above the rims
+    m=max(vals); n=len(vals); gap=w/n; b=h-40; out=''
+    for i,v in enumerate(vals):
+        cx=gap*(i+0.5); top=b-(h-150)*v/m
+        out+=_cone(cx,b,gap*0.24,cx+(i-1)*14,top,gap*0.52)
+    out+=f'<path d="M20 {b} L{w-20} {b}"/>'+water(b+22,w,2)
+    return _svg(w,h,out)
+
+def easel(x,y,h=900,cw=520,ch=420):
+    # artist easel with a blank canvas (text overlaid in HTML); x=centre, y=floor
+    out=f'<path d="M{x-200} {y} L{x-30} {y-h} M{x+200} {y} L{x+30} {y-h} M{x} {y-h+40} L{x} {y-60}" stroke-width="3"/>'
+    ty=y-h+90
+    out+=f'<rect x="{x-cw/2}" y="{ty}" width="{cw}" height="{ch}" fill="#fff" stroke-width="2.5"/>'
+    out+=f'<rect x="{x-cw/2-20}" y="{ty+ch}" width="{cw+40}" height="16" fill="#fff"/>'
+    out+=f'<path d="M{x-150} {y-260} L{x+150} {y-260}" stroke="{L}"/>'
+    return out
+
+def mashrabiya(x,y,w,h,cell=90):
+    # arched lattice window with 8-point star tiles; arch top = semicircle of width w
+    import math
+    r=w/2; out=f'<defs><clipPath id="mclip"><path d="M{x} {y+h} L{x} {y+r} A{r} {r} 0 0 1 {x+w} {y+r} L{x+w} {y+h} Z"/></clipPath></defs>'
+    t=''
+    cols=int(w/cell)+2; rows=int(h/cell)+2
+    for i in range(cols):
+        for j in range(rows):
+            t+=star8(x+i*cell+cell/2-cell*((w/cell)%1)/2, y+j*cell+cell/2, cell*0.36)
+            t+=f'<path d="M{x+i*cell-cell*((w/cell)%1)/2} {y+j*cell} l{cell} {cell} M{x+(i+1)*cell-cell*((w/cell)%1)/2} {y+j*cell} l{-cell} {cell}" stroke="{L}" stroke-width="0.9"/>'
+    out+=f'<g clip-path="url(#mclip)" opacity="0.9">{t}</g>'
+    out+=f'<path d="M{x} {y+h} L{x} {y+r} A{r} {r} 0 0 1 {x+w} {y+r} L{x+w} {y+h} Z" stroke-width="3"/>'
+    out+=f'<path d="M{x-24} {y+h+2} L{x-24} {y+r} A{r+24} {r+24} 0 0 1 {x+w+24} {y+r} L{x+w+24} {y+h+2}" stroke="{L}" stroke-width="1.6"/>'
+    out+=f'<path d="M{x-50} {y+h+2} L{x+w+50} {y+h+2}" stroke-width="3"/>'
+    return out
+
+def museum_row(w=1000,h=300):
+    # five small cultural-district landmarks in a row (impressions): Louvre dome, Zayed museum wings, natural-history block, teamLab box, Guggenheim cones
+    b=h-30; out=f'<path d="M10 {b} L{w-10} {b}"/>'
+    s=w/5
+    out+=louvre(s*0.08,b,s*0.84)
+    # Zayed National Museum impression: five tall feather-like wings
+    zx=s*1.5
+    for k in range(5):
+        out+=f'<path d="M{zx-60+k*30} {b} Q{zx-70+k*30} {b-120-k*14} {zx-30+k*30} {b-170-k*14}" />'
+    out+=f'<rect x="{zx-80}" y="{b-40}" width="160" height="40" fill="#fff"/>'
+    # Natural History Museum impression: stacked rock-like strata
+    nx=s*2.5
+    out+=f'<path d="M{nx-80} {b} L{nx-70} {b-60} L{nx-30} {b-100} L{nx+40} {b-90} L{nx+80} {b-50} L{nx+84} {b} Z" fill="#fff"/><path d="M{nx-74} {b-40} L{nx+82} {b-30} M{nx-50} {b-80} L{nx+60} {b-70}" stroke="{L}" stroke-width="1.3"/>'
+    # teamLab impression: clean box with light dots
+    tx=s*3.5
+    out+=f'<rect x="{tx-75}" y="{b-110}" width="150" height="110" fill="#fff"/>'
+    for i in range(5):
+        for j in range(3): out+=f'<circle cx="{tx-56+i*28}" cy="{b-86+j*30}" r="3" fill="{L}" stroke="none"/>'
+    # Guggenheim impression
+    gx=s*4.5
+    out+=f'<rect x="{gx-80}" y="{b-60}" width="90" height="60" fill="#fff"/><rect x="{gx}" y="{b-80}" width="80" height="80" fill="#fff"/>'
+    out+=_cone(gx-30,b-60,26,gx-44,b-170,60)+_cone(gx+40,b-80,22,gx+52,b-200,54)
+    return _svg(w,h,out)
