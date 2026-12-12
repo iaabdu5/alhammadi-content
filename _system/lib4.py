@@ -163,12 +163,12 @@ def steps(items,top=520):
   return f'<div style="position:absolute;right:84px;left:84px;top:{top}px">{rows}</div>'
 def dstory(body):
   return (dpage(body,None,0,1920),1920)
-def cover_split(kick,big,title,sub,tint=False,tot=6):
+def cover_split(kick,big,title,sub,tint=False,tot=6,fs=200):
   """maroon block top with big white text, title below"""
   blk=f'''<div style="position:absolute;left:60px;right:60px;top:200px;height:520px;border-radius:44px;overflow:hidden;background:radial-gradient(120% 100% at 85% 0%,#8E3538 0%,{MAR} 60%,#5E1F22 100%)">
 {''.join(f'<i style="position:absolute;left:{-200+i*40}px;bottom:{-260+i*40}px;width:{640-i*80}px;height:{640-i*80}px;border:1.5px solid rgba(230,205,170,.{14-i*2});border-radius:50%"></i>' for i in range(5))}
 <div style="position:absolute;right:60px;left:60px;top:70px;text-align:center"><div style="font-size:30px;color:{GOLD[4]}">{kick}</div>
-<div style="font-family:Kufi;font-weight:700;font-size:200px;line-height:1.2;color:#fff">{big}</div></div></div>'''
+<div style="font-family:Kufi;font-weight:700;font-size:{fs}px;line-height:1.2;color:#fff;white-space:nowrap">{big}</div></div></div>'''
   return (page(f'''{blk}<div style="position:absolute;right:70px;left:70px;top:770px;text-align:center"><div>{dots()}</div>
 <div style="font-family:Kufi;font-weight:700;font-size:60px;line-height:1.4;color:{MAR};margin-top:18px">{title}</div>
 <div style="font-size:30px;color:{MUTE};margin-top:14px">{sub}</div></div>''',1,tot,1350,tint),1350)
