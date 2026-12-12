@@ -1326,3 +1326,97 @@ def museum_row(w=1000,h=300):
     out+=f'<rect x="{gx-80}" y="{b-60}" width="90" height="60" fill="#fff"/><rect x="{gx}" y="{b-80}" width="80" height="80" fill="#fff"/>'
     out+=_cone(gx-30,b-60,26,gx-44,b-170,60)+_cone(gx+40,b-80,22,gx+52,b-200,54)
     return _svg(w,h,out)
+
+# ---------- added 12 Dec 2026 ----------
+def jar(x,y,w=420,h=560,layers=(),neck=70):
+    # glass jar seen from the front; layers = list of fractions of the body height from the bottom (stacked, bottom first)
+    # filled bands alternate gold tints. x,y = bottom-left of the body
+    bh=h-neck; r=34
+    out=''
+    acc=0; fills=['#E9DCBF','#F4ECDB','#FBF7EE','#FFFFFF']
+    for i,f in enumerate(layers):
+        y0=y-acc*bh; y1=y-(acc+f)*bh
+        out+=f'<rect x="{x+6}" y="{y1}" width="{w-12}" height="{y0-y1}" fill="{fills[i%4]}" stroke="none"/>'
+        out+=f'<path d="M{x+6} {y1} q{(w-12)/4} -8 {(w-12)/2} 0 t{(w-12)/2} 0" stroke="{G}" stroke-width="1.6"/>'
+        acc+=f
+    out+=f'<path d="M{x+w*0.16} {y-bh} L{x+w*0.16} {y-h+14} M{x+w*0.84} {y-bh} L{x+w*0.84} {y-h+14}"/>'
+    out+=f'<path d="M{x} {y-bh+r} Q{x} {y-bh} {x+w*0.16} {y-bh} M{x+w} {y-bh+r} Q{x+w} {y-bh} {x+w*0.84} {y-bh}"/>'
+    out+=f'<path d="M{x} {y-bh+r} L{x} {y-r} Q{x} {y} {x+r} {y} L{x+w-r} {y} Q{x+w} {y} {x+w} {y-r} L{x+w} {y-bh+r}" stroke-width="3"/>'
+    out+=f'<rect x="{x+w*0.12}" y="{y-h-14}" width="{w*0.76}" height="30" rx="6" fill="#fff" stroke-width="2.5"/>'
+    for k in range(1,6): out+=f'<path d="M{x+w*0.12+k*w*0.76/6} {y-h-10} L{x+w*0.12+k*w*0.76/6} {y-h+12}" stroke="{L}" stroke-width="1.2"/>'
+    out+=f'<path d="M{x+26} {y-bh+60} L{x+26} {y-60}" stroke="#fff" stroke-width="8" opacity="0.8"/>'
+    return out
+
+def zayed_bridge(x0,x1,y,arch=150,n=3):
+    # Sheikh Zayed Bridge impression: deck + wave-like arches crossing over it
+    w=x1-x0; out=f'<path d="M{x0} {y} L{x1} {y}" stroke-width="3"/><path d="M{x0} {y+12} L{x1} {y+12}" stroke="{L}" stroke-width="1.4"/>'
+    seg=w/n
+    for i in range(n):
+        a=x0+i*seg; b=a+seg; m=(a+b)/2; hh=arch*(1 if i==n//2 else 0.72)
+        out+=f'<path d="M{a} {y+30} C{a+seg*0.2} {y-hh*1.3} {b-seg*0.2} {y-hh*1.3} {b} {y+30}" stroke-width="2.6"/>'
+        out+=f'<path d="M{a+16} {y+30} C{a+seg*0.25} {y-hh*1.05} {b-seg*0.25} {y-hh*1.05} {b-16} {y+30}" stroke="{L}" stroke-width="1.6"/>'
+        for k in range(1,6):
+            px=a+k*seg/6; t=k/6; py=y+30-(1-(2*t-1)**2)*hh*0.98
+            out+=f'<path d="M{px} {py} L{px} {y}" stroke="{L}" stroke-width="1"/>'
+    for k in range(n+1):
+        px=x0+k*seg; out+=f'<path d="M{px-10} {y+12} L{px-6} {y+80} L{px+6} {y+80} L{px+10} {y+12}"/>'
+    return out
+
+def bridge_scene(w=1080,h=520):
+    y=h*0.62
+    out=sun(w*0.78,y-230,46)
+    out+=tower(w*0.06,y-4,40,150)+tower(w*0.11,y-4,34,110,1)+tower(w*0.86,y-4,40,170)+tower(w*0.92,y-4,32,120,1)
+    out+=zayed_bridge(w*0.14,w*0.86,y,150,3)
+    out+=water(y+90,w,4)
+    out+=dhow(w*0.2,y+150,0.7) if 'dhow' in globals() else ''
+    return _svg(w,h,out)
+
+def polaroid(x,y,w=760,h=860,rot=-3,cap=170):
+    # instant photo: white card with a square-ish window, wide bottom margin for the caption (text as HTML)
+    m=36
+    out=f'<g transform="rotate({rot} {x+w/2} {y+h/2})"><rect x="{x+8}" y="{y+10}" width="{w}" height="{h}" fill="#F3ECDD" stroke="none"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="2.5"/><rect x="{x+m}" y="{y+m}" width="{w-2*m}" height="{h-m-cap}" stroke="{L}" stroke-width="1.6"/>'
+    out+=f'<rect x="{x+w/2-70}" y="{y-26}" width="140" height="46" fill="#F1E6CC" stroke="none" opacity="0.9" transform="rotate(4 {x+w/2} {y})"/></g>'
+    return out
+
+def plot_pegs(x,y,w=760,h=420,ghost=True):
+    # land plot in perspective with corner survey pegs + rope, and a dashed "ghost" building = right to build (musataha)
+    sk=120
+    p=[(x+sk,y),(x+w,y),(x+w-sk,y+h),(x,y+h)]
+    d='M'+' L'.join(f'{a} {b}' for a,b in p)+' Z'
+    out=f'<path d="{d}" fill="#FBF7EE" stroke="{L}" stroke-width="1.6"/>'
+    for a,b in p:
+        out+=f'<path d="M{a} {b} L{a} {b-56}" stroke-width="4"/><path d="M{a-8} {b-56} L{a+8} {b-56}" stroke-width="2"/><path d="M{a} {b-44} l16 6 l-16 6" fill="{G}" stroke="none"/>'
+    q=p+[p[0]]
+    for (a,b),(c,e) in zip(q,q[1:]): out+=f'<path d="M{a} {b-34} L{c} {e-34}" stroke="{G}" stroke-width="1.4" stroke-dasharray="2 8"/>'
+    if ghost:
+        bx=x+w*0.33; bw=w*0.34; by=y+h*0.72
+        out+=f'<path d="M{bx} {by} L{bx} {by-300} L{bx+bw} {by-300} L{bx+bw} {by}" stroke-dasharray="10 9" stroke-width="2"/>'
+        out+=f'<path d="M{bx+bw} {by-300} L{bx+bw+70} {by-340} L{bx+bw+70} {by-40} L{bx+bw} {by}" stroke-dasharray="10 9" stroke="{L}" stroke-width="1.6"/><path d="M{bx} {by-300} L{bx+70} {by-340} L{bx+bw+70} {by-340}" stroke-dasharray="10 9" stroke="{L}" stroke-width="1.6"/>'
+        for k in range(1,6): out+=f'<path d="M{bx+10} {by-k*50} L{bx+bw-10} {by-k*50}" stroke="{L}" stroke-width="1" stroke-dasharray="4 8"/>'
+    return out
+
+def sticky(x,y,w=360,h=330,rot=0,fill='#FBF5E6'):
+    # sticky note with a curled bottom-right corner and a strip of tape
+    out=f'<g transform="rotate({rot} {x+w/2} {y+h/2})"><path d="M{x} {y} L{x+w} {y} L{x+w} {y+h-46} Q{x+w-14} {y+h-10} {x+w-56} {y+h} L{x} {y+h} Z" fill="{fill}" stroke-width="2"/>'
+    out+=f'<path d="M{x+w} {y+h-46} Q{x+w-40} {y+h-40} {x+w-56} {y+h}" fill="#EADFC4" stroke-width="1.6"/>'
+    out+=f'<rect x="{x+w/2-50}" y="{y-16}" width="100" height="32" fill="#EFE3C6" stroke="none" opacity="0.85"/></g>'
+    return out
+
+def area_towers(w=900,h=560,vals=(1,1,1,1,1),tw=96):
+    # one landmark-ish tower per area, heights proportional to vals; labels as HTML (number above each top)
+    m=max(vals); n=len(vals); gap=w/n; b=h-30; out=''
+    for i,v in enumerate(vals):
+        cx=gap*(i+0.5); th=(h-120)*v/m; x=cx-tw/2; top=b-th
+        st=i%3
+        if st==0:
+            out+=f'<path d="M{x} {b} L{x} {top+30} Q{x} {top} {cx} {top} Q{x+tw} {top} {x+tw} {top+30} L{x+tw} {b}" fill="#fff"/>'
+        elif st==1:
+            out+=f'<path d="M{x} {b} L{x+10} {top} L{x+tw-10} {top+22} L{x+tw} {b}" fill="#fff"/>'
+        else:
+            out+=f'<rect x="{x}" y="{top}" width="{tw}" height="{th}" fill="#fff"/><path d="M{cx} {top} L{cx} {top-26}"/>'
+        k=1
+        while top+k*26<b-8:
+            out+=f'<path d="M{x+12} {top+k*26+14} L{x+tw-12} {top+k*26+14}" stroke="{L}" stroke-width="1"/>'; k+=1
+    out+=f'<path d="M0 {b} L{w} {b}" stroke-width="2.5"/>'
+    return out
