@@ -1420,3 +1420,88 @@ def area_towers(w=900,h=560,vals=(1,1,1,1,1),tw=96):
             out+=f'<path d="M{x+12} {top+k*26+14} L{x+tw-12} {top+k*26+14}" stroke="{L}" stroke-width="1"/>'; k+=1
     out+=f'<path d="M0 {b} L{w} {b}" stroke-width="2.5"/>'
     return out
+
+# ---- added 13 Dec 2026 ----
+def shutters(x,y,w,h,louvres=14):
+    # window with two open louvered shutters on the sides + sill (good-morning frame); inner opening x..x+w
+    sw=w*0.28; out=''
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/><rect x="{x-12}" y="{y-12}" width="{w+24}" height="{h+24}" stroke="{L}" stroke-width="1.4"/>'
+    for sx,d in ((x-12-sw-14,1),(x+w+12+14,-1)):
+        out+=f'<rect x="{sx}" y="{y-6}" width="{sw}" height="{h+12}" fill="#fff"/><rect x="{sx+14}" y="{y+8}" width="{sw-28}" height="{h-16}" stroke="{L}" stroke-width="1.3"/>'
+        for i in range(louvres):
+            yy=y+20+i*(h-40)/louvres
+            out+=f'<path d="M{sx+16} {yy} L{sx+sw-16} {yy+10}" stroke="{L}" stroke-width="1.3"/>'
+        hx=sx+sw if d==1 else sx
+        out+=f'<circle cx="{hx}" cy="{y+60}" r="5" fill="{G}"/><circle cx="{hx}" cy="{y+h-60}" r="5" fill="{G}"/>'
+    out+=f'<path d="M{x-40} {y+h+12} L{x+w+40} {y+h+12} L{x+w+28} {y+h+34} L{x-28} {y+h+34} Z" fill="#fff"/>'
+    for i in range(5):
+        px=x+w*0.15+i*w*0.17
+        out+=f'<path d="M{px} {y+h+12} q-8 -26 -2 -44 M{px} {y+h+12} q10 -22 18 -30 M{px} {y+h+12} q-18 -14 -26 -16" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def sun_path(cx,cy,r,dots=5,build=True):
+    # half-circle sun path over a ground line, sun dots along it (first/last small), compass E (left) / W (right)
+    import math
+    out=f'<path d="M{cx-r} {cy} A{r} {r} 0 0 1 {cx+r} {cy}" stroke-dasharray="2 12" stroke-width="3"/>'
+    out+=f'<path d="M{cx-r-80} {cy} L{cx+r+80} {cy}"/>'
+    for i in range(dots):
+        a=math.pi*(1-(i+0.5)/dots); x=cx+r*math.cos(a); y=cy-r*math.sin(a)
+        rr=16+ (14 if i==dots//2 else 6)
+        out+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rr}" fill="#fff"/>'
+        for k in range(8):
+            b=k*math.pi/4
+            out+=f'<path d="M{x+(rr+6)*math.cos(b):.1f} {y+(rr+6)*math.sin(b):.1f} L{x+(rr+14)*math.cos(b):.1f} {y+(rr+14)*math.sin(b):.1f}" stroke="{L}" stroke-width="1.5"/>'
+    if build:
+        bw=r*0.42; bh=r*0.62; bx=cx-bw/2
+        out+=balcony_tower(bx,cy,bw,6,bh/6)
+    return out
+
+def balcony_tower(x,y,w,floors=6,fh=60):
+    # mid-rise with projecting balconies + railings alternating left/right, shade fins
+    out=f'<rect x="{x}" y="{y-floors*fh}" width="{w}" height="{floors*fh}" fill="#fff"/>'
+    out+=f'<path d="M{x-10} {y-floors*fh} L{x+w+10} {y-floors*fh}"/>'
+    for f in range(floors):
+        yy=y-(f+1)*fh
+        out+=f'<path d="M{x} {yy} L{x+w} {yy}" stroke="{L}" stroke-width="1.2"/>'
+        side=f%2
+        bx=x-22 if side==0 else x+w*0.55
+        bw=w*0.45+22
+        out+=f'<rect x="{bx}" y="{yy+fh*0.55}" width="{bw}" height="{fh*0.45}" fill="#fff"/>'
+        for k in range(1,int(bw/14)):
+            out+=f'<path d="M{bx+k*14} {yy+fh*0.6} L{bx+k*14} {yy+fh}" stroke="{L}" stroke-width="1"/>'
+        wx=x+w*0.6 if side==0 else x+w*0.08
+        out+=f'<rect x="{wx}" y="{yy+fh*0.18}" width="{w*0.3}" height="{fh*0.36}" stroke="{L}" stroke-width="1.3"/>'
+    return out
+
+def split_bar(x,y,w,h,parts,fills=('#B99A5B','#E9DCBF','#fff')):
+    # stacked horizontal bar (RTL reading: first part on the right); parts are fractions
+    out=''; cur=x+w
+    for p,fl in zip(parts,fills):
+        pw=w*p
+        out+=f'<rect x="{cur-pw}" y="{y}" width="{pw-6}" height="{h}" fill="{fl}"/>'
+        cur-=pw
+    return out
+
+def spiral_card(x,y,w,h,n=12):
+    # notebook card with spiral binding along the top
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff"/>'
+    for i in range(n):
+        cx=x+50+i*(w-100)/(n-1)
+        out+=f'<circle cx="{cx}" cy="{y+28}" r="7" fill="#fff" stroke="{L}"/><path d="M{cx} {y+28} q-4 -34 10 -46 q14 -6 12 12" />'
+    for j in range(1,8):
+        yy=y+90+j*(h-140)/8
+        out+=f'<path d="M{x+40} {yy} L{x+w-40} {yy}" stroke="#F0E7D4" stroke-width="1.2"/>'
+    return out
+
+def tablet(x,y,w,h):
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="46" fill="#fff"/><rect x="{x+28}" y="{y+60}" width="{w-56}" height="{h-120}" rx="10" stroke="{L}" stroke-width="1.5"/>'
+    out+=f'<circle cx="{x+w/2}" cy="{y+32}" r="6"/><path d="M{x+w/2-60} {y+h-30} L{x+w/2+60} {y+h-30}" stroke-width="4"/>'
+    return out
+
+def steps(x,y,w,hs):
+    # rising staircase blocks (left->right heights hs), returns outline
+    n=len(hs); sw=w/n; out=''
+    for i,hh in enumerate(hs):
+        fl=['#fff','#F6EEDC','#E9DCBF'][i%3]
+        out+=f'<rect x="{x+i*sw}" y="{y-hh}" width="{sw-10}" height="{hh}" fill="{fl}"/>'
+    return out
