@@ -1505,3 +1505,92 @@ def steps(x,y,w,hs):
         fl=['#fff','#F6EEDC','#E9DCBF'][i%3]
         out+=f'<rect x="{x+i*sw}" y="{y-hh}" width="{sw-10}" height="{hh}" fill="{fl}"/>'
     return out
+
+# ---- 14 Dec 2026: Al Reem Island set ----
+def sky_tower(x,y,w,h,lean=1):
+    # tall tower with a sloped crown (Sun & Sky Towers impression)
+    c=h*0.12
+    out=f'<path d="M{x} {y} L{x} {y-h+(c if lean<0 else 0)} L{x+w} {y-h+(0 if lean<0 else c)} L{x+w} {y}" fill="#fff"/>'
+    for k in range(1,int((h-c)/16)):
+        out+=f'<path d="M{x+4} {y-k*16} L{x+w-4} {y-k*16}" stroke="{L}" stroke-width="1"/>'
+    out+=f'<path d="M{x+w*0.5} {y} L{x+w*0.5} {y-h+c}" stroke="{L}" stroke-width="1"/>'
+    return out
+
+def gate_towers(x,y,s=1):
+    # three slim towers joined near the top by a sky-bridge (Gate Towers impression)
+    out=''; tw=52*s; gap=34*s; h=300*s
+    for i in range(3):
+        bx=x+i*(tw+gap)
+        out+=f'<path d="M{bx} {y} L{bx} {y-h} L{bx+tw} {y-h} L{bx+tw} {y}" fill="#fff"/>'
+        for k in range(1,int(h/15)): out+=f'<path d="M{bx+4} {y-k*15} L{bx+tw-4} {y-k*15}" stroke="{L}" stroke-width="1"/>'
+    by=y-h+40*s; bw=3*tw+2*gap
+    out+=f'<path d="M{x-10*s} {by} L{x+bw+10*s} {by} L{x+bw+10*s} {by-34*s} Q{x+bw/2} {by-64*s} {x-10*s} {by-34*s} Z" fill="#fff"/>'
+    for k in range(1,6): out+=f'<path d="M{x-10*s+k*(bw+20*s)/6} {by} L{x-10*s+k*(bw+20*s)/6} {by-30*s}" stroke="{L}" stroke-width="1"/>'
+    return out
+
+def mall_roof(x,y,w=320,h=70):
+    out=f'<path d="M{x} {y} L{x} {y-h*0.55} Q{x+w*0.25} {y-h*1.15} {x+w*0.5} {y-h*0.7} Q{x+w*0.75} {y-h*0.25} {x+w} {y-h*0.8} L{x+w} {y}" fill="#fff"/>'
+    for k in range(1,8): out+=f'<path d="M{x+k*w/8} {y} L{x+k*w/8} {y-h*0.35}" stroke="{L}" stroke-width="1.2"/>'
+    return out
+
+def reem_scene(w=1080,h=560):
+    b=DEFS+sun(w*0.78,h*0.32,170)+f'<circle cx="{w*0.78}" cy="{h*0.32}" r="44"/>'
+    gy=h-120
+    b+=tower(60,gy,70,210)+tower(140,gy,58,160,1)
+    b+=gate_towers(230,gy,0.95)
+    b+=sky_tower(520,gy,74,390)+sky_tower(610,gy,66,300,-1)
+    b+=tower(700,gy,60,190)+mall_roof(770,gy,250,80)
+    for tx in (90,190,470,560,660,820,930): b+=tree(tx,gy+40,80,30)
+    b+=f'<path d="M30 {gy+40} L{w-30} {gy+40}"/>'
+    b+=water(gy+62,w,3,16)+dhow(860,gy+70,0.7)
+    return _svg(w,h,b)
+
+def stamp(x,y,w,h,r=10):
+    # postage-stamp frame with scalloped (perforated) edge
+    d=f'M{x} {y}'
+    n=int(w/(2*r)); step=w/n
+    for i in range(n): d+=f' a{step/2} {step/2} 0 0 0 {step} 0'
+    m=int(h/(2*r)); vs=h/m
+    for i in range(m): d+=f' a{vs/2} {vs/2} 0 0 0 0 {vs}'
+    for i in range(n): d+=f' a{step/2} {step/2} 0 0 0 {-step} 0'
+    for i in range(m): d+=f' a{vs/2} {vs/2} 0 0 0 0 {-vs}'
+    return f'<path d="{d}Z" fill="#fff" stroke-width="2"/><rect x="{x+28}" y="{y+28}" width="{w-56}" height="{h-56}" stroke="{L}" stroke-width="1.4"/>'
+
+def street_sign(x,y,w,h,post=420):
+    out=f'<path d="M{x+w*0.18} {y+h} L{x+w*0.18} {y+h+post} M{x+w*0.82} {y+h} L{x+w*0.82} {y+h+post}" stroke-width="5"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" stroke-width="3"/><rect x="{x+16}" y="{y+16}" width="{w-32}" height="{h-32}" rx="10" stroke="{L}" stroke-width="1.6"/>'
+    for cx in (x+36,x+w-36): out+=f'<circle cx="{cx}" cy="{y+36}" r="5" fill="{G}" stroke="none"/><circle cx="{cx}" cy="{y+h-36}" r="5" fill="{G}" stroke="none"/>'
+    return out
+
+def line_map(x,y,h,n,filled=(0,)):
+    # vertical transit-style line with n stations (circles), returns svg body
+    out=f'<path d="M{x} {y} L{x} {y+h}" stroke-width="8" stroke="{L}"/>'
+    for i in range(n):
+        cy=y+i*h/(n-1)
+        out+=f'<circle cx="{x}" cy="{cy}" r="22" fill="{G if i in filled else "#fff"}" stroke-width="5"/>'
+    return out
+
+def winners_podium(x,y,bw=240,hs=(300,220,160)):
+    # three-step podium, centre highest; order 2-1-3
+    out=''
+    for (bx,hh) in ((x,hs[1]),(x+bw,hs[0]),(x+2*bw,hs[2])):
+        out+=f'<rect x="{bx}" y="{y-hh}" width="{bw}" height="{hh}" fill="#fff" stroke-width="2.5"/><rect x="{bx+12}" y="{y-hh+12}" width="{bw-24}" height="{hh-24}" stroke="{L}" stroke-width="1.2"/>'
+    return out
+
+def binder_clip(cx,y,w=150):
+    return f'<path d="M{cx-w/2} {y} L{cx-w/2+14} {y-44} L{cx+w/2-14} {y-44} L{cx+w/2} {y} Z" fill="{G}" stroke="none"/><path d="M{cx-w/2+26} {y-44} Q{cx-w/2+16} {y-110} {cx} {y-106} Q{cx+w/2-16} {y-110} {cx+w/2-26} {y-44}" stroke-width="5"/>'
+
+def road_diamond(cx,cy,r=60):
+    return f'<path d="M{cx} {cy-r} L{cx+r} {cy} L{cx} {cy+r} L{cx-r} {cy} Z" fill="#fff" stroke-width="3"/><path d="M{cx} {cy-r+12} L{cx+r-12} {cy} L{cx} {cy+r-12} L{cx-r+12} {cy} Z" stroke="{L}" stroke-width="1.4"/>'
+
+def island_bridge(w=1080,h=300):
+    # long low girder bridge from shore to island towers
+    gy=h-90
+    b=f'<path d="M40 {gy} L300 {gy}"/>'+tree(100,gy,70,26)+tree(200,gy,60,22)
+    b+=f'<path d="M300 {gy-30} L760 {gy-30} M300 {gy-14} L760 {gy-14}"/>'
+    for k in range(9):
+        px=320+k*52; b+=f'<path d="M{px} {gy-14} L{px} {gy+40}" stroke-width="3"/>'
+        b+=f'<path d="M{px} {gy-30} L{px+26} {gy-14} L{px+52} {gy-30}" stroke="{L}" stroke-width="1.2"/>' if k<8 else ''
+    b+=f'<path d="M760 {gy} L{w-40} {gy}"/>'+tower(790,gy,50,150)+sky_tower(850,gy,56,220)+tower(920,gy,46,120,1)+tree(990,gy,60,22)
+    b+=water(gy+30,w,3,14)
+    return _svg(w,h,b)
