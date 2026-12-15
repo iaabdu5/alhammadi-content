@@ -1594,3 +1594,98 @@ def island_bridge(w=1080,h=300):
     b+=f'<path d="M760 {gy} L{w-40} {gy}"/>'+tower(790,gy,50,150)+sky_tower(850,gy,56,220)+tower(920,gy,46,120,1)+tree(990,gy,60,22)
     b+=water(gy+30,w,3,14)
     return _svg(w,h,b)
+
+# ---------- Added 15 Dec 2026 ----------
+def flap(x,y,w,h,ch='',fs=None,light=False):
+    # one split-flap board tile with a character (thin Montserrat)
+    fs=fs or h*0.74; c=L if light else G
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#FDFBF6" stroke="{c}"/>'
+    out+=f'<text x="{x+w/2}" y="{y+h/2+fs*0.355}" font-family="MS" font-weight="300" font-size="{fs}" text-anchor="middle" fill="{"#B7B0A0" if light else "#111"}" stroke="none">{ch}</text>'
+    out+=f'<path d="M{x} {y+h/2} L{x+w} {y+h/2}" stroke="#fff" stroke-width="5"/><path d="M{x} {y+h/2} L{x+w} {y+h/2}" stroke="{c}" stroke-width="1.2"/>'
+    for px in (() if light else (x-5,x+w-5)): out+=f'<rect x="{px}" y="{y+h/2-13}" width="10" height="26" rx="3" fill="#fff" stroke="{c}" stroke-width="1.4"/>'
+    return out
+
+def flap_row(x,y,text,w,h,gap=16,light=False):
+    out=''
+    for ch in text:
+        ww=w*0.5 if ch=='.' else w
+        out+=flap(x,y,ww,h,ch,light=light); x+=ww+gap
+    return out
+
+def bank_facade(x,y,w=420,h=260,cols=6):
+    # classical bank front: steps, columns, pediment; x=centre, y=ground
+    l=x-w/2; out=''
+    for k in range(3): out+=f'<rect x="{l-30+k*12}" y="{y-14*(k+1)}" width="{w+60-k*24}" height="14" fill="#fff"/>'
+    b=y-42; t=b-h*0.52
+    out+=f'<rect x="{l}" y="{t-26}" width="{w}" height="26" fill="#fff"/>'
+    g=(w-40)/(cols-1)
+    for i in range(cols):
+        cx=l+20+i*g
+        out+=f'<rect x="{cx-11}" y="{t+8}" width="22" height="{b-t-16}" fill="#fff"/><path d="M{cx-4} {t+12} L{cx-4} {b-12} M{cx+4} {t+12} L{cx+4} {b-12}" stroke="{L}" stroke-width="1.1"/><path d="M{cx-16} {t+8} h32 M{cx-16} {b-8} h32"/>'
+    out+=f'<path d="M{l-18} {t-26} L{x} {t-26-h*0.3} L{l+w+18} {t-26} Z" fill="#fff"/><circle cx="{x}" cy="{t-26-h*0.12}" r="15" stroke="{L}"/>'
+    return out
+
+def bank_scene(w=1080,h=420):
+    b=h-60
+    body=DEFS+sun(w*0.5,b-190,210)
+    for a in ((90,60,190,0),(165,52,250,1),(236,44,170,0),(800,46,200,0),(862,60,270,1),(940,52,180,0)): body+=tower(a[0],b,a[1],a[2],a[3])
+    body+=bank_facade(w/2,b,400,280)+palm(50,b,110,1)+palm(1030,b,110,-1)
+    body+=f'<path d="M20 {b} L{w-20} {b}"/>'+water(b+22,w,2)
+    return _svg(w,h,body)
+
+def padlock(cx,cy,s=1):
+    return f'<g transform="translate({cx},{cy}) scale({s})"><path d="M-26 -8 V-34 A26 26 0 0 1 26 -34 V-8"/><rect x="-40" y="-8" width="80" height="62" rx="10" fill="#fff"/><circle cx="0" cy="18" r="7"/><path d="M0 25 V38"/></g>'
+
+def abacus(x,y,w,h,rows=((2,7),(4,5),(6,3))):
+    # counting frame; rows = beads (gold left, outline right)
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff" stroke-width="3"/><rect x="{x+14}" y="{y+14}" width="{w-28}" height="{h-28}" rx="6" stroke="{L}" stroke-width="1.3"/>'
+    n=len(rows); bw=(w-60)/11.5
+    for i,(a,c) in enumerate(rows):
+        yy=y+14+(h-28)*(i+0.5)/n
+        out+=f'<path d="M{x+14} {yy} L{x+w-14} {yy}" stroke="{L}"/>'
+        for k in range(a): out+=f'<ellipse cx="{x+30+bw*(k+0.5)}" cy="{yy}" rx="{bw*0.44}" ry="{min(26,h/n*0.32)}" fill="#E9DCBF"/>'
+        for k in range(c): out+=f'<ellipse cx="{x+w-30-bw*(k+0.5)}" cy="{yy}" rx="{bw*0.44}" ry="{min(26,h/n*0.32)}" fill="#fff"/>'
+    return out
+
+def queue_ticket(x,y,w,h):
+    # small torn-off queue number slip (zig-zag bottom)
+    n=8; s=w/n; d=f'M{x} {y} H{x+w} V{y+h}'
+    for k in range(n): d+=f' l{-s/2} 10 l{-s/2} -10'
+    return f'<path d="{d} Z" fill="#FDFBF6"/><path d="M{x+10} {y+16} H{x+w-10}" stroke="{L}" stroke-width="1.4" stroke-dasharray="4 5"/>'
+
+def price_tag(x,y,w,h,side='right',notch=70,fill='#fff'):
+    # landscape price tag, pointed end with a hole + string on the given side
+    if side=='right':
+        d=f'M{x+14} {y} H{x+w-notch} L{x+w} {y+h/2} L{x+w-notch} {y+h} H{x+14} Q{x} {y+h} {x} {y+h-14} V{y+14} Q{x} {y} {x+14} {y} Z'; hx=x+w-38; q=1
+    else:
+        d=f'M{x+w-14} {y} H{x+notch} L{x} {y+h/2} L{x+notch} {y+h} H{x+w-14} Q{x+w} {y+h} {x+w} {y+h-14} V{y+14} Q{x+w} {y} {x+w-14} {y} Z'; hx=x+38; q=-1
+    return f'<path d="{d}" fill="{fill}"/><circle cx="{hx}" cy="{y+h/2}" r="11" fill="#fff"/><path d="M{hx} {y+h/2} q{40*q} -50 {70*q} -14 t{46*q} -22" stroke="{L}" stroke-width="2.2"/>'
+
+def big_tag(cx,y,w,h,cut=110):
+    # portrait swing tag hanging from a string
+    l=cx-w/2; r=cx+w/2
+    d=f'M{l+cut} {y} H{r-cut} L{r} {y+cut} V{y+h-20} Q{r} {y+h} {r-20} {y+h} H{l+20} Q{l} {y+h} {l} {y+h-20} V{y+cut} Z'
+    i=f'M{l+cut+8} {y+18} H{r-cut-8} L{r-18} {y+cut+8} V{y+h-18} H{l+18} V{y+cut+8} Z'
+    return f'<path d="M{cx} {y+62} C{cx-120} {y-60} {cx+130} {y-90} {cx+10} {y-190}" stroke="{L}" stroke-width="3"/><path d="{d}" fill="#fff" stroke-width="3"/><path d="{i}" stroke="{L}" stroke-width="1.4"/><circle cx="{cx}" cy="{y+62}" r="20" fill="#fff"/>'
+
+def plane_window(cx,cy,w=640,h=860):
+    # cabin window surround: nested rounded frames (scene goes inside via HTML, radius ~ w*0.42)
+    out=''
+    for k,(c,s) in enumerate(((L,1.4),(G,3),(L,1.4))):
+        g=(90,44,16)[k]; ww=w+2*g; hh=h+2*g
+        out+=f'<rect x="{cx-ww/2}" y="{cy-hh/2}" width="{ww}" height="{hh}" rx="{w*0.42+g}" stroke="{c}" stroke-width="{s}"/>'
+    return out
+
+def wing(x,y,s=1):
+    return f'<g transform="translate({x},{y}) scale({s})"><path d="M0 170 L330 60 L372 0 L392 4 L372 74 L60 230 L0 250 Z" fill="#fff" stroke-width="2.4"/><path d="M30 200 L360 72 M120 160 L132 194 M220 122 L230 148" stroke="{L}" stroke-width="1.5"/></g>'
+
+def thermometer(cx,y,h=760,r=70,marks=5,fill=0.5,zone=None):
+    # rising-temperature gauge; tube top=y, marks evenly spaced; fill 0..1 from lowest mark
+    w=r*0.95; b=y+h; t0=y+50; t1=b-40
+    out=f'<path d="M{cx-w/2} {b+6} V{y+w/2} A{w/2} {w/2} 0 0 1 {cx+w/2} {y+w/2} V{b+6}" fill="#fff" stroke-width="3"/><circle cx="{cx}" cy="{b+r*0.8}" r="{r}" fill="#fff" stroke-width="3"/>'
+    ty=t1-(t1-t0)*fill
+    if zone: out+=f'<rect x="{cx-w/2+5}" y="{t1-(t1-t0)*zone[1]}" width="{w-10}" height="{(t1-t0)*(zone[1]-zone[0])}" fill="#EFE3C8" stroke-dasharray="5 6"/>'
+    out+=f'<rect x="{cx-13}" y="{ty}" width="26" height="{b+r*0.8-ty}" rx="13" fill="{G}" stroke="none"/><circle cx="{cx}" cy="{b+r*0.8}" r="{r-18}" fill="{G}" stroke="none"/>'
+    for k in range(marks):
+        yy=t1-(t1-t0)*k/(marks-1); out+=f'<path d="M{cx+w/2+14} {yy} h46"/>'
+    return out
