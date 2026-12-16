@@ -1689,3 +1689,93 @@ def thermometer(cx,y,h=760,r=70,marks=5,fill=0.5,zone=None):
     for k in range(marks):
         yy=t1-(t1-t0)*k/(marks-1); out+=f'<path d="M{cx+w/2+14} {yy} h46"/>'
     return out
+
+# ---- added 16 Dec 2026 ----
+def tower31(x,y,w,h,floors=31,lit=()):
+    # slim residential tower (impression), exactly `floors` storeys; y=ground
+    fh=h/floors; out=f'<path d="M{x} {y} V{y-h+fh*3} Q{x} {y-h} {x+fh*3} {y-h} H{x+w} V{y} Z" fill="#fff" stroke-width="2.8"/>'
+    for a,b in lit:
+        c=fh*3 if b>=floors else 0; t=y-b*fh+2
+        out+=f'<path d="M{x+3} {y-a*fh} V{t+c} Q{x+3} {t} {x+3+c} {t} H{x+w-3} V{y-a*fh} Z" fill="#EFE3C8" stroke="none"/>'
+    for k in range(1,floors):
+        yy=y-k*fh; i=0 if k<floors-2 else 8
+        out+=f'<path d="M{x+8+i} {yy} H{x+w-8}" stroke="{L}" stroke-width="1.4"/><path d="M{x+w} {yy} h{w*0.09}" stroke-width="1.6"/>'
+    for c in (0.3,0.62): out+=f'<path d="M{x+w*c} {y-h+8} V{y-6}" stroke="{L}" stroke-width="1.2"/>'
+    return out+f'<path d="M{x+w*0.8} {y-h} v-40"/>'
+
+def window_grid(x,y,n=15,m=15,c=30,g=9,fill=1.0):
+    out=''
+    for i in range(n*m):
+        r,k=divmod(i,n); f=G if i<n*m*fill else '#fff'
+        out+=f'<rect x="{x+k*(c+g)}" y="{y+r*(c+g)}" width="{c}" height="{c}" rx="3" fill="{f}" stroke-width="1.4"/>'
+    return out
+
+def clock(cx,cy,r,h=2,m=50,sweep=90):
+    import math
+    P=lambda a,q:(cx+q*math.sin(math.radians(a)),cy-q*math.cos(math.radians(a)))
+    out=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke-width="4"/><circle cx="{cx}" cy="{cy}" r="{r-20}" stroke="{L}"/>'
+    a=P(sweep,r-34); s=P(0,r-34)
+    out+=f'<path d="M{cx} {cy} L{s[0]} {s[1]} A{r-34} {r-34} 0 {int(sweep>180)} 1 {a[0]} {a[1]} Z" fill="#EFE3C8" stroke="none"/>'
+    for k in range(60):
+        p=P(k*6,r-34); q=P(k*6,r-(62 if k%5==0 else 44)); out+=f'<path d="M{p[0]} {p[1]} L{q[0]} {q[1]}" stroke="{G if k%5==0 else L}" stroke-width="{3.5 if k%5==0 else 1.4}"/>'
+    p=P(sweep,r*0.5); q=P(0,r*0.72)
+    return out+f'<path d="M{cx} {cy} L{p[0]} {p[1]}" stroke-width="10"/><path d="M{cx} {cy} L{q[0]} {q[1]}" stroke-width="6"/><circle cx="{cx}" cy="{cy}" r="14" fill="{G}"/>'
+
+def door_open(x,y,w,h,lead=0.3):
+    # doorway with the leaf ajar to the left, light spilling on the floor
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#F6EEDB" stroke-width="3"/><rect x="{x-14}" y="{y-14}" width="{w+28}" height="{h+14}" stroke="{L}"/>'
+      f'<path d="M{x} {y} L{x+w*(1-lead)} {y+h*0.06} V{y+h*1.06} L{x} {y+h} Z" fill="#fff" stroke-width="2.6"/>'
+      f'<path d="M{x+w*0.12} {y+h*0.1} L{x+w*(0.86-lead)} {y+h*0.14} V{y+h*0.48} L{x+w*0.12} {y+h*0.45} Z M{x+w*0.12} {y+h*0.55} L{x+w*(0.86-lead)} {y+h*0.58} V{y+h*0.95} L{x+w*0.12} {y+h*0.91} Z" stroke="{L}"/>'
+      f'<circle cx="{x+w*(0.93-lead)}" cy="{y+h*0.55}" r="6" fill="{G}"/>')
+
+def dallah(x,y,s=1):
+    # Arabic coffee pot, x=centre y=base, spout to the left
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-52 -236 Q-120 -262 -196 -226 Q-150 -214 -118 -188 Q-92 -166 -78 -150" fill="#fff" stroke-width="2.6"/>'
+      f'<path d="M-96 0 Q-142 -112 -62 -186 Q-40 -212 -48 -250 H48 Q40 -212 62 -186 Q142 -112 96 0 Z" fill="#fff" stroke-width="2.8"/>'
+      f'<path d="M54 -236 Q176 -250 168 -150 Q160 -70 112 -60" stroke-width="7"/><path d="M-58 -250 H58 M-50 -262 H50" /><path d="M-50 -262 Q-34 -330 0 -346 Q34 -330 50 -262" fill="#F6EEDB"/><path d="M0 -346 V-372"/><circle cx="0" cy="-382" r="10" fill="#fff"/>'
+      f'<path d="M-106 -14 H106 M-60 -186 H60" stroke="{L}"/>'+''.join(f'<path d="M{k*34} -120 l17 24 l-17 24 l-17 -24 Z" stroke="{L}" fill="#FDFBF6"/>' for k in (-2,-1,0,1,2))+'</g>')
+
+def finjan(x,y,s=1):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-50 -78 Q-46 -8 -22 0 H22 Q46 -8 50 -78 Z" fill="#fff" stroke-width="2.6"/><ellipse cx="0" cy="-78" rx="50" ry="12" fill="#EFE3C8"/><path d="M-44 -46 q11 14 22 0 t22 0 t22 0 t22 0" stroke="{L}"/>'
+      f'<path d="M-14 -108 q-16 -26 0 -50 t0 -50 M16 -108 q-16 -26 0 -50 t0 -50" stroke="{L}"/></g>')
+
+def lens(cx,cy,r,hl=300):
+    import math
+    k=math.sqrt(.5); a=cx+r*k; b=cy+r*k
+    return (f'<path d="M{a+12} {b+12} L{a+50} {b+50}" stroke-width="12"/><path d="M{a+50} {b+50} L{a+hl*k} {b+hl*k}" stroke="{G}" stroke-width="48"/><path d="M{a+54} {b+54} L{a+hl*k-4} {b+hl*k-4}" stroke="#F3E7CC" stroke-width="38"/>'
+      f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FDFBF6" stroke-width="10"/><circle cx="{cx}" cy="{cy}" r="{r-22}" stroke="{L}"/><path d="M{cx-r*0.72} {cy-r*0.4} A{r*0.82} {r*0.82} 0 0 1 {cx-r*0.3} {cy-r*0.76}" stroke="{L}" stroke-width="5"/>')
+
+def person(x,y,s=1):
+    return f'<g transform="translate({x},{y}) scale({s})"><circle cx="0" cy="-104" r="13" fill="#fff"/><path d="M-18 0 L-20 -76 Q-18 -88 0 -88 Q18 -88 20 -76 L18 0 Z" fill="#fff"/></g>'
+
+def walkway_scene(w=1080,h=620):
+    # shaded, cooled promenade: arched canopy in one-point rhythm, trees, people, towers behind
+    b=h-70; body=DEFS+sun(w*0.72,170,180)
+    for a in ((110,70,330,0),(196,60,270,1),(800,66,300,0),(880,74,380,1)): body+=tower(a[0],b,a[1],a[2],a[3])
+    x=60
+    while x<w-100:
+        body+=f'<path d="M{x} {b} V{b-170} Q{x+96} {b-292} {x+192} {b-170} V{b}" fill="#fff" fill-opacity="0.86" stroke-width="2.6"/><path d="M{x+16} {b} V{b-164} Q{x+96} {b-268} {x+176} {b-164} V{b}" stroke="{L}"/>'
+        for k in (64,96,128): body+=f'<path d="M{x+k} {b-206} q8 12 0 24 t0 24" stroke="{L}" stroke-width="2"/>'
+        x+=192
+    for p in ((150,.9),(190,.72),(440,.9),(730,.86),(768,.86),(930,.75)): body+=person(p[0],b,p[1])
+    body+=tree(348,b,70,30)+tree(590,b,70,30)
+    return _svg(w,h,body+f'<path d="M20 {b} H{w-20}" stroke-width="2.8"/><path d="M60 {b+18} H{w-60}" stroke="{L}"/>')
+
+def briefcase(x,y,w,h):
+    return (f'<path d="M{x+w*0.34} {y} V{y-58} Q{x+w*0.34} {y-96} {x+w*0.34+38} {y-96} H{x+w*0.66-38} Q{x+w*0.66} {y-96} {x+w*0.66} {y-58} V{y}" stroke-width="12"/>'
+      f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="44" fill="#fff" stroke-width="4"/><rect x="{x+18}" y="{y+18}" width="{w-36}" height="{h-36}" rx="30" stroke="{L}" stroke-dasharray="10 9"/>'
+      +''.join(f'<rect x="{x+w*q-34}" y="{y-16}" width="68" height="52" rx="8" fill="#EFE3C8"/><circle cx="{x+w*q}" cy="{y+10}" r="7" fill="#fff"/>' for q in (0.2,0.8)))
+
+def lift(cx,y,w=620,h=760,ang=38):
+    # classic elevator: half-dial floor indicator above half-open doors
+    import math
+    l=cx-w/2; r=w*0.36; dy=y+r+30; t=dy+50
+    out=f'<path d="M{cx-r} {dy} A{r} {r} 0 0 1 {cx+r} {dy} Z" fill="#FDFBF6" stroke-width="3.4"/>'
+    for k in range(9):
+        a=math.radians(180-k*22.5); out+=f'<path d="M{cx+r*.84*math.cos(a)} {dy-r*.84*math.sin(a)} L{cx+r*.94*math.cos(a)} {dy-r*.94*math.sin(a)}"/>'
+    a=math.radians(ang); out+=f'<path d="M{cx} {dy} L{cx+r*.74*math.cos(a)} {dy-r*.74*math.sin(a)}" stroke-width="6"/><circle cx="{cx}" cy="{dy}" r="14" fill="{G}"/>'
+    out+=f'<rect x="{l}" y="{t}" width="{w}" height="{h}" stroke-width="4" fill="#fff"/><rect x="{l+22}" y="{t+22}" width="{w-44}" height="{h-22}" fill="#FBF5E6"/>'
+    dw=w*0.2
+    for x in (l+22,l+w-22-dw): out+=f'<rect x="{x}" y="{t+22}" width="{dw}" height="{h-22}" fill="#fff"/><path d="M{x+dw/2} {t+60} V{t+h-40}" stroke="{L}"/>'
+    bx=l+w+50
+    return out+f'<rect x="{bx}" y="{t+h*0.42}" width="56" height="130" rx="28" fill="#fff"/><path d="M{bx+16} {t+h*.42+50} l12 -18 l12 18 Z M{bx+16} {t+h*.42+82} l12 18 l12 -18 Z" fill="{G}"/><path d="M{l-70} {t+h} H{l+w+150}" stroke-width="3"/>'
