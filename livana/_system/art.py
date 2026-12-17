@@ -1779,3 +1779,63 @@ def lift(cx,y,w=620,h=760,ang=38):
     for x in (l+22,l+w-22-dw): out+=f'<rect x="{x}" y="{t+22}" width="{dw}" height="{h-22}" fill="#fff"/><path d="M{x+dw/2} {t+60} V{t+h-40}" stroke="{L}"/>'
     bx=l+w+50
     return out+f'<rect x="{bx}" y="{t+h*0.42}" width="56" height="130" rx="28" fill="#fff"/><path d="M{bx+16} {t+h*.42+50} l12 -18 l12 18 Z M{bx+16} {t+h*.42+82} l12 18 l12 -18 Z" fill="{G}"/><path d="M{l-70} {t+h} H{l+w+150}" stroke-width="3"/>'
+
+# ---- added 17 Dec 2026 ----
+def dunes(w=1080,b=420,hs=(150,110,70)):
+    # layered sand dunes with crest shadow lines; b = ground y
+    H=hs; out=''
+    for i,(x0,pk,x1,h) in enumerate(((-40,w*.30,w*.72,H[0]),(w*.36,w*.76,w+60,H[1]),(-60,w*.46,w+40,H[2]))):
+        out+=f'<path d="M{x0} {b} Q{(x0+pk)/2} {b-h*.35} {pk} {b-h} Q{pk+(x1-pk)*.35} {b-h*.35} {x1} {b} Z" fill="{("#fff","#FDFAF3","#FBF5E6")[i]}" stroke-width="2.4"/>'
+        out+=f'<path d="M{pk} {b-h} Q{pk-40} {b-h*.55} {pk+30} {b-h*.3} T{pk+10} {b}" stroke="{L}" stroke-width="2"/>'
+        for k in range(1,4): out+=f'<path d="M{x0+(pk-x0)*(.35+.1*k)} {b-8-k*6} q60 -14 {110-k*18} -{10+k*4}" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def balloon(cx,cy,r=150):
+    out=f'<path d="M{cx-r*.34} {cy+r*1.28} C{cx-r*.6} {cy+r*.85} {cx-r} {cy+r*.6} {cx-r} {cy} A{r} {r} 0 0 1 {cx+r} {cy} C{cx+r} {cy+r*.6} {cx+r*.6} {cy+r*.85} {cx+r*.34} {cy+r*1.28} Z" fill="#fff" stroke-width="3.4"/>'
+    for k,f in ((.62,'#F3E7CC'),(.22,'#fff')):
+        out+=f'<path d="M{cx} {cy-r} C{cx-r*k*1.5} {cy-r*.7} {cx-r*k*1.4} {cy+r*.6} {cx-r*k*.34} {cy+r*1.28} H{cx+r*k*.34} C{cx+r*k*1.4} {cy+r*.6} {cx+r*k*1.5} {cy-r*.7} {cx} {cy-r} Z" fill="{f}"/>'
+    y=cy+r*1.28
+    return out+f'<path d="M{cx-r*.32} {y} L{cx-r*.2} {y+r*.4} M{cx+r*.32} {y} L{cx+r*.2} {y+r*.4}"/><path d="M{cx-r*.24} {y+r*.4} H{cx+r*.24} L{cx+r*.18} {y+r*.72} H{cx-r*.18} Z" fill="#EFE3C8" stroke-width="3"/>'
+
+def rail_persp(cx,top,bot,w0=24,w1=620,n=13):
+    # railway track running to a vanishing point
+    out=''
+    for k in range(n):
+        t=(k/(n-1))**2.2; y=top+(bot-top)*t; w=(w0+(w1-w0)*t)*1.28
+        out+=f'<path d="M{cx-w/2:.1f} {y:.1f} H{cx+w/2:.1f}" stroke="{L}" stroke-width="{2+16*t:.1f}" stroke-linecap="butt"/>'
+    for s in (-1,1): out+=f'<path d="M{cx+s*w0/2} {top} L{cx+s*(w1/2-12)} {bot} H{cx+s*(w1/2+12)} Z" fill="{G}"/>'
+    return out
+
+def swing_set(x,y,w=860,h=620,seats=((.3,.84),(.7,.84))):
+    out=f'<path d="M{x+50} {y} L{x-30} {y+h} M{x+50} {y} L{x+130} {y+h} M{x+w-50} {y} L{x+w-130} {y+h} M{x+w-50} {y} L{x+w+30} {y+h}" stroke-width="9"/><path d="M{x+10} {y} H{x+w-10}" stroke-width="14"/>'
+    for px,py in seats:
+        cx=x+w*px; yy=y+h*py
+        out+=f'<path d="M{cx-95} {y} V{yy} M{cx+95} {y} V{yy}" stroke-width="3" stroke-dasharray="9 6"/><rect x="{cx-112}" y="{yy}" width="224" height="24" rx="10" fill="#EFE3C8" stroke-width="3"/>'
+    return out+f'<path d="M{x-90} {y+h} H{x+w+90}" stroke-width="3"/>'
+
+def hopscotch(x,y,c=150,rows=(1,2,1,2),g=0):
+    # returns svg + cell centres, bottom row first
+    out='';pts=[]
+    for i,n in enumerate(rows):
+        yy=y-(i+1)*c
+        for k in range(n):
+            xx=x-n*c/2+k*c
+            out+=f'<rect x="{xx}" y="{yy}" width="{c}" height="{c}" fill="{"#FBF5E6" if n==1 else "#fff"}" stroke-width="4"/><rect x="{xx+8}" y="{yy+7}" width="{c-16}" height="{c-14}" stroke="{L}" stroke-dasharray="14 7"/>'
+            pts.append((xx+c/2,yy+c/2))
+    t=y-len(rows)*c
+    out+=f'<path d="M{x-c} {t} A{c} {c*.8} 0 0 1 {x+c} {t} Z" fill="#fff" stroke-width="4"/>'
+    return out,pts,(x,t-c*.36)
+
+def notice_board(x,y,w,h):
+    return (f'<path d="M{x+90} {y} V{y+h+130} M{x+w-90} {y} V{y+h+130}" stroke-width="16" stroke="{L}"/>'
+      f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke-width="5"/><rect x="{x+20}" y="{y+20}" width="{w-40}" height="{h-40}" fill="#FDFBF6" stroke="{L}"/>'
+      f'<path d="M{x-50} {y} L{x+w/2} {y-120} L{x+w+50} {y} Z" fill="#F3E7CC" stroke-width="5"/><path d="M{x+60} {y-16} L{x+w/2} {y-96} L{x+w-60} {y-16} Z" stroke="#fff"/>'
+      f'<path d="M{x-90} {y+h+130} H{x+w+90}" stroke-width="3"/>'+''.join(grass(gx,y+h+130,1.5) for gx in (x-40,x+w*.3,x+w*.66,x+w+30)))
+
+def crosswalk(x,y,w,h,n=6):
+    # zebra crossing in light perspective
+    out=''
+    for k in range(n):
+        a,b=k/n,(k+.55)/n; i=w*.2
+        out+=f'<path d="M{x+i+(w-2*i)*a} {y} H{x+i+(w-2*i)*b} L{x+w*b} {y+h} H{x+w*a} Z" fill="#EFE3C8" stroke="{L}"/>'
+    return f'<path d="M{x-60} {y} H{x+w+60} M{x-60} {y+h} H{x+w+60}" stroke-width="3"/>'+out
