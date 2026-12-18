@@ -1839,3 +1839,77 @@ def crosswalk(x,y,w,h,n=6):
         a,b=k/n,(k+.55)/n; i=w*.2
         out+=f'<path d="M{x+i+(w-2*i)*a} {y} H{x+i+(w-2*i)*b} L{x+w*b} {y+h} H{x+w*a} Z" fill="#EFE3C8" stroke="{L}"/>'
     return f'<path d="M{x-60} {y} H{x+w+60} M{x-60} {y+h} H{x+w+60}" stroke-width="3"/>'+out
+
+# ---- added 18 Dec 2026 ----
+def plot_split(x,y,w,h,split=True,houses=True,street=True,cars=True):
+    # TOP VIEW of a residential plot split into two independent plots: dashed split line, villa footprints,
+    # separate gate on the street side, a parking bay and a utility meter box per plot. Street along the bottom.
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FBF7EE" stroke-width="3"/>'
+    halves=[(x,w/2),(x+w/2,w/2)] if split else [(x,w)]
+    if split: out+=f'<path d="M{x+w/2} {y-30} L{x+w/2} {y+h+30}" stroke-width="3" stroke-dasharray="14 10"/>'
+    for i,(hx,hw) in enumerate(halves):
+        if houses:
+            fx,fy,fw,fh=hx+hw*0.18,y+h*0.12,hw*0.64,h*0.48
+            out+=f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="#fff" stroke-width="2.5"/>'
+            for k in range(1,6): out+=f'<path d="M{fx+k*fw/6} {fy+8} L{fx+k*fw/6-18} {fy+fh-8}" stroke="{L}" stroke-width="1.2"/>'
+            out+=f'<rect x="{fx+fw*0.55}" y="{fy+fh*0.12}" width="{fw*0.36}" height="{fh*0.36}" fill="#F3E7CC" stroke="{L}" stroke-width="1.4"/>'
+        gx=hx+hw*0.28
+        out+=f'<path d="M{gx} {y+h} L{gx+hw*0.16} {y+h}" stroke="#fff" stroke-width="6"/><path d="M{gx} {y+h-14} L{gx} {y+h+14} M{gx+hw*0.16} {y+h-14} L{gx+hw*0.16} {y+h+14}" stroke-width="3"/><path d="M{gx} {y+h} A{hw*0.16} {hw*0.16} 0 0 1 {gx+hw*0.16*0.7} {y+h-hw*0.16*0.7}" stroke="{L}" stroke-width="1.5" stroke-dasharray="4 5"/>'
+        if cars:
+            px,py,pw,ph=hx+hw*0.56,y+h*0.68,hw*0.3,h*0.26
+            out+=f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" stroke="{L}" stroke-width="1.6" stroke-dasharray="6 6"/><rect x="{px+pw*0.2}" y="{py+ph*0.12}" width="{pw*0.6}" height="{ph*0.76}" rx="{pw*0.14}" fill="#fff" stroke-width="2"/><path d="M{px+pw*0.26} {py+ph*0.34} L{px+pw*0.74} {py+ph*0.34}" stroke="{L}" stroke-width="1.4"/>'
+        mx=hx+hw*0.08
+        out+=f'<rect x="{mx}" y="{y+h-56}" width="26" height="36" fill="{G}" stroke="none"/><path d="M{mx+13} {y+h-20} L{mx+13} {y+h+46}" stroke="{G}" stroke-width="1.6" stroke-dasharray="3 5"/>'
+    if street:
+        out+=f'<path d="M{x-60} {y+h+46} L{x+w+60} {y+h+46}" stroke-width="2"/><path d="M{x-60} {y+h+120} L{x+w+60} {y+h+120}" stroke-width="2"/>'
+        k=x-40
+        while k<x+w+40: out+=f'<path d="M{k} {y+h+83} L{k+34} {y+h+83}" stroke="{L}" stroke-width="3"/>'; k+=70
+    return out
+
+def dim_line(x0,y0,x1,y1,tick=14):
+    # architectural dimension line with end ticks (label as HTML)
+    import math
+    a=math.atan2(y1-y0,x1-x0); nx,ny=-math.sin(a)*tick,math.cos(a)*tick
+    return f'<path d="M{x0} {y0} L{x1} {y1}" stroke-width="2"/><path d="M{x0-nx} {y0-ny} L{x0+nx} {y0+ny} M{x1-nx} {y1-ny} L{x1+nx} {y1+ny}" stroke-width="2"/><circle cx="{x0}" cy="{y0}" r="4" fill="{G}"/><circle cx="{x1}" cy="{y1}" r="4" fill="{G}"/>'
+
+def rehal(cx,y,s=1):
+    # folding wooden book stand (X shape) holding an open book with blank ruled pages; y = floor line
+    out=f'<path d="M{cx-150*s} {y} L{cx+110*s} {y-250*s} M{cx+150*s} {y} L{cx-110*s} {y-250*s}" stroke-width="{7*s}" />'
+    out+=f'<path d="M{cx-150*s} {y} L{cx+110*s} {y-250*s} M{cx+150*s} {y} L{cx-110*s} {y-250*s}" stroke="#fff" stroke-width="{3*s}"/>'
+    for d in (-1,1):
+        out+=f'<path d="M{cx} {y-150*s} Q{cx+d*90*s} {y-210*s} {cx+d*200*s} {y-190*s} L{cx+d*190*s} {y-330*s} Q{cx+d*90*s} {y-350*s} {cx} {y-295*s} Z" fill="#fff" stroke-width="{2.5*s}"/>'
+        for k in range(1,7):
+            t=k/7.5
+            out+=f'<path d="M{cx+d*22*s} {y-295*s+t*140*s} Q{cx+d*95*s} {y-335*s+t*140*s} {cx+d*176*s} {y-318*s+t*130*s}" stroke="{L}" stroke-width="1.3"/>'
+    out+=f'<path d="M{cx} {y-295*s} L{cx} {y-150*s}" stroke-width="{2.5*s}"/>'
+    out+=f'<path d="M{cx-190*s} {y} L{cx+190*s} {y}" stroke="{L}" stroke-width="2"/>'
+    return out
+
+def misbaha(cx,cy,r=90,n=33,bead=8):
+    # prayer beads loop with a tassel at the bottom
+    import math
+    out=''
+    for i in range(n):
+        a=math.pi/2+ (i+0.5)*(2*math.pi-0.5)/n +0.25
+        out+=f'<circle cx="{cx+r*math.cos(a):.1f}" cy="{cy+r*0.8*math.sin(a):.1f}" r="{bead}" fill="#fff" stroke-width="1.8"/>'
+    ty=cy+r*0.8
+    out+=f'<path d="M{cx} {ty} L{cx} {ty+40}" stroke-width="2"/><rect x="{cx-10}" y="{ty+40}" width="20" height="16" fill="{G}" stroke="none"/>'
+    for dx in (-12,-6,0,6,12): out+=f'<path d="M{cx} {ty+56} L{cx+dx} {ty+110}" stroke-width="1.5"/>'
+    return out
+
+def villa_plan(x,y,w,h):
+    # villa on its plot, top view: plot boundary, garden, pool, hatched built footprint (BUA) with a second-floor outline
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FBF7EE" stroke-width="3"/>'
+    fx,fy,fw,fh=x+w*0.14,y+h*0.1,w*0.58,h*0.52
+    out+=f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="#fff" stroke-width="3"/>'
+    k=fx-fh
+    while k<fx+fw:
+        a0=max(k,fx); b0=fy+(a0-k); a1=min(k+fh,fx+fw); b1=fy+(a1-k)
+        if a1>a0: out+=f'<path d="M{a0} {b0} L{a1} {b1}" stroke="{L}" stroke-width="1.2"/>'
+        k+=26
+    out+=f'<rect x="{fx+fw*0.08}" y="{fy+fh*0.1}" width="{fw*0.6}" height="{fh*0.6}" stroke-width="2" stroke-dasharray="10 8"/>'
+    out+=f'<rect x="{x+w*0.12}" y="{y+h*0.72}" width="{w*0.34}" height="{h*0.16}" rx="16" fill="#F3E7CC" stroke-width="2"/>'
+    out+=f'<path d="M{x+w*0.16} {y+h*0.8} q16 -8 32 0 t32 0 t32 0" stroke="#fff" stroke-width="2"/>'
+    for tx,ty in ((x+w*0.84,y+h*0.2),(x+w*0.86,y+h*0.5),(x+w*0.62,y+h*0.82),(x+w*0.84,y+h*0.82)):
+        out+=f'<circle cx="{tx}" cy="{ty}" r="{w*0.05}" stroke="{L}" stroke-width="1.8"/><circle cx="{tx}" cy="{ty}" r="{w*0.018}" fill="{L}" stroke="none"/>'
+    return out
