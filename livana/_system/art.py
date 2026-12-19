@@ -1913,3 +1913,85 @@ def villa_plan(x,y,w,h):
     for tx,ty in ((x+w*0.84,y+h*0.2),(x+w*0.86,y+h*0.5),(x+w*0.62,y+h*0.82),(x+w*0.84,y+h*0.82)):
         out+=f'<circle cx="{tx}" cy="{ty}" r="{w*0.05}" stroke="{L}" stroke-width="1.8"/><circle cx="{tx}" cy="{ty}" r="{w*0.018}" fill="{L}" stroke="none"/>'
     return out
+
+# ---- added 19 Dec 2026 ----
+def pen(x,y,l=360,rot=-35):
+    # fountain pen, x,y = nib tip
+    return (f'<g transform="rotate({rot} {x} {y})"><path d="M{x} {y} L{x+34} {y-12} L{x+34} {y+12} Z" fill="#fff"/><path d="M{x} {y} L{x+22} {y}" stroke="{L}"/>'
+      f'<rect x="{x+34}" y="{y-16}" width="{l*0.62}" height="32" rx="6" fill="#fff"/><rect x="{x+34+l*0.62}" y="{y-19}" width="{l*0.38}" height="38" rx="10" fill="#F6EEDB"/>'
+      f'<path d="M{x+34+l*0.62+20} {y-19} L{x+34+l*0.62+20} {y-34} L{x+34+l*0.95} {y-34}" stroke-width="3"/><path d="M{x+34+l*0.6} {y-16} V{y+16}" stroke-width="4"/></g>')
+
+def key_ring(cx,cy,s=1):
+    # ring with two keys hanging
+    k=lambda a:(f'<g transform="rotate({a} {cx} {cy})"><circle cx="{cx}" cy="{cy+70*s}" r="{22*s}" fill="#fff"/><circle cx="{cx}" cy="{cy+70*s}" r="{8*s}"/>'
+      f'<path d="M{cx} {cy+92*s} V{cy+190*s} M{cx} {cy+160*s} h{16*s} M{cx} {cy+178*s} h{22*s}" stroke-width="{4*s}"/></g>')
+    return f'<circle cx="{cx}" cy="{cy}" r="{40*s}" stroke-width="3"/>'+k(-22)+k(18)
+
+def lease_scene(w=1080,h=720):
+    # lease contract on a desk with pen, keys and a small plant
+    b=DEFS+sun(w*0.5,h*0.42,h*0.48)
+    b+=f'<path d="M60 {h-70} L{w-60} {h-70}" stroke="{L}" stroke-width="1.5"/>'
+    b+=doc(w*0.5-210,h*0.08,420,h*0.78,70,14,True,-4)
+    b+=f'<text x="{w*0.5-150}" y="{h*0.08+50}" font-family="MS" font-size="22" letter-spacing="6" fill="{G}" stroke="none" transform="rotate(-4 {w*0.5} {h*0.47})">LEASE</text>'
+    b+=pen(w*0.5+90,h*0.66,330,-28)
+    b+=key_ring(w*0.2,h*0.42,1.1)
+    # plant pot right
+    px=w*0.82; py=h-70
+    b+=f'<path d="M{px-50} {py-110} L{px+50} {py-110} L{px+38} {py} L{px-38} {py} Z" fill="#fff"/>'
+    for dx,dy in [(-60,-90),(-30,-150),(0,-180),(34,-150),(64,-96)]:
+        b+=f'<path d="M{px} {py-110} q{dx*0.2} {dy*0.6} {dx} {dy} q{-dx*0.5} {dy*-0.1} {-dx} {-dy}" fill="#FDFBF6"/>'
+    return _svg(w,h,b)
+
+def cheque(x,y,w=820,h=360):
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff" stroke-width="2.5"/><rect x="{x+16}" y="{y+16}" width="{w-32}" height="{h-32}" rx="8" stroke="{L}" stroke-width="1.2"/>'
+    out+=f'<path d="M{x+w-260} {y+70} H{x+w-50}" stroke="{L}" stroke-width="1.5"/><path d="M{x+50} {y+h-80} H{x+w*0.5}" stroke="{L}" stroke-width="1.5"/><path d="M{x+w-300} {y+h-80} q30 -40 60 -6 t60 -10 t60 4 t60 -8" stroke-width="2"/>'
+    out+=f'<rect x="{x+w-250}" y="{y+h-190}" width="200" height="60" rx="6" stroke="{L}"/>'
+    out+=''.join(f'<path d="M{x+50+k*22} {y+h-40} v-14" stroke="{L}" stroke-width="1.4"/>' for k in range(14))
+    return out
+
+def moving_box(x,y,w=760,h=560):
+    # open cardboard box, x,y = top-left of front face
+    d=w*0.22
+    out=f'<path d="M{x} {y} L{x+d} {y-d*0.55} L{x+w+d} {y-d*0.55} L{x+w} {y} Z" fill="#FDFBF6" stroke="{L}"/>'
+    out+=f'<path d="M{x} {y} L{x-60} {y-150} L{x+w*0.48} {y-150} L{x+w*0.5} {y}" fill="#fff"/><path d="M{x+w} {y} L{x+w+70} {y-150} L{x+w*0.52} {y-150} L{x+w*0.5} {y}" fill="#fff"/>'
+    out+=f'<path d="M{x+w} {y} L{x+w+d} {y-d*0.55} L{x+w+d} {y+h-d*0.55} L{x+w} {y+h} Z" fill="#F6EEDB"/>'
+    out+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="2.6"/><path d="M{x+w*0.5-50} {y} V{y+70} H{x+w*0.5+50} V{y}" stroke="{L}"/>'
+    out+=f'<path d="M{x+w-120} {y+h-90} l20 -34 l20 34 M{x+w-100} {y+h-124} v60 M{x+w-60} {y+h-90} l20 -34 l20 34 M{x+w-40} {y+h-124} v60" stroke="{L}" stroke-width="2"/>'
+    return out
+
+def window_view(x,y,w=640,h=820):
+    # arched window with curtains, skyline outside, sill with cup and plant
+    r=w/2
+    out=f'<path d="M{x} {y+h} V{y+r} A{r} {r} 0 0 1 {x+w} {y+r} V{y+h} Z" fill="#FDFBF6" stroke-width="3"/>'
+    out+=f'<clipPath id="wv"><path d="M{x+14} {y+h-14} V{y+r} A{r-14} {r-14} 0 0 1 {x+w-14} {y+r} V{y+h-14} Z"/></clipPath><g clip-path="url(#wv)">'
+    out+=sun(x+w*0.64,y+h*0.42,140)+f'<circle cx="{x+w*0.64}" cy="{y+h*0.42}" r="44" stroke="{L}"/>'
+    hs=[(0.08,0.36,60),(0.2,0.5,70),(0.33,0.3,50),(0.46,0.42,80),(0.6,0.26,56),(0.74,0.48,70),(0.88,0.34,64)]
+    for fx,fh,bw in hs:
+        bx=x+w*fx; bh=h*fh
+        out+=f'<rect x="{bx}" y="{y+h*0.8-bh}" width="{bw}" height="{bh}" fill="#fff" stroke="{L}" stroke-width="1.6"/>'
+        out+=''.join(f'<path d="M{bx+10} {y+h*0.8-bh+20+k*26} h{bw-20}" stroke="{L}" stroke-width="1"/>' for k in range(int(bh/26)-1))
+    out+=water(y+h*0.84,x+w,3,14).replace('M40',f'M{x+20}')
+    out+='</g>'
+    out+=f'<path d="M{x+w/2} {y+14} V{y+h}" stroke-width="3"/><path d="M{x} {y+r+80} H{x+w}" stroke-width="2"/>'
+    # curtains
+    out+=f'<path d="M{x-40} {y+60} Q{x+60} {y+h*0.45} {x+30} {y+h+10} L{x-40} {y+h+10} Z" fill="#fff" stroke-width="2.2"/><path d="M{x+w+40} {y+60} Q{x+w-60} {y+h*0.45} {x+w-30} {y+h+10} L{x+w+40} {y+h+10} Z" fill="#fff" stroke-width="2.2"/>'
+    out+=f'<path d="M{x-80} {y+56} H{x+w+80}" stroke-width="5"/>'
+    out+=f'<rect x="{x-70}" y="{y+h+10}" width="{w+140}" height="26" fill="#fff"/>'
+    return out
+
+def living_room(x,y,w=860,h=560):
+    # simple room: back wall window, sofa, lamp, rug, AC unit
+    out=f'<path d="M{x} {y+h} L{x+w} {y+h}" stroke="{L}" stroke-width="1.6"/>'
+    out+=f'<rect x="{x+w*0.1}" y="{y+40}" width="{w*0.36}" height="{h*0.48}" fill="#FDFBF6"/><path d="M{x+w*0.28} {y+40} V{y+40+h*0.48} M{x+w*0.1} {y+40+h*0.24} H{x+w*0.46}" stroke="{L}"/>'
+    out+=f'<rect x="{x+w*0.58}" y="{y+30}" width="{w*0.3}" height="70" rx="12" fill="#fff"/><path d="M{x+w*0.6} {y+80} H{x+w*0.86}" stroke="{L}"/>'
+    sx=x+w*0.18; sy=y+h-40
+    out+=f'<rect x="{sx}" y="{sy-170}" width="{w*0.56}" height="110" rx="26" fill="#fff"/><rect x="{sx-30}" y="{sy-110}" width="{w*0.56+60}" height="90" rx="22" fill="#fff"/>'
+    out+=f'<path d="M{sx+w*0.28} {sy-110} V{sy-20}" stroke="{L}"/><path d="M{sx} {sy-20} v20 M{sx+w*0.56} {sy-20} v20" stroke-width="3"/>'
+    out+=f'<ellipse cx="{x+w*0.46}" cy="{y+h+6}" rx="{w*0.42}" ry="16" stroke="{L}"/>'
+    lx=x+w*0.92
+    out+=f'<path d="M{lx} {y+h} V{y+h*0.38} M{lx-30} {y+h} H{lx+30}" stroke-width="2.4"/><path d="M{lx-46} {y+h*0.38} L{lx-28} {y+h*0.22} L{lx+28} {y+h*0.22} L{lx+46} {y+h*0.38} Z" fill="#FDFBF6"/>'
+    return out
+
+def viewfinder(x,y,w,h,c=70):
+    p=lambda a,b,dx,dy:f'<path d="M{a} {b+dy*c} V{b} H{a+dx*c}" stroke-width="5"/>'
+    return p(x,y,1,1)+p(x+w,y,-1,1)+p(x,y+h,1,-1)+p(x+w,y+h,-1,-1)+f'<circle cx="{x+w/2}" cy="{y+h/2}" r="18" stroke="{L}"/><path d="M{x+w/2-34} {y+h/2} h68 M{x+w/2} {y+h/2-34} v68" stroke="{L}"/><circle cx="{x+44}" cy="{y+44}" r="9" fill="{G}" stroke="none"/>'
