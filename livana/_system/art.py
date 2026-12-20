@@ -1995,3 +1995,74 @@ def living_room(x,y,w=860,h=560):
 def viewfinder(x,y,w,h,c=70):
     p=lambda a,b,dx,dy:f'<path d="M{a} {b+dy*c} V{b} H{a+dx*c}" stroke-width="5"/>'
     return p(x,y,1,1)+p(x+w,y,-1,1)+p(x,y+h,1,-1)+p(x+w,y+h,-1,-1)+f'<circle cx="{x+w/2}" cy="{y+h/2}" r="18" stroke="{L}"/><path d="M{x+w/2-34} {y+h/2} h68 M{x+w/2} {y+h/2-34} v68" stroke="{L}"/><circle cx="{x+44}" cy="{y+44}" r="9" fill="{G}" stroke="none"/>'
+
+# ---- added 20 Dec 2026 ----
+def passport(x,y,w=420,h=580,rot=0,fill='#fff'):
+    # closed passport booklet: spine, emblem (circle + simple falcon wings), title lines, chip mark
+    cx=x+w/2
+    out=f'<g transform="rotate({rot} {cx} {y+h/2})"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{fill}" stroke-width="2.6"/>'
+    out+=f'<path d="M{x+26} {y+8} V{y+h-8}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<path d="M{cx-w*0.24} {y+h*0.16} H{cx+w*0.24}" stroke="{L}" stroke-width="2"/><path d="M{cx-w*0.16} {y+h*0.21} H{cx+w*0.16}" stroke="{L}" stroke-width="1.4"/>'
+    ey=y+h*0.46; r=w*0.2
+    out+=f'<circle cx="{cx}" cy="{ey}" r="{r}"/><circle cx="{cx}" cy="{ey}" r="{r-10}" stroke="{L}" stroke-width="1.2"/>'
+    out+=f'<path d="M{cx} {ey-r*0.45} q-8 10 0 22 q8 -12 0 -22 M{cx} {ey-r*0.2} C{cx-r*0.3} {ey-r*0.4} {cx-r*0.7} {ey-r*0.2} {cx-r*0.66} {ey+r*0.15} C{cx-r*0.4} {ey} {cx-r*0.2} {ey+r*0.05} {cx} {ey+r*0.1} C{cx+r*0.2} {ey+r*0.05} {cx+r*0.4} {ey} {cx+r*0.66} {ey+r*0.15} C{cx+r*0.7} {ey-r*0.2} {cx+r*0.3} {ey-r*0.4} {cx} {ey-r*0.2} M{cx} {ey+r*0.1} L{cx-r*0.18} {ey+r*0.5} H{cx+r*0.18} Z" stroke-width="1.8"/>'
+    out+=f'<path d="M{cx-w*0.22} {y+h*0.76} H{cx+w*0.22}" stroke="{L}" stroke-width="2"/>'
+    out+=f'<rect x="{cx-30}" y="{y+h*0.84}" width="60" height="40" rx="6"/><path d="M{cx-30} {y+h*0.84+20} H{cx+30} M{cx} {y+h*0.84} V{y+h*0.84+40}" stroke="{L}" stroke-width="1.2"/></g>'
+    return out
+
+def residence_card(x,y,w=560,h=350,rot=0):
+    # ID-style residence card: photo box, chip, text lines, gold band
+    out=f'<g transform="rotate({rot} {x+w/2} {y+h/2})"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="#fff" stroke-width="2.6"/>'
+    out+=f'<rect x="{x}" y="{y+h*0.14}" width="{w}" height="{h*0.1}" fill="#F3EAD6" stroke="none"/>'
+    out+=f'<rect x="{x+w*0.06}" y="{y+h*0.34}" width="{w*0.24}" height="{h*0.5}" rx="10" stroke="{L}"/><circle cx="{x+w*0.18}" cy="{y+h*0.52}" r="{w*0.05}" stroke="{L}"/><path d="M{x+w*0.09} {y+h*0.82} q{w*0.09} {-h*0.16} {w*0.18} 0" stroke="{L}"/>'
+    out+=f'<rect x="{x+w*0.78}" y="{y+h*0.36}" width="{w*0.13}" height="{h*0.18}" rx="8"/><path d="M{x+w*0.78} {y+h*0.45} h{w*0.13} M{x+w*0.845} {y+h*0.36} v{h*0.18}" stroke="{L}" stroke-width="1.2"/>'
+    for k,ww in enumerate((0.36,0.28,0.32,0.2)):
+        out+=f'<path d="M{x+w*0.36} {y+h*(0.62+k*0.08)} h{w*ww}" stroke="{L}" stroke-width="2"/>'
+    out+='</g>'
+    return out
+
+def family(x,y,s=1):
+    # three simple line figures: adult, adult, child (y = ground)
+    def fig(fx,hh):
+        r=hh*0.13
+        return f'<circle cx="{fx}" cy="{y-hh+r}" r="{r}"/><path d="M{fx-hh*0.17} {y} V{y-hh*0.5} Q{fx-hh*0.17} {y-hh*0.72} {fx} {y-hh*0.72} Q{fx+hh*0.17} {y-hh*0.72} {fx+hh*0.17} {y-hh*0.5} V{y}"/>'
+    return fig(x,180*s)+fig(x+90*s,165*s)+fig(x+170*s,110*s)
+
+def balcony_view(x,y,w=900,h=1000):
+    # balcony at sunrise: railing in front, coffee cup + small plant on ledge, skyline and sea behind, awning top
+    out=sun(x+w*0.35,y+h*0.42,200)+f'<circle cx="{x+w*0.35}" cy="{y+h*0.42}" r="62" stroke="{L}"/>'
+    gb=y+h*0.62
+    for fx,fh,bw in [(0.02,0.18,70),(0.12,0.28,60),(0.52,0.36,80),(0.64,0.24,60),(0.74,0.44,70),(0.86,0.3,74)]:
+        bx=x+w*fx; bh=h*fh
+        out+=f'<rect x="{bx}" y="{gb-bh}" width="{bw}" height="{bh}" fill="#fff" stroke="{L}" stroke-width="1.6"/>'+''.join(f'<path d="M{bx+10} {gb-bh+20+k*24} h{bw-20}" stroke="{L}" stroke-width="1"/>' for k in range(int(bh/24)-1))
+    out+=etihad(x+w*0.25,gb,0.7)
+    out+=f'<path d="M{x} {gb} H{x+w}"/>'+''.join(f'<path d="M{x+30+i*20} {gb+22+i*16} q12 -5 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="{L}" stroke-width="1.5"/>' for i in range(3))
+    # awning
+    out+=f'<path d="M{x-40} {y+30} H{x+w+40}" stroke-width="4"/>'+''.join(f'<path d="M{x-40+i*(w+80)/10} {y+30} q{(w+80)/20} 50 {(w+80)/10} 0" fill="#fff"/>' for i in range(10))
+    # railing
+    ry=y+h*0.74
+    out+=f'<rect x="{x-40}" y="{ry}" width="{w+80}" height="24" fill="#fff" stroke-width="2.6"/>'
+    out+=''.join(f'<path d="M{x-20+i*48} {ry+24} V{y+h}" stroke-width="2"/>' for i in range(int((w+40)/48)+1))
+    out+=f'<path d="M{x-40} {y+h} H{x+w+40}" stroke-width="3"/>'
+    # cup + saucer on rail
+    cx=x+w*0.72
+    out+=f'<path d="M{cx-36} {ry} L{cx-30} {ry-60} H{cx+30} L{cx+36} {ry} Z" fill="#fff"/><path d="M{cx+32} {ry-46} q30 4 2 30" /><path d="M{cx-56} {ry} H{cx+56}" stroke-width="3"/>'
+    out+=''.join(f'<path d="M{cx-12+k*14} {ry-74} q-8 -14 0 -26 q8 -12 0 -24" stroke="{L}" stroke-width="1.5"/>' for k in range(3))
+    # plant pot
+    px=x+w*0.2
+    out+=f'<path d="M{px-34} {ry} L{px-26} {ry-56} H{px+26} L{px+34} {ry} Z" fill="#fff"/>'+''.join(f'<path d="M{px} {ry-56} q{dx*0.4} -40 {dx} -{dy}"/>' for dx,dy in [(-40,70),(-14,96),(14,100),(40,74),(0,60)])
+    return out
+
+def title_block(x,y,w,h,rows=4):
+    # architectural drawing sheet title block (grid)
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="2.4"/>'
+    out+=''.join(f'<path d="M{x} {y+h*k/rows} H{x+w}" stroke="{L}" stroke-width="1.3"/>' for k in range(1,rows))
+    return out
+
+def equity_column(x,y,w,h,frac_top=0.6):
+    # tall column split: top part hatched (mortgage), bottom solid gold (own capital)
+    th=h*frac_top
+    out=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="2.6"/>'
+    out+=f'<clipPath id="eqc"><rect x="{x}" y="{y}" width="{w}" height="{th}"/></clipPath><g clip-path="url(#eqc)" stroke="{L}" stroke-width="1.4">'+''.join(f'<path d="M{x+i*26} {y+th} L{x+i*26+th} {y}"/>' for i in range(-int(th/26)-2,int(w/26)+2))+'</g>'
+    out+=f'<rect x="{x}" y="{y+th}" width="{w}" height="{h-th}" fill="{G}" stroke="{G}"/>'
+    return out
