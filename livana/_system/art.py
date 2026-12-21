@@ -2066,3 +2066,91 @@ def equity_column(x,y,w,h,frac_top=0.6):
     out+=f'<clipPath id="eqc"><rect x="{x}" y="{y}" width="{w}" height="{th}"/></clipPath><g clip-path="url(#eqc)" stroke="{L}" stroke-width="1.4">'+''.join(f'<path d="M{x+i*26} {y+th} L{x+i*26+th} {y}"/>' for i in range(-int(th/26)-2,int(w/26)+2))+'</g>'
     out+=f'<rect x="{x}" y="{y+th}" width="{w}" height="{h-th}" fill="{G}" stroke="{G}"/>'
     return out
+
+# ---- added 21 Dec 2026 ----
+def ecg(x0,x1,y,beats=1,s=1,sw=3):
+    # heartbeat line from x0 to x1 with n beats
+    seg=(x1-x0)/beats; d=f'M{x0} {y}'
+    for i in range(beats):
+        m=x0+seg*(i+.5)-70*s
+        d+=f' L{m} {y} q{14*s} {-26*s} {28*s} 0 l{16*s} 0 l{10*s} {18*s} l{18*s} {-130*s} l{20*s} {180*s} l{16*s} {-68*s} l{12*s} 0 q{18*s} {-34*s} {36*s} 0'
+    return f'<path d="{d} L{x1} {y}" stroke-width="{sw}"/>'
+def plus(cx,cy,a,t,fill='none',sw=2,st=G):
+    # medical cross: half-length a, half-thickness t
+    return f'<path d="M{cx-t} {cy-a} H{cx+t} V{cy-t} H{cx+a} V{cy+t} H{cx+t} V{cy+a} H{cx-t} V{cy+t} H{cx-a} V{cy-t} H{cx-t} Z" fill="{fill}" stroke="{st}" stroke-width="{sw}"/>'
+def ambulance(x,y,s=1):
+    return f'<g transform="translate({x},{y}) scale({s})"><path d="M0 -16 V-88 H120 V-16 Z M120 -70 H154 L178 -42 V-16 H120" fill="#fff"/><path d="M130 -60 H150 L166 -42 H130 Z" stroke="{L}"/><path d="M0 -30 H178" stroke="{L}"/>{plus(58,-58,18,6,G,1)}<rect x="96" y="-98" width="22" height="10" fill="{G}"/><circle cx="38" cy="-14" r="15" fill="#fff"/><circle cx="142" cy="-14" r="15" fill="#fff"/><circle cx="38" cy="-14" r="5"/><circle cx="142" cy="-14" r="5"/></g>'
+def hospital(x,y,s=1):
+    # wide podium with drop-off canopy + 2 stepped ward blocks + cross sign (impression)
+    o=f'<path d="M0 0 V-90 H640 V0" fill="#fff"/><rect x="60" y="-300" width="230" height="210" fill="#fff"/><rect x="290" y="-390" width="250" height="300" fill="#fff"/><path d="M48 -300 H302 M278 -390 H552 M-14 -90 H654"/>'
+    for r in range(4):
+        for c in range(5): o+=f'<rect x="{80+c*42}" y="{-280+r*48}" width="26" height="28" stroke="{L}" stroke-width="1.5"/>'
+    for r in range(4):
+        for c in range(5): o+=f'<rect x="{312+c*44}" y="{-262+r*42}" width="28" height="24" stroke="{L}" stroke-width="1.5"/>'
+    o+=plus(415,-328,42,14,G,1)
+    for c in range(14):
+        if not 5<=c<=8: o+=f'<path d="M{24+c*46} -70 V-20" stroke="{L}"/>'
+    o+=f'<path d="M210 -64 H430 L446 -52 H194 Z" fill="#fff"/><path d="M212 -52 V0 M428 -52 V0"/><rect x="280" y="-46" width="80" height="46" stroke="{L}"/><path d="M320 -46 V0" stroke="{L}"/><path d="M552 -390 v-26 M530 -416 h44" stroke="{L}"/>'
+    return f'<g transform="translate({x},{y}) scale({s})">{o}</g>'
+def hospital_scene(w=1080,h=520):
+    b=h-60
+    o=DEFS+sun(w*.62,b-210,205)+gridshell(-60,b,300,90)+hospital(230,b,.98)+ambulance(890,b,.85)+palm(880,b,150,-1)+palm(200,b,120,1)+tree(1010,b,120,40)
+    return _svg(w,h,o+f'<path d="M0 {b} H{w}"/><path d="M60 {b+24} H{w-60}" stroke="{L}" stroke-dasharray="26 18"/>')
+def bicycle(x,y,r=190,wb=500):
+    # side view; wheels centred (x,y) and (x+wb,y); ticks for spokes so numbers fit inside
+    import math
+    o=''
+    for cx in (x,x+wb):
+        o+=f'<circle cx="{cx}" cy="{y}" r="{r}" stroke-width="5"/><circle cx="{cx}" cy="{y}" r="{r-14}" stroke="{L}"/>'
+        for k in range(36):
+            a=k*math.pi/18; o+=f'<path d="M{cx+(r-14)*math.cos(a):.1f} {y+(r-14)*math.sin(a):.1f} L{cx+(r-36)*math.cos(a):.1f} {y+(r-36)*math.sin(a):.1f}" stroke="{L}" stroke-width="1.4"/>'
+    t=y-r
+    o+=f'<path d="M{x+60} {t-20} L{x+wb/2-10} {t+190} L{x+wb-90} {t-60} L{x+150} {t-60} L{x+wb/2-10} {t+190} M{x+150} {t-60} L{x+136} {t-110} M{x+wb-90} {t-60} L{x+wb-54} {t+40}" stroke-width="0"/>'
+    bb=(x+wb/2,y+20); st=(x+wb/2-70,t-50); hd=(x+wb-118,t-60)
+    o+=f'<path d="M{bb[0]} {bb[1]} L{st[0]} {st[1]} L{hd[0]} {hd[1]} Z" stroke-width="5"/><path d="M{st[0]} {st[1]} L{x+r*.52} {y-r*.86} M{bb[0]} {bb[1]} L{x+r+2} {y+6} M{hd[0]} {hd[1]} L{x+wb-r*.5} {y-r*.87}" stroke-width="5"/>'
+    o+=f'<path d="M{st[0]} {st[1]} l-14 -46 M{st[0]-58} {st[1]-50} q50 -14 92 4" stroke-width="6"/><path d="M{hd[0]} {hd[1]} l-14 -44 l52 -8 q34 4 26 34 q-8 18 -30 14" stroke-width="5"/>'
+    o+=f'<circle cx="{bb[0]}" cy="{bb[1]}" r="26" fill="#fff" stroke-width="4"/><path d="M{bb[0]} {bb[1]} l22 44 m-16 6 h34" stroke-width="4"/>'
+    return o
+def surfer(x,y,s=1,rot=-14):
+    # crouched surfer on a board (figure as solid gold strokes)
+    return f'<g transform="translate({x},{y}) rotate({rot}) scale({s})"><path d="M-120 0 Q0 26 130 -14 Q20 -6 -120 0 Z" fill="#fff" stroke-width="3"/><path d="M-44 4 L-30 -44 L8 -52 M52 0 L36 -40 L6 -54" stroke-width="13"/><path d="M6 -54 L22 -108" stroke-width="18"/><path d="M20 -102 L74 -86 M18 -100 L-42 -112" stroke-width="9"/><circle cx="34" cy="-136" r="15" fill="{G}"/></g>'
+def big_wave(w=1080,h=640):
+    o=''
+    P=lambda k:f'M{-30+k*6} {h-20-k*4} C{190+k*14} {h-50-k*2} {300+k*16} {470+k*6} {340+k*15} {330+k*9} C{380+k*12} {170+k*13} {540+k*4} {70+k*17} {680-k*6} {120+k*14} C{800-k*16} {165+k*10} {820-k*22} {290+k*2} {730-k*12} {330-k*2}'
+    o+=f'<path d="{P(0)} C745 270 690 226 620 250 C520 288 530 450 650 520 C780 590 930 590 {w+30} 570 V{h+10} H-30 Z" fill="#FDFAF3" stroke-width="3.4"/>'
+    for k in range(1,6): o+=f'<path d="{P(k*1.6)}" stroke="{L}" stroke-width="1.8"/>'
+    for (x,y,r) in ((760,356,8),(786,322,5),(812,350,4),(744,392,5),(800,286,6),(780,392,3)): o+=f'<circle cx="{x}" cy="{y}" r="{r}"/>'
+    for k in range(3): o+=f'<path d="M{620+k*50} {h-70+k*22} q90 26 190 8 t{200-k*30} 4" stroke="{L}"/>'
+    return o
+def susp_bridge(x0,x1,y,hh=170):
+    a=x0+(x1-x0)*.27; b=x0+(x1-x0)*.73; o=f'<path d="M{x0} {y} H{x1}" stroke-width="3"/><path d="M{x0} {y+9} H{x1}" stroke="{L}"/>'
+    for p in (a,b): o+=f'<path d="M{p-7} {y+46} L{p-4} {y-hh} H{p+4} L{p+7} {y+46}" fill="#fff"/>'
+    o+=f'<path d="M{x0} {y} Q{(x0+a)/2} {y-hh*.3} {a} {y-hh} Q{(a+b)/2} {y+hh*.82} {b} {y-hh} Q{(x1+b)/2} {y-hh*.3} {x1} {y}"/>'
+    n=13
+    for i in range(1,n):
+        t=i/n; yy=(1-t)**2*(y-hh)+2*t*(1-t)*(y+hh*.82)+t*t*(y-hh); xx=a+(b-a)*t; o+=f'<path d="M{xx:.1f} {yy:.1f} V{y}" stroke="{L}" stroke-width="1.3"/>'
+    return o
+def surfboard(cx,y,w,h,fill='#fff',stripe=True):
+    a=w/2; o=f'<path d="M{cx} {y} C{cx+a*.9} {y+h*.16} {cx+a} {y+h*.38} {cx+a} {y+h*.58} C{cx+a} {y+h*.8} {cx+a*.6} {y+h*.95} {cx+a*.34} {y+h} Q{cx} {y+h*.975} {cx-a*.34} {y+h} C{cx-a*.6} {y+h*.95} {cx-a} {y+h*.8} {cx-a} {y+h*.58} C{cx-a} {y+h*.38} {cx-a*.9} {y+h*.16} {cx} {y} Z" fill="{fill}" stroke-width="2.6"/>'
+    if stripe: o+=f'<path d="M{cx} {y+18} V{y+h*.2} M{cx} {y+h*.8} V{y+h*.95}" stroke="{L}"/>'
+    return o
+def snow_globe(cx,cy,r=360):
+    # glass globe on a base with the skyline + palms inside
+    b=cy+r*.55; hw=(r*r-(b-cy)**2)**.5
+    o=DEFS+f'<clipPath id="sgc"><circle cx="{cx}" cy="{cy}" r="{r-8}"/></clipPath><g clip-path="url(#sgc)">'+sun(cx+r*.35,cy-r*.1,r*.6)+etihad(cx-r*.25,b,1.25)+tower(cx-r*.62,b,60,230)+tower(cx-r*.44,b,50,310,1)+tower(cx+r*.5,b,56,250)+palm(cx-r*.7,b,120)+palm(cx+r*.74,b,130,-1)
+    o+=f'<path d="M{cx-r} {b} Q{cx} {b-26} {cx+r} {b} V{cy+r} H{cx-r} Z" fill="#FBF5E6"/><path d="M{cx-r*.6} {b+50} q80 -20 170 0 t170 0 t150 0" stroke="{L}"/></g>'
+    o+=f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-width="4"/><path d="M{cx-r*.8} {cy-r*.28} Q{cx-r*.66} {cy-r*.68} {cx-r*.3} {cy-r*.82}" stroke="{L}" stroke-width="5"/>'
+    y=cy+r*.9; o+=f'<path d="M{cx-r*.5} {y} H{cx+r*.5} L{cx+r*.62} {y+110} H{cx-r*.62} Z" fill="#fff" stroke-width="3"/><path d="M{cx-r*.68} {y+110} H{cx+r*.68} V{y+140} H{cx-r*.68} Z" fill="{G}"/>'
+    return o
+def first_aid(x,y,w,h):
+    return f'<path d="M{x+w*.34} {y} V{y-56} Q{x+w*.34} {y-90} {x+w*.4} {y-90} H{x+w*.6} Q{x+w*.66} {y-90} {x+w*.66} {y-56} V{y}" stroke-width="10"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="46" fill="#fff" stroke-width="4"/><rect x="{x+20}" y="{y+20}" width="{w-40}" height="{h-40}" rx="32" stroke="{L}"/><rect x="{x+90}" y="{y-14}" width="70" height="40" rx="6" fill="{G}"/><rect x="{x+w-160}" y="{y-14}" width="70" height="40" rx="6" fill="{G}"/>'
+def catchment(cx,cy,r=330):
+    # service pin in the middle of dashed rings with small homes around
+    import math
+    o=''
+    for k,f in ((1,'#fff'),(.68,'#FDFAF3'),(.36,'#FBF5E6')): o+=f'<circle cx="{cx}" cy="{cy}" r="{r*k}" fill="{f}" stroke-dasharray="10 9"/>'
+    for a,k in ((25,.84),(95,.84),(160,.82),(215,.84),(285,.84),(335,.85),(60,.52),(190,.52),(310,.52)):
+        x=cx+r*k*math.cos(math.radians(a)); y=cy+r*k*math.sin(math.radians(a))
+        o+=f'<path d="M{x-24:.0f} {y+18:.0f} V{y-8:.0f} L{x:.0f} {y-30:.0f} L{x+24:.0f} {y-8:.0f} V{y+18:.0f} Z" fill="#fff"/><path d="M{x-6:.0f} {y+18:.0f} v-16 h12 v16" stroke="{L}"/>'
+    o+=f'<path d="M{cx} {cy+40} C{cx-70} {cy-30} {cx-62} {cy-110} {cx} {cy-110} C{cx+62} {cy-110} {cx+70} {cy-30} {cx} {cy+40} Z" fill="{G}"/>'+plus(cx,cy-52,26,9,'#fff',0,'none')
+    return o
