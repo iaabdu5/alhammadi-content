@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-22",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-1-goodmorning-sunrise.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-2-word-facilities-management.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/post-a3.jpg"
+    ],
+    "caption": "صيانة مجتمعك صار فيها روبوتات 🤖\n\nالدار للعقارات أعلنت يوم 8 ديسمبر عن أكبر أسطول روبوتات خدمة في المنطقة:\n• 330 روبوت في 35 من أصول الدار ومجتمعات تديرها في أبوظبي\n• 208 تشتغل الحين، و122 في الربع الأول 2027\n• في المشاريع السكنية والمباني التجارية والمدارس ووجهات التسوق\n• تنظيف الأرضيات والواجهات، توصيل الطلبات، دوريات أمن، كنس المواقف، الفحص واستقبال الزوار\n\nوشو يعني لك كمشتري؟ إدارة المبنى بعد التسليم تفرق في راحتك وفي قيمة بيتك. اسحب وشوف 5 أسئلة اسألها عن إدارة المبنى قبل لا توقّع.\n\nAldar Estates is rolling out 330 service robots across 35 Aldar assets and managed communities in Abu Dhabi: 208 already operating, 122 more in Q1 2027. Cleaning, façades, deliveries, security patrols, car parks, inspection and concierge. Swipe for 5 questions to ask about building management before you buy.\n\nالمصدر / Source: Aldar Estates announcement, 8 Dec 2026 (Sky News Arabia, Gulf News, Gulf Business). الأسئلة إرشادات عامة.\n\n#أبوظبي #عقارات_أبوظبي #الدار #ليفانا_العقارية #AbuDhabiRealEstate #Aldar #PropTech #AbuDhabi #LivanaRealEstate"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-3-teaser-robots.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-4-checklist-maintenance-ticket.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-5-myth-service-charges.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/post-b1.jpg",
+    "caption": "طالع من الشقة؟ رجّع تأمينك كامل 🔑📦\n\n5 خطوات قبل لا تسلّم المفاتيح:\n1. صوّر الشقة: فيديو لكل غرفة يوم الاستلام ويوم التسليم\n2. ارجع لعقدك: مدة الإشعار وشروط الإخلاء مكتوبة فيه\n3. صلّح ونظّف: الأضرار البسيطة قبل لا يعاين المالك\n4. سكّر الفواتير: الكهرباء والماء والإنترنت، واحتفظ بإثبات السداد\n5. سلّم بمحضر: المفاتيح مع ورقة استلام موقّعة من المالك أو الوسيط\n\nالتأمين يرجع حسب عقدك وحالة الشقة. هذي إرشادات عامة، مو استشارة قانونية.\n\nMoving out? 5 steps to get your security deposit back: film the flat at move-in and move-out, check your contract's notice and exit terms, fix and clean, settle and keep proof of utility bills, and hand over the keys with a signed handover note. General guidance, not legal advice.\n\n#أبوظبي #إيجار_أبوظبي #نصائح_عقارية #ليفانا_العقارية #AbuDhabi #AbuDhabiRent #TenantTips #LivanaRealEstate"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/50e8dacd27500cc2b1fa9acf447fff30c33b23be/livana/2026-12-22/story-6-teaser-deposit.jpg"
+   }
+  ]
+ }
+}
