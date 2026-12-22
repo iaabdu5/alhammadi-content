@@ -2154,3 +2154,81 @@ def catchment(cx,cy,r=330):
         o+=f'<path d="M{x-24:.0f} {y+18:.0f} V{y-8:.0f} L{x:.0f} {y-30:.0f} L{x+24:.0f} {y-8:.0f} V{y+18:.0f} Z" fill="#fff"/><path d="M{x-6:.0f} {y+18:.0f} v-16 h12 v16" stroke="{L}"/>'
     o+=f'<path d="M{cx} {cy+40} C{cx-70} {cy-30} {cx-62} {cy-110} {cx} {cy-110} C{cx+62} {cy-110} {cx+70} {cy-30} {cx} {cy+40} Z" fill="{G}"/>'+plus(cx,cy-52,26,9,'#fff',0,'none')
     return o
+
+# ---- Added 22 Dec 2026 ----
+def robot(x,y,s=1,face='#fff'):
+    # friendly service robot; x,y = bottom centre (wheels on ground)
+    w=150*s; h=170*s
+    bx=x-w/2; by=y-26*s-h
+    o=f'<circle cx="{x-w*0.3}" cy="{y-14*s}" r="{14*s}" fill="#fff"/><circle cx="{x+w*0.3}" cy="{y-14*s}" r="{14*s}" fill="#fff"/>'
+    o+=f'<rect x="{bx}" y="{by}" width="{w}" height="{h}" rx="{30*s}" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<path d="M{bx+18*s} {by+h-40*s} H{bx+w-18*s}" stroke="{L}"/>'
+    hw=120*s; hh=86*s; hx=x-hw/2; hy=by-hh-10*s
+    o+=f'<path d="M{x} {by} V{by-10*s}" stroke-width="3"/>'
+    o+=f'<rect x="{hx}" y="{hy}" width="{hw}" height="{hh}" rx="{24*s}" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<rect x="{hx+14*s}" y="{hy+14*s}" width="{hw-28*s}" height="{hh-28*s}" rx="{14*s}" fill="{face}" stroke="{L}"/>'
+    o+=f'<circle cx="{x-22*s}" cy="{hy+hh*0.45}" r="{7*s}" fill="{G}" stroke="none"/><circle cx="{x+22*s}" cy="{hy+hh*0.45}" r="{7*s}" fill="{G}" stroke="none"/>'
+    o+=f'<path d="M{x-14*s} {hy+hh*0.66} q{14*s} {10*s} {28*s} 0"/>'
+    o+=f'<path d="M{x} {hy} V{hy-28*s}"/><circle cx="{x}" cy="{hy-36*s}" r="{8*s}" fill="{G}" stroke="none"/>'
+    o+=f'<circle cx="{x}" cy="{by+h*0.38}" r="{22*s}" stroke="{L}"/><circle cx="{x}" cy="{by+h*0.38}" r="{8*s}" fill="#F3E7CC" stroke="none"/>'
+    return o
+
+def robot_arm(x,y,s=1,side=1,tool='brush'):
+    # arm from robot side point (x,y); side=1 right, -1 left
+    ex=x+side*60*s; ey=y+40*s; tx=ex+side*30*s; ty=ey+70*s
+    o=f'<path d="M{x} {y} L{ex} {ey} L{tx} {ty}" stroke-width="{5*s}"/><circle cx="{ex}" cy="{ey}" r="{6*s}" fill="#fff"/>'
+    if tool=='brush':
+        o+=f'<rect x="{tx-28*s}" y="{ty}" width="{56*s}" height="{14*s}" rx="{4*s}" fill="#fff"/>'+''.join(f'<path d="M{tx-22*s+k*11*s} {ty+14*s} v{16*s}" stroke="{L}"/>' for k in range(5))
+    else:
+        o+=f'<rect x="{tx-34*s}" y="{ty-6*s}" width="{68*s}" height="{54*s}" fill="#FBF5E6"/><path d="M{tx-34*s} {ty+12*s} H{tx+34*s} M{tx} {ty-6*s} V{ty+48*s}" stroke="{L}"/>'
+    return o
+
+def birds(x,y,n=3,s=1):
+    o=''
+    for i in range(n):
+        bx=x+i*46*s; by=y+(i%2)*18*s-(i//2)*8*s; k=s*(1-0.12*i)
+        o+=f'<path d="M{bx-16*k} {by} q{8*k} {-10*k} {16*k} 0 q{8*k} {-10*k} {16*k} 0" stroke-width="2"/>'
+    return o
+
+def robot_scene(w=1080,h=520):
+    # residential tower + mall arch, sweeping robot + delivery robot on a promenade
+    g=h-70
+    b=DEFS+sun(w*0.7,g-250,220)
+    b+=midrise(w*0.06,g,230,330,4)+tower(w*0.32,g,96,380,1)+tower(w*0.42,g,70,260)
+    b+=f'<path d="M{w*0.76} {g} V{g-150} A{w*0.11} {w*0.11} 0 0 1 {w*0.98} {g-150} V{g}" fill="#fff" stroke="{L}"/><path d="M{w*0.81} {g} V{g-140} A{w*0.06} {w*0.06} 0 0 1 {w*0.93} {g-140} V{g}" stroke="{L}"/>'
+    b+=palm(w*0.55,g,150,1)+palm(w*0.73,g,120,-1)+birds(w*0.6,g-330,3,1)
+    b+=f'<path d="M20 {g} H{w-20}"/><path d="M60 {g+24} H{w-60}" stroke="{L}" stroke-dasharray="26 18"/>'
+    b+=robot(w*0.36,g,0.95)+robot_arm(w*0.36+70,g-120,0.95,1,'brush')
+    b+=''.join(f'<path d="M{w*0.36+150+k*26} {g-8} q8 -10 16 0" stroke="{L}"/>' for k in range(3))
+    b+=robot(w*0.66,g,0.7)+robot_arm(w*0.66-52,g-92,0.7,-1,'box')
+    return b
+
+def toolbox(x,y,w=520,h=260):
+    # x,y = top-left of box body
+    o=f'<path d="M{x+w*0.32} {y} V{y-60} H{x+w*0.68} V{y}" stroke-width="6"/><path d="M{x+w*0.32+14} {y} V{y-46} H{x+w*0.68-14} V{y}" stroke="{L}"/>'
+    o+=f'<path d="M{x-10} {y} H{x+w+10} L{x+w} {y+70} H{x} Z" fill="#FBF5E6" stroke-width="2.6"/>'
+    o+=f'<rect x="{x}" y="{y+70}" width="{w}" height="{h-70}" rx="8" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<rect x="{x+w/2-34}" y="{y+56}" width="68" height="30" rx="6" fill="{G}" stroke="none"/>'
+    return o
+
+def wrench(x,y,l=300,rot=0):
+    return (f'<g transform="rotate({rot} {x} {y})"><path d="M{x} {y-14} H{x+l-60} M{x} {y+14} H{x+l-60}" stroke-width="2.6"/>'
+            f'<path d="M{x+l-60} {y-14} q20 -40 60 -36 l-26 30 l8 22 l22 8 l30 -26 q4 40 -36 60 q-30 6 -58 -16" fill="#fff" stroke-width="2.6"/>'
+            f'<circle cx="{x}" cy="{y}" r="22" fill="#fff" stroke-width="2.6"/><circle cx="{x}" cy="{y}" r="9" stroke="{L}"/></g>')
+
+def horizon_sunrise(w=1080,h=700):
+    # sea horizon at dawn: half sun with rays, Corniche low skyline, dhow and gulls
+    g=h*0.62
+    b=DEFS+sun(w/2,g,h*0.55)
+    b+=f'<path d="M{w/2-150} {g} A150 150 0 0 1 {w/2+150} {g}" fill="#FBF5E6" stroke-width="2.6"/>'
+    for i in range(13):
+        import math
+        a=math.pi*(i/12); r1=185; r2=250 if i%2==0 else 220
+        b+=f'<path d="M{w/2-r1*math.cos(a)} {g-r1*math.sin(a)} L{w/2-r2*math.cos(a)} {g-r2*math.sin(a)}" stroke="{L if i%2 else G}"/>'
+    xs=[(40,60,90),(110,46,140),(165,70,110),(800,60,120),(870,80,170),(960,56,100)]
+    for bx,bw,bh in xs:
+        b+=f'<rect x="{bx}" y="{g-bh}" width="{bw}" height="{bh}" fill="#fff" stroke="{L}" stroke-width="1.6"/>'
+    b+=f'<path d="M20 {g} H{w-20}" stroke-width="2.4"/>'+water(g+30,w,4,18)
+    b+=dhow(w*0.66,g+70,0.9) if 'dhow' in globals() else ''
+    b+=birds(w*0.2,g-300,3,1.2)+birds(w*0.72,g-380,2,0.9)
+    return b
