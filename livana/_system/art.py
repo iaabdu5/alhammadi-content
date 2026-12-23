@@ -2232,3 +2232,105 @@ def horizon_sunrise(w=1080,h=700):
     b+=dhow(w*0.66,g+70,0.9) if 'dhow' in globals() else ''
     b+=birds(w*0.2,g-300,3,1.2)+birds(w*0.72,g-380,2,0.9)
     return b
+
+# ---- added 23 Dec 2026 ----
+def shovel(x,y,l=520,rot=-20):
+    # spade standing in a mound of soil (groundbreaking); x,y = blade tip
+    s=f'<g transform="rotate({rot} {x} {y})">'
+    s+=f'<path d="M{x-48} {y-150} L{x+48} {y-150} L{x+44} {y-40} Q{x} {y+10} {x-44} {y-40} Z" fill="#fff" stroke-width="2.6"/>'
+    s+=f'<path d="M{x-30} {y-120} L{x-28} {y-50}" stroke="{L}" stroke-width="1.4"/>'
+    s+=f'<path d="M{x-8} {y-150} L{x-8} {y-l} M{x+8} {y-150} L{x+8} {y-l}" stroke-width="2.4"/>'
+    s+=f'<path d="M{x-40} {y-l} L{x+40} {y-l} Q{x+44} {y-l-46} {x} {y-l-50} Q{x-44} {y-l-46} {x-40} {y-l}" fill="#fff" stroke-width="2.4"/>'
+    s+=f'<path d="M{x-10} {y-l-28} L{x+10} {y-l-28}" stroke="{L}"/>'
+    s+='</g>'
+    return s
+
+def soil_mound(cx,y,w=420,h=70):
+    out=f'<path d="M{cx-w/2} {y} Q{cx-w/4} {y-h} {cx} {y-h*0.9} Q{cx+w/4} {y-h} {cx+w/2} {y} Z" fill="#FBF5E6" stroke-width="2.2"/>'
+    for dx,dy in [(-120,-18),(-60,-34),(10,-28),(80,-36),(140,-16),(-20,-48)]:
+        out+=f'<circle cx="{cx+dx}" cy="{y+dy}" r="3" fill="{L}" stroke="none"/>'
+    return out
+
+def hard_hat(cx,y,w=360):
+    # safety helmet, y = brim bottom
+    h=w*0.5
+    out=f'<path d="M{cx-w/2-30} {y} L{cx+w/2+30} {y} L{cx+w/2+30} {y-18} L{cx-w/2-30} {y-18} Z" fill="#fff" stroke-width="2.6"/>'
+    out+=f'<path d="M{cx-w/2} {y-18} Q{cx-w/2} {y-18-h} {cx} {y-18-h} Q{cx+w/2} {y-18-h} {cx+w/2} {y-18}" fill="#fff" stroke-width="2.6"/>'
+    out+=f'<path d="M{cx-w*0.12} {y-18-h+4} L{cx-w*0.12} {y-18} M{cx+w*0.12} {y-18-h+4} L{cx+w*0.12} {y-18}" stroke="{L}" stroke-width="2"/>'
+    out+=f'<path d="M{cx-w*0.12} {y-18-h+4} Q{cx} {y-24-h} {cx+w*0.12} {y-18-h+4}" />'
+    return out
+
+def resort_tower(x,y,w,h,curve=1):
+    # slim residential tower with curved balcony bands
+    out=f'<path d="M{x} {y} L{x} {y-h+30} Q{x} {y-h} {x+w/2} {y-h} Q{x+w} {y-h} {x+w} {y-h+30} L{x+w} {y}" fill="#fff" stroke-width="2.2"/>'
+    k=0; yy=y-26
+    while yy>y-h+46:
+        out+=f'<path d="M{x-6} {yy} Q{x+w/2} {yy+(6*curve)} {x+w+6} {yy}" stroke="{L if k%2 else G}" stroke-width="{1.2 if k%2 else 1.6}"/>'
+        yy-=26; k+=1
+    return out
+
+def beach_resort_scene(w=1080,h=560,crane_on=True):
+    # impression: three waterfront towers, beach club pavilion, infinity pool edge, palms, parasols, sea
+    g=h-150
+    b=DEFS+sun(w*0.78,g-300,150)
+    b+=resort_tower(w*0.24,g,120,330,1)+resort_tower(w*0.40,g,130,400,-1)+resort_tower(w*0.57,g,120,300,1)
+    if crane_on: b+=crane(w*0.73,g,380,190)
+    # beach club pavilion with wavy roof
+    px=w*0.06
+    b+=f'<path d="M{px} {g} L{px} {g-70} M{px+170} {g} L{px+170} {g-70}"/><path d="M{px-20} {g-70} q50 -40 105 0 t105 0" fill="#fff" stroke-width="2.4"/>'
+    # infinity pool edge
+    b+=f'<path d="M{w*0.22} {g+8} H{w*0.70}" stroke-width="3"/><path d="M{w*0.24} {g+22} q14 -5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="{L}" stroke-width="1.4"/>'
+    b+=palm(w*0.20,g,150,1)+palm(w*0.75,g,130,-1)+palm(w*0.90,g,170,1)
+    b+=f'<path d="M20 {g} H{w-20}" stroke-width="2.2"/>'
+    # sand + parasols + loungers
+    b+=f'<path d="M20 {g+60} Q{w*0.3} {g+40} {w*0.55} {g+58} T{w-20} {g+52}" stroke="{L}" stroke-width="1.6"/>'
+    b+=umbrella(w*0.12,g+56,100,52)+lounger(w*0.15,g+56,0.7)+umbrella(w*0.84,g+56,100,52)+lounger(w*0.62,g+56,0.7)
+    b+=water(g+90,w,3,18)+dhow(w*0.40,g+128,0.7)
+    return b
+
+def sofa(x,y,w=520,h=200):
+    # three-seat sofa line art, x,y = bottom-left of feet
+    out=f'<path d="M{x+20} {y} L{x+20} {y-20} M{x+w-20} {y} L{x+w-20} {y-20}" stroke-width="2.4"/>'
+    out+=f'<rect x="{x}" y="{y-h*0.55}" width="{w}" height="{h*0.35}" rx="16" fill="#fff" stroke-width="2.4"/>'
+    out+=f'<path d="M{x+40} {y-h*0.55} L{x+40} {y-h} Q{x+40} {y-h-14} {x+56} {y-h-14} L{x+w-56} {y-h-14} Q{x+w-40} {y-h-14} {x+w-40} {y-h} L{x+w-40} {y-h*0.55}" fill="#fff" stroke-width="2.4"/>'
+    for k in (1,2): out+=f'<path d="M{x+40+(w-80)*k/3} {y-h-10} L{x+40+(w-80)*k/3} {y-h*0.55}" stroke="{L}" stroke-width="1.4"/>'
+    out+=f'<rect x="{x-14}" y="{y-h*0.85}" width="54" height="{h*0.65}" rx="22" fill="#fff" stroke-width="2.4"/><rect x="{x+w-40}" y="{y-h*0.85}" width="54" height="{h*0.65}" rx="22" fill="#fff" stroke-width="2.4"/>'
+    out+=f'<rect x="{x+70}" y="{y-h*0.98}" width="80" height="62" rx="12" fill="#FBF5E6" stroke-width="1.8" transform="rotate(-8 {x+110} {y-h*0.7})"/>'
+    return out
+
+def floor_lamp(x,y,h=420):
+    out=f'<path d="M{x} {y} L{x} {y-h} M{x-46} {y} L{x+46} {y}" stroke-width="2.4"/>'
+    out+=f'<path d="M{x-70} {y-h+40} L{x-44} {y-h-70} L{x+44} {y-h-70} L{x+70} {y-h+40} Z" fill="#fff" stroke-width="2.4"/>'
+    out+=f'<path d="M{x-56} {y-h+10} L{x+56} {y-h+10}" stroke="{L}" stroke-width="1.4"/>'
+    return out
+
+def side_table(x,y,w=150,h=150):
+    out=f'<path d="M{x} {y-h} L{x+w} {y-h} M{x+16} {y-h} L{x+10} {y} M{x+w-16} {y-h} L{x+w-10} {y} M{x+14} {y-h*0.45} L{x+w-14} {y-h*0.45}" stroke-width="2.4"/>'
+    out+=f'<path d="M{x+w/2-26} {y-h} L{x+w/2-20} {y-h-50} L{x+w/2+20} {y-h-50} L{x+w/2+26} {y-h} Z" fill="#fff"/><path d="M{x+w/2} {y-h-50} q-30 -40 -10 -80 M{x+w/2} {y-h-50} q24 -30 34 -64 M{x+w/2} {y-h-50} q2 -46 -2 -96" stroke="{L}" stroke-width="1.6"/>'
+    return out
+
+def furnished_scene(w=900,h=520):
+    y=h-40
+    b=f'<path d="M30 {y} H{w-30}"/>'
+    b+=picture_frame(w*0.30,40,300,190,nail=True) if 'picture_frame' in globals() else ''
+    b+=floor_lamp(w*0.12,y,330)+sofa(w*0.22,y,w*0.52,210)+side_table(w*0.80,y,130,140)
+    b+=f'<path d="M{w*0.18} {y+16} H{w*0.82}" stroke="{L}" stroke-width="1.4"/>'
+    return b
+
+def porthole_sea(cx,cy,r=360):
+    # round window frame with sun, sea, dhow and gulls inside
+    import math
+    b=DEFS+f'<clipPath id="ph{int(cx)}"><circle cx="{cx}" cy="{cy}" r="{r-28}"/></clipPath>'
+    b+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke-width="3"/><circle cx="{cx}" cy="{cy}" r="{r-28}" stroke-width="2"/>'
+    for i in range(12):
+        a=2*math.pi*i/12
+        b+=f'<circle cx="{cx+(r-14)*math.cos(a)}" cy="{cy+(r-14)*math.sin(a)}" r="5" fill="{L}" stroke="none"/>'
+    g=cy+60
+    inner=sun(cx,g,240)+f'<path d="M{cx-110} {g} A110 110 0 0 1 {cx+110} {g}" fill="#FBF5E6" stroke-width="2.6"/>'
+    inner+=f'<path d="M{cx-r} {g} H{cx+r}" stroke-width="2.4"/>'
+    for i in range(5):
+        yy=g+30+i*34; inner+=f'<path d="M{cx-r+40+i*20} {yy} q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="{L}" stroke-width="1.5"/>'
+    inner+=dhow(cx+90,g+120,0.8)+birds(cx-200,g-210,3,1.1)
+    inner+=resort_tower(cx-300,g,60,150)+resort_tower(cx-230,g,64,190,-1)+resort_tower(cx-160,g,58,130)
+    b+=f'<g clip-path="url(#ph{int(cx)})">{inner}</g>'
+    return b
