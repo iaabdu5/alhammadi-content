@@ -2334,3 +2334,96 @@ def porthole_sea(cx,cy,r=360):
     inner+=resort_tower(cx-300,g,60,150)+resort_tower(cx-230,g,64,190,-1)+resort_tower(cx-160,g,58,130)
     b+=f'<g clip-path="url(#ph{int(cx)})">{inner}</g>'
     return b
+
+# ---- added 24 Dec 2026 ----
+def loan_house(x,y,w,h,pct=0.8,roof=None,hid='lh'):
+    """House outline (x,y = bottom-left). Body split vertically: left pct hatched (bank), rest solid gold (you)."""
+    roof=roof or int(h*0.45)
+    bx=x+w*pct
+    s=(f'<defs><pattern id="{hid}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+       f'<path d="M0 0 V16" stroke="{L}" stroke-width="5"/></pattern>'
+       f'<clipPath id="{hid}c"><path d="M{x} {y} V{y-h} L{x+w/2} {y-h-roof} L{x+w} {y-h} V{y} Z"/></clipPath></defs>')
+    s+=f'<g clip-path="url(#{hid}c)"><rect x="{x}" y="{y-h-roof}" width="{w*pct}" height="{h+roof}" fill="url(#{hid})" stroke="none"/>'
+    s+=f'<rect x="{bx}" y="{y-h-roof}" width="{w*(1-pct)}" height="{h+roof}" fill="{G}" stroke="none"/></g>'
+    s+=f'<path d="M{x} {y} V{y-h} L{x+w/2} {y-h-roof} L{x+w} {y-h} V{y} Z" stroke-width="3"/>'
+    s+=f'<path d="M{bx} {y-h-roof*(1-abs(bx-x-w/2)/(w/2))+2} V{y}" stroke="#fff" stroke-width="5"/>'
+    # chimney + door
+    cx=x+w*0.74
+    s+=f'<path d="M{cx} {y-h-roof*0.52} V{y-h-roof*0.85} H{cx+w*0.09} V{y-h-roof*0.34}" stroke-width="3"/>'
+    s+=f'<path d="M{x-40} {y} H{x+w+40}" stroke-width="3"/>'
+    return s
+
+def hourglass(cx,top,h=520,w=300):
+    s=f'<path d="M{cx-w/2-20} {top} H{cx+w/2+20} M{cx-w/2-20} {top+h} H{cx+w/2+20}" stroke-width="6"/>'
+    s+=f'<path d="M{cx-w/2-20} {top-14} H{cx+w/2+20} M{cx-w/2-20} {top+h+14} H{cx+w/2+20}" stroke-width="2"/>'
+    for sx in (-1,1):
+        s+=f'<path d="M{cx+sx*(w/2+8)} {top} V{top+h}" stroke="{L}" stroke-width="5"/>'
+    m=top+h/2
+    s+=(f'<path d="M{cx-w/2} {top+10} C{cx-w/2} {m-90} {cx-18} {m-40} {cx-14} {m} C{cx-18} {m+40} {cx-w/2} {m+90} {cx-w/2} {top+h-10} '
+        f'H{cx+w/2} C{cx+w/2} {m+90} {cx+18} {m+40} {cx+14} {m} C{cx+18} {m-40} {cx+w/2} {m-90} {cx+w/2} {top+10} Z" stroke-width="3"/>')
+    # sand top (small) and bottom (pile) + stream
+    s+=f'<path d="M{cx-w*0.30} {m-120} C{cx-w*0.2} {m-60} {cx-20} {m-30} {cx} {m-8} C{cx+20} {m-30} {cx+w*0.2} {m-60} {cx+w*0.30} {m-120} Z" fill="{G}" stroke="none"/>'
+    s+=f'<path d="M{cx} {m} V{top+h-110}" stroke="{G}" stroke-width="3" stroke-dasharray="4 7"/>'
+    s+=f'<path d="M{cx-w/2+6} {top+h-10} C{cx-w*0.35} {top+h-70} {cx-40} {top+h-110} {cx} {top+h-112} C{cx+40} {top+h-110} {cx+w*0.35} {top+h-70} {cx+w/2-6} {top+h-10} Z" fill="{G}" stroke="none"/>'
+    return s
+
+def newspaper(x,y,w,h,rot=0,cols=3):
+    """Folded newspaper, x,y top-left. Headline bars + column lines."""
+    s=f'<g transform="rotate({rot} {x+w/2} {y+h/2})">'
+    s+=f'<rect x="{x+14}" y="{y+14}" width="{w}" height="{h}" fill="#F7F0E1" stroke="{L}"/>'
+    s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke-width="2.4"/>'
+    s+=f'<path d="M{x+24} {y+30} H{x+w-24}" stroke-width="2"/><rect x="{x+w*0.22}" y="{y+42}" width="{w*0.56}" height="{h*0.07}" fill="{G}" stroke="none"/>'
+    s+=f'<path d="M{x+24} {y+56+h*0.07} H{x+w-24} M{x+24} {y+62+h*0.07} H{x+w-24}" stroke-width="1.2"/>'
+    s+=f'<rect x="{x+24}" y="{y+80+h*0.07}" width="{w*0.9-24}" height="{h*0.055}" fill="#111" stroke="none" opacity=".85"/>'
+    top=y+100+h*0.13; cw=(w-48-(cols-1)*16)/cols
+    for c in range(cols):
+        cx=x+24+c*(cw+16)
+        if c==0:
+            s+=f'<rect x="{cx}" y="{top}" width="{cw}" height="{h*0.22}" stroke="{G}" stroke-width="1.6"/>'
+            s+=f'<path d="M{cx+10} {top+h*0.2} L{cx+cw*0.35} {top+h*0.1} L{cx+cw*0.55} {top+h*0.16} L{cx+cw*0.8} {top+h*0.06} L{cx+cw-10} {top+h*0.2}" stroke-width="1.6"/>'
+            ly=top+h*0.26
+        else: ly=top
+        while ly<y+h-28:
+            ww=cw if (int(ly)//17)%5 else cw*0.6
+            s+=f'<path d="M{cx} {ly} H{cx+ww}" stroke="{L}" stroke-width="3"/>'; ly+=17
+    s+=f'<path d="M{x+w/2} {y} V{y+h}" stroke="{L}" stroke-width="1" stroke-dasharray="3 6"/></g>'
+    return s
+
+def bank_card(x,y,w=720,h=450,r=34):
+    s=f'<rect x="{x+18}" y="{y+22}" width="{w}" height="{h}" rx="{r}" fill="#F7F0E1" stroke="{L}"/>'
+    s+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="#fff" stroke-width="3"/>'
+    cx,cy,cw,ch=x+70,y+130,110,84
+    s+=f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="12" fill="{G}" stroke="none"/>'
+    s+=f'<path d="M{cx} {cy+28} H{cx+36} M{cx} {cy+56} H{cx+36} M{cx+cw} {cy+28} H{cx+cw-36} M{cx+cw} {cy+56} H{cx+cw-36} M{cx+36} {cy} V{cy+ch} M{cx+cw-36} {cy} V{cy+ch}" stroke="#fff" stroke-width="2.4"/>'
+    # contactless waves
+    for i in range(3):
+        rr=22+i*18
+        s+=f'<path d="M{x+w-110+i*14} {y+150-rr*0.8} A{rr} {rr} 0 0 1 {x+w-110+i*14} {y+150+rr*0.8}" stroke-width="2.6"/>'
+    s+=f'<circle cx="{x+w-120}" cy="{y+h-80}" r="34" fill="{L}" stroke="none"/><circle cx="{x+w-80}" cy="{y+h-80}" r="34" stroke-width="2.6"/>'
+    return s
+
+def laptop(x,y,w=820,h=520):
+    """Laptop, x,y = top-left of the screen. Screen inner area inset 26."""
+    s=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="24" fill="#fff" stroke-width="3"/>'
+    s+=f'<rect x="{x+26}" y="{y+26}" width="{w-52}" height="{h-52}" rx="8" stroke="{L}" stroke-width="2"/>'
+    s+=f'<circle cx="{x+w/2}" cy="{y+13}" r="4" fill="{G}" stroke="none"/>'
+    by=y+h
+    s+=f'<path d="M{x-80} {by+10} H{x+w+80} L{x+w+40} {by+48} H{x-40} Z" fill="#fff" stroke-width="3"/>'
+    s+=f'<path d="M{x+w/2-70} {by+10} V{by+20} H{x+w/2+70} V{by+10}" stroke-width="2.4"/>'
+    return s
+
+def falcon(cx,cy,s=1,flip=False):
+    """Gliding falcon seen from below, line art. s=1 → wingspan ~420."""
+    k=-1 if flip else 1
+    def P(px,py): return f'{cx+k*px*s} {cy+py*s}'
+    b=(f'<path d="M{P(0,-62)} C{P(14,-60)} {P(22,-40)} {P(20,-20)} L{P(70,-34)} C{P(130,-50)} {P(180,-44)} {P(212,-28)} '
+       f'L{P(196,-18)} L{P(206,-8)} L{P(186,-2)} L{P(192,8)} L{P(166,10)} C{P(110,14)} {P(50,18)} {P(20,22)} '
+       f'L{P(30,78)} L{P(12,70)} L{P(0,84)} L{P(-12,70)} L{P(-30,78)} L{P(-20,22)} '
+       f'C{P(-50,18)} {P(-110,14)} {P(-166,10)} L{P(-192,8)} L{P(-186,-2)} L{P(-206,-8)} L{P(-196,-18)} L{P(-212,-28)} '
+       f'C{P(-180,-44)} {P(-130,-50)} {P(-70,-34)} L{P(-20,-20)} C{P(-22,-40)} {P(-14,-60)} {P(0,-62)} Z" fill="#fff" stroke-width="{2.6}"/>')
+    for i in range(4):
+        b+=f'<path d="M{P(40+i*36,-26+i*1)} L{P(52+i*36,12-i*1)}" stroke="{L}" stroke-width="1.6"/>'
+        b+=f'<path d="M{P(-40-i*36,-26+i*1)} L{P(-52-i*36,12-i*1)}" stroke="{L}" stroke-width="1.6"/>'
+    b+=f'<path d="M{P(-6,-50)} Q{P(0,-46)} {P(6,-50)}" stroke-width="2"/>'
+    b+=f'<path d="M{P(-12,24)} L{P(0,30)} L{P(12,24)} M{P(-8,40)} L{P(0,46)} L{P(8,40)} M{P(-6,56)} L{P(0,60)} L{P(6,56)}" stroke="{L}" stroke-width="1.6"/>'
+    return b
