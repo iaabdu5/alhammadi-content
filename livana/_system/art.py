@@ -2427,3 +2427,101 @@ def falcon(cx,cy,s=1,flip=False):
     b+=f'<path d="M{P(-6,-50)} Q{P(0,-46)} {P(6,-50)}" stroke-width="2"/>'
     b+=f'<path d="M{P(-12,24)} L{P(0,30)} L{P(12,24)} M{P(-8,40)} L{P(0,46)} L{P(8,40)} M{P(-6,56)} L{P(0,60)} L{P(6,56)}" stroke="{L}" stroke-width="1.6"/>'
     return b
+
+# ---- added 25 Dec 2026 ----
+def family_plots(x,y,w,h,areas=(900,720,720),street=True,trees=True):
+    # TOP VIEW of three ADJACENT plots (father's plot bigger), each with its own villa roof (hipped), own gate and garden; shared street below.
+    tot=sum(areas); out=''; xs=[]; cx=x
+    for i,a in enumerate(areas):
+        pw=w*a/tot; xs.append((cx,pw))
+        out+=f'<rect x="{cx}" y="{y}" width="{pw}" height="{h}" fill="{"#F6EEDB" if i==0 else "#FBF7EE"}" stroke-width="3"/>'
+        fw,fh=pw*0.58,h*0.46; fx,fy=cx+(pw-fw)/2,y+h*0.14
+        out+=f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" fill="#fff" stroke-width="2.6"/>'
+        r=min(fw,fh)*0.42
+        out+=f'<path d="M{fx} {fy} L{fx+r} {fy+fh/2} L{fx+fw-r} {fy+fh/2} L{fx+fw} {fy} M{fx} {fy+fh} L{fx+r} {fy+fh/2} M{fx+fw-r} {fy+fh/2} L{fx+fw} {fy+fh}" stroke="{L}" stroke-width="1.8"/>'
+        gx=cx+pw*0.42; gw=pw*0.16
+        out+=f'<path d="M{gx} {y+h} L{gx+gw} {y+h}" stroke="#fff" stroke-width="7"/><path d="M{gx} {y+h-14} V{y+h+14} M{gx+gw} {y+h-14} V{y+h+14}" stroke-width="3"/>'
+        out+=f'<path d="M{gx+gw/2} {y+h} V{fy+fh}" stroke="{L}" stroke-width="1.4" stroke-dasharray="5 6"/>'
+        if trees:
+            for tx in (cx+pw*0.16,cx+pw*0.84):
+                out+=f'<circle cx="{tx}" cy="{y+h*0.8}" r="{min(pw*0.08,22)}" stroke="{L}" stroke-width="1.8"/><circle cx="{tx}" cy="{y+h*0.8}" r="4" fill="{L}" stroke="none"/>'
+        cx+=pw
+    if street:
+        out+=f'<path d="M{x-50} {y+h+40} H{x+w+50} M{x-50} {y+h+110} H{x+w+50}" stroke-width="2"/>'
+        k=x-30
+        while k<x+w+30: out+=f'<path d="M{k} {y+h+75} h34" stroke="{L}" stroke-width="3"/>'; k+=70
+    return out
+
+def family_houses(x,y,s=1):
+    # FRONT VIEW: one bigger house (father) flanked by two smaller houses (sons), touching plots; y = ground line
+    def hs(hx,w,hh,roof):
+        o=f'<rect x="{hx}" y="{y-hh}" width="{w}" height="{hh}" fill="#fff" stroke-width="2.6"/>'
+        o+=f'<path d="M{hx-14*s} {y-hh} L{hx+w/2} {y-hh-roof} L{hx+w+14*s} {y-hh}" fill="#fff" stroke-width="2.6"/>'
+        dw=w*0.22; o+=f'<path d="M{hx+w/2-dw/2} {y} V{y-hh*0.48} a{dw/2} {dw/2} 0 0 1 {dw} 0 V{y}" stroke-width="2.2"/>'
+        for wx in (hx+w*0.12,hx+w*0.7): o+=f'<rect x="{wx}" y="{y-hh*0.78}" width="{w*0.18}" height="{w*0.18}" stroke="{L}" stroke-width="1.8"/>'
+        return o
+    out=hs(x,200*s,150*s,70*s)+hs(x+480*s,200*s,150*s,70*s)+hs(x+220*s,240*s,210*s,95*s)
+    out+=f'<path d="M{x-60*s} {y} H{x+740*s}" stroke-width="2"/><path d="M{x-30*s} {y+18*s} H{x+710*s}" stroke="{L}" stroke-width="1.6"/>'
+    out+=palm(x-40*s,y,130*s,s*0.8)+palm(x+720*s,y,120*s,s*0.75)
+    return out
+
+def mabkhara(cx,y,s=1):
+    # Emirati incense burner (mabkhara) with rising smoke curls; y = base line
+    o=f'<path d="M{cx-80*s} {y} L{cx+80*s} {y} L{cx+64*s} {y-40*s} L{cx-64*s} {y-40*s} Z" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<path d="M{cx-64*s} {y-40*s} L{cx-44*s} {y-170*s} L{cx+44*s} {y-170*s} L{cx+64*s} {y-40*s}" fill="#fff" stroke-width="2.6"/>'
+    for k in range(4):
+        yy=y-62*s-k*26*s; o+=f'<path d="M{cx-58*s+k*3*s} {yy} H{cx+58*s-k*3*s}" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<path d="M{cx-30*s} {y-90*s} l30 -28 l30 28 l-30 28 Z" stroke="{G}" stroke-width="1.8"/>'
+    o+=f'<path d="M{cx-74*s} {y-170*s} H{cx+74*s} Q{cx+70*s} {y-220*s} {cx} {y-224*s} Q{cx-70*s} {y-220*s} {cx-74*s} {y-170*s} Z" fill="#F6EEDB" stroke-width="2.6"/>'
+    for dx,h,ph in ((-26,300,0),(4,380,1),(32,260,0)):
+        x0=cx+dx*s; y0=y-232*s; d=f'M{x0} {y0}'
+        for i in range(5):
+            sg=1 if (i+ph)%2 else -1; d+=f' q{sg*30*s} {-h*s/10} 0 {-h*s/5}'
+        o+=f'<path d="{d}" stroke="{L}" stroke-width="2"/>'
+    return o
+
+def fruit_tree(cx,y,s=1):
+    # tree with gold fruits standing inside a dashed plot outline (usufruct = use the fruit, not own the tree); y = ground
+    o=f'<rect x="{cx-260*s}" y="{y-40*s}" width="{520*s}" height="{120*s}" stroke="{L}" stroke-width="2" stroke-dasharray="12 9"/>'
+    o+=f'<path d="M{cx-14*s} {y} L{cx-10*s} {y-180*s} M{cx+14*s} {y} L{cx+10*s} {y-180*s} M{cx-4*s} {y-150*s} L{cx-70*s} {y-230*s} M{cx+4*s} {y-140*s} L{cx+80*s} {y-220*s}" stroke-width="3"/>'
+    o+=f'<path d="M{cx-190*s} {y-250*s} q-30 -90 50 -120 q20 -90 120 -80 q60 -60 130 0 q100 0 100 90 q70 40 30 120 q-10 60 -90 50 q-60 40 -130 10 q-90 30 -140 -20 q-80 0 -70 -50 Z" fill="#fff" stroke-width="2.6"/>'
+    import random; random.seed(7)
+    for fx,fy in ((-120,-300),(-40,-380),(60,-330),(150,-270),(-150,-220),(20,-250),(110,-400),(-80,-440),(190,-340)):
+        o+=f'<circle cx="{cx+fx*s}" cy="{y+fy*s}" r="{15*s}" fill="{G}" stroke="none"/><path d="M{cx+fx*s} {y+fy*s-15*s} l6 -10" stroke-width="1.5"/>'
+    o+=f'<path d="M{cx-300*s} {y} H{cx+300*s}" stroke-width="2"/>'
+    return o
+
+def blueprint(x,y,w,h):
+    # unrolled site-plan sheet with a roll at the top and bottom and a faint grid
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FBF7EE" stroke-width="2.4"/>'
+    k=x+40
+    while k<x+w: o+=f'<path d="M{k} {y+6} V{y+h-6}" stroke="#EFE4CC" stroke-width="1"/>'; k+=40
+    k=y+40
+    while k<y+h: o+=f'<path d="M{x+6} {k} H{x+w-6}" stroke="#EFE4CC" stroke-width="1"/>'; k+=40
+    for yy in (y,y+h):
+        o+=f'<rect x="{x-24}" y="{yy-22}" width="{w+48}" height="44" rx="22" fill="#fff" stroke-width="2.6"/><ellipse cx="{x-24+22}" cy="{yy}" rx="10" ry="20" stroke="{L}" stroke-width="1.8"/>'
+    return o
+
+def dividers(cx,top,l=420,ang=22):
+    # drafting compass (dividers): hinge knob on top, two legs spread, needle + pencil tip; also returns tip positions via drawing only
+    import math
+    a=math.radians(ang); lx,ly=cx-l*math.sin(a),top+l*math.cos(a); rx,ry=cx+l*math.sin(a),top+l*math.cos(a)
+    o=f'<path d="M{cx} {top-50} V{top-10}" stroke-width="5"/><circle cx="{cx}" cy="{top}" r="22" fill="#fff" stroke-width="3"/><circle cx="{cx}" cy="{top}" r="7" fill="{G}" stroke="none"/>'
+    o+=f'<path d="M{cx-8} {top+18} L{lx} {ly-30}" stroke-width="10"/><path d="M{cx-8} {top+18} L{lx} {ly-30}" stroke="#fff" stroke-width="5"/><path d="M{lx} {ly-30} L{lx} {ly}" stroke-width="2"/>'
+    o+=f'<path d="M{cx+8} {top+18} L{rx} {ry-40}" stroke-width="10"/><path d="M{cx+8} {top+18} L{rx} {ry-40}" stroke="#fff" stroke-width="5"/><path d="M{rx-7} {ry-40} L{rx} {ry} L{rx+7} {ry-40} Z" fill="{G}"/>'
+    r=rx-lx
+    o+=f'<path d="M{rx} {ry} A{r} {r*0.35} 0 0 1 {lx-r*0.2} {ly+r*0.2}" stroke="{L}" stroke-width="2" stroke-dasharray="8 8"/>'
+    return o
+
+def street_grid(x,y,w,h,seed=3):
+    # stylised top-view district: blocks, a curved main road, coastline at the bottom, a park circle
+    import random; random.seed(seed); o=''
+    cols,rows=6,4; bw,bh=w/cols,h/rows
+    for i in range(cols):
+        for j in range(rows):
+            if (i,j) in ((2,1),(3,1)): continue
+            px,py=x+i*bw+10,y+j*bh+10; o+=f'<rect x="{px}" y="{py}" width="{bw-20}" height="{bh-20}" rx="6" fill="{"#F6EEDB" if random.random()<0.3 else "#fff"}" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<circle cx="{x+3*bw}" cy="{y+1.5*bh}" r="{bh*0.42}" stroke-width="2"/><circle cx="{x+3*bw}" cy="{y+1.5*bh}" r="{bh*0.18}" fill="{L}" stroke="none"/>'
+    o+=f'<path d="M{x-20} {y+h*0.9} C{x+w*0.3} {y+h*0.55} {x+w*0.6} {y+h*0.95} {x+w+20} {y+h*0.35}" stroke-width="5"/><path d="M{x-20} {y+h*0.9} C{x+w*0.3} {y+h*0.55} {x+w*0.6} {y+h*0.95} {x+w+20} {y+h*0.35}" stroke="#fff" stroke-width="2" stroke-dasharray="10 10"/>'
+    o+=water(y+h+30,x+w+40,3,14).replace('M40 ',f'M{x} ')
+    return o
