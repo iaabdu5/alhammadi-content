@@ -175,3 +175,8 @@ def cover_split(kick,big,title,sub,tint=False,tot=6,fs=200):
 def qcard(n,q,opts):
   o=''.join(f'<div style="flex:1;background:{SOFT};border-radius:18px;padding:16px 10px;text-align:center;font-family:Kufi;font-weight:500;font-size:27px;color:{INK}"><b style="color:{MAR}">{l}</b> {t}</div>' for l,t in zip(['أ','ب','ج'],opts))
   return f'<div style="{CARD};position:relative;padding:30px 34px"><i style="position:absolute;right:0;top:22px;bottom:22px;width:6px;border-radius:6px 0 0 6px;background:{GOLD[0]}"></i><div style="font-family:Kufi;font-weight:700;font-size:33px;line-height:1.5;color:{INK}"><span style="color:{MAR}">س{"٠١٢٣٤٥٦٧٨٩"[n]}.</span> {q}</div><div style="display:flex;gap:14px;margin-top:20px">{o}</div></div>'
+def binarqam(boxes,top=520,title='بالأرقام'):
+  """samhan-style «بالأرقام» banner + stat boxes. boxes=[(value,label),...] (2-3)"""
+  bx=''.join(f'<div style="flex:1;{CARD};position:relative;padding:34px 18px 30px;text-align:center"><i style="position:absolute;left:22px;right:22px;top:0;height:6px;border-radius:0 0 6px 6px;background:{GOLD[0]}"></i><div dir="ltr" style="font-family:Kufi;font-weight:700;font-size:66px;line-height:1.15;color:{MAR}">{v}</div><div style="font-size:26px;line-height:1.5;color:{INK};margin-top:12px">{l}</div></div>' for v,l in boxes)
+  return f'''<div style="position:absolute;right:84px;left:84px;top:{top}px"><div style="display:flex;justify-content:center"><div style="background:{MAR};color:#fff;font-family:Kufi;font-weight:700;font-size:34px;padding:12px 44px;border-radius:40px;box-shadow:0 10px 24px rgba(122,43,46,.18)">{title}</div></div>
+<div style="display:flex;gap:20px;margin-top:40px">{bx}</div></div>'''
