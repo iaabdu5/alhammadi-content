@@ -2525,3 +2525,92 @@ def street_grid(x,y,w,h,seed=3):
     o+=f'<path d="M{x-20} {y+h*0.9} C{x+w*0.3} {y+h*0.55} {x+w*0.6} {y+h*0.95} {x+w+20} {y+h*0.35}" stroke-width="5"/><path d="M{x-20} {y+h*0.9} C{x+w*0.3} {y+h*0.55} {x+w*0.6} {y+h*0.95} {x+w+20} {y+h*0.35}" stroke="#fff" stroke-width="2" stroke-dasharray="10 10"/>'
     o+=water(y+h+30,x+w+40,3,14).replace('M40 ',f'M{x} ')
     return o
+
+# ---- added 26 Dec 2026 ----
+def lamp_post(x,y,h=240,s=1):
+    # Corniche promenade lamp: slim pole, curved arm, lantern head; y = ground
+    o=f'<path d="M{x} {y} V{y-h}" stroke-width="2.4"/><path d="M{x-12*s} {y} h{24*s}" stroke-width="3"/>'
+    o+=f'<path d="M{x} {y-h} q0 -26 {26*s} -26 q{20*s} 0 {22*s} 18" stroke-width="2.2"/>'
+    o+=f'<path d="M{x+36*s} {y-h-8} l{-12*s} 0 l{-6*s} {22*s} l{24*s} 0 z" fill="#fff" stroke-width="2"/>'
+    o+=f'<path d="M{x+28*s} {y-h+20} l-4 10 M{x+36*s} {y-h+20} l4 10" stroke="{L}" stroke-width="1.4"/>'
+    return o
+
+def corniche_scene(w=1080,h=560):
+    # Abu Dhabi Corniche: sea + beach strip in front, promenade with lamps and palms, skyline of towers behind, flagpole, sun low on the left, birds
+    b=h-150
+    o=DEFS+sun(w*0.24,b-210,170)
+    xs=[(150,60,250,0),(220,48,320,1),(280,64,210,0),(360,52,360,1),(430,70,280,0),(520,56,400,1),(590,62,300,0),(670,48,240,1),(730,70,340,0),(820,54,260,1),(890,60,200,0)]
+    for x,tw,th,st in xs: o+=tower(x,b-40,tw,th,st)
+    o+=f'<path d="M940 {b-40} V{b-330}" stroke-width="2"/><path d="M940 {b-330} q40 -12 80 0 t80 0 v56 q-40 -12 -80 0 t-80 0" stroke="{L}" stroke-width="1.8" fill="#fff"/>'
+    o+=f'<path d="M20 {b-40} H{w-20}" stroke-width="2"/>'
+    for lx in (110,330,550,770,990): o+=lamp_post(lx,b,150,0.8)
+    o+=palm(220,b,120,1)+palm(440,b,130,-1)+palm(660,b,120,1)+palm(880,b,125,-1)
+    o+=f'<path d="M20 {b} H{w-20}" stroke-width="2.4"/><path d="M20 {b+30} Q{w/2} {b+44} {w-20} {b+30}" stroke="{L}" stroke-width="1.6"/>'
+    o+=water(b+64,w,4,16)
+    o+=birds(560,b-380,3,1)
+    return _svg(w,h,o)
+
+def stamp_frame(x,y,w,h,r=12):
+    # postage-stamp outline with perforated (scalloped) edge
+    o=''
+    nx=int(w/(2*r)); ny=int(h/(2*r)); dx=w/nx; dy=h/ny
+    d=f'M{x} {y}'
+    for i in range(nx): d+=f' a{dx/2} {dx/2} 0 0 0 {dx} 0'
+    for i in range(ny): d+=f' a{dy/2} {dy/2} 0 0 0 0 {dy}'
+    for i in range(nx): d+=f' a{dx/2} {dx/2} 0 0 0 {-dx} 0'
+    for i in range(ny): d+=f' a{dy/2} {dy/2} 0 0 0 0 {-dy}'
+    o+=f'<path d="{d}" fill="#fff" stroke-width="2.4"/>'
+    o+=f'<rect x="{x+28}" y="{y+28}" width="{w-56}" height="{h-56}" stroke="{L}" stroke-width="1.6"/>'
+    return o
+
+def price_tag(x,y,w=620,h=300,rot=-8):
+    # luggage/price tag with eyelet hole and string; text overlaid in HTML
+    cx,cy=x+w/2,y+h/2
+    o=f'<g transform="rotate({rot} {cx} {cy})">'
+    o+=f'<path d="M{x+110} {y} H{x+w-20} q20 0 20 20 V{y+h-20} q0 20 -20 20 H{x+110} L{x} {y+h/2} Z" fill="#fff" stroke-width="3"/>'
+    o+=f'<path d="M{x+122} {y+18} H{x+w-34} V{y+h-18} H{x+122} L{x+26} {y+h/2} Z" stroke="{L}" stroke-width="1.4" stroke-dasharray="6 7"/>'
+    o+=f'<circle cx="{x+80}" cy="{y+h/2}" r="18" stroke-width="3"/><circle cx="{x+80}" cy="{y+h/2}" r="9" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<path d="M{x+80} {y+h/2} C{x+20} {y+h/2-80} {x-60} {y-20} {x-120} {y-120}" stroke-width="2"/>'
+    o+='</g>'
+    return o
+
+def id_badge(x,y,w=420,h=600,rot=0,lanyard=True):
+    # generic ID / licence badge on a lanyard: photo box, text lines, small seal; no logos (text added in HTML)
+    cx=x+w/2
+    o=f'<g transform="rotate({rot} {cx} {y})">'
+    if lanyard: o+=f'<path d="M{cx-70} {y-260} L{cx-18} {y-10} M{cx+70} {y-260} L{cx+18} {y-10}" stroke-width="2.4"/><path d="M{cx-55} {y-260} L{cx-8} {y-10} M{cx+55} {y-260} L{cx+8} {y-10}" stroke="{L}" stroke-width="1.4"/>'
+    o+=f'<rect x="{cx-30}" y="{y-26}" width="60" height="40" rx="8" fill="#fff" stroke-width="2.4"/>'
+    o+=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="#fff" stroke-width="3"/>'
+    o+=f'<rect x="{cx-36}" y="{y+22}" width="72" height="12" rx="6" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<rect x="{x}" y="{y+60}" width="{w}" height="70" fill="#F6EEDB" stroke="none"/>'
+    pw=w*0.42; px=cx-pw/2; py=y+160
+    o+=f'<rect x="{px}" y="{py}" width="{pw}" height="{pw*1.15}" rx="10" stroke-width="2.4"/>'
+    o+=f'<circle cx="{cx}" cy="{py+pw*0.45}" r="{pw*0.2}" stroke="{L}" stroke-width="2"/><path d="M{px+pw*0.14} {py+pw*1.15} q{pw*0.36} {-pw*0.5} {pw*0.72} 0" stroke="{L}" stroke-width="2"/>'
+    ly=py+pw*1.15+50
+    for i,lw in enumerate((0.7,0.5,0.6)):
+        o+=f'<path d="M{cx-w*lw/2} {ly+i*34} H{cx+w*lw/2}" stroke="{L if i else G}" stroke-width="{3 if i==0 else 2}"/>'
+    o+=f'<circle cx="{x+w-70}" cy="{y+h-70}" r="34" stroke-width="2"/><path d="M{x+w-86} {y+h-70} l12 12 l22 -24" stroke-width="2.6"/>'
+    o+='</g>'
+    return o
+
+def shield(cx,top,w=600,h=720):
+    # protective shield outline (double line) for checklists
+    def sh(m):
+        return (f'<path d="M{cx} {top+m} C{cx+w*0.22} {top+m+50} {cx+w/2-m} {top+m+40} {cx+w/2-m} {top+m+40} '
+                f'V{top+h*0.5} C{cx+w/2-m} {top+h*0.78} {cx+w*0.2} {top+h-m*1.2} {cx} {top+h-m} '
+                f'C{cx-w*0.2} {top+h-m*1.2} {cx-w/2+m} {top+h*0.78} {cx-w/2+m} {top+h*0.5} V{top+m+40} '
+                f'C{cx-w/2+m} {top+m+40} {cx-w*0.22} {top+m+50} {cx} {top+m} Z"')
+    return sh(0)+f' fill="#fff" stroke-width="3"/>'+sh(18)+f' stroke="{L}" stroke-width="1.6"/>'
+
+def staircase(x,y,w,hs,gap=24):
+    # ascending blocks (cumulative steps), left→right; y = base line; hs = heights; returns svg + list of (x,w,top)
+    n=len(hs); bw=(w-gap*(n-1))/n; o=''; pos=[]
+    for i,hh in enumerate(hs):
+        bx=x+i*(bw+gap)
+        o+=f'<rect x="{bx}" y="{y-hh}" width="{bw}" height="{hh}" fill="{"#F6EEDB" if i<n-1 else "#B99A5B"}" stroke-width="2.4"/>'
+        if i<n-1:
+            k=y-hh+30
+            while k<y: o+=f'<path d="M{bx+16} {k} H{bx+bw-16}" stroke="{L}" stroke-width="1.2"/>'; k+=30
+        pos.append((bx,bw,y-hh))
+    o+=f'<path d="M{x-40} {y} H{x+w+40}" stroke-width="2.4"/>'
+    return o,pos
