@@ -2614,3 +2614,127 @@ def staircase(x,y,w,hs,gap=24):
         pos.append((bx,bw,y-hh))
     o+=f'<path d="M{x-40} {y} H{x+w+40}" stroke-width="2.4"/>'
     return o,pos
+
+# ---- added 27 Dec 2026 ----
+def emirati_villa(x,y,w=300,h=150,s=1):
+    # Emirati family villa: flat roof with stepped parapet, arched windows, arched entrance, boundary wall with gate
+    o=f'<path d="M{x} {y} V{y-h} H{x+w} V{y}"/>'
+    # stepped parapet
+    o+=f'<path d="M{x-8} {y-h} H{x+w+8} M{x+w*0.35} {y-h} V{y-h-16} H{x+w*0.65} V{y-h}"/>'
+    for i in range(int(w/30)):
+        xx=x+8+i*30
+        if x+w*0.33<xx<x+w*0.62: continue
+        o+=f'<path d="M{xx} {y-h} v-8 h12 v8" stroke="{L}" stroke-width="1.4"/>'
+    # upper arched windows
+    for k in range(3):
+        wx=x+w*0.14+k*w*0.3; ww=w*0.12
+        o+=f'<path d="M{wx} {y-h*0.55} V{y-h*0.8} Q{wx+ww/2} {y-h*0.93} {wx+ww} {y-h*0.8} V{y-h*0.55} Z" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<path d="M{x} {y-h*0.47} H{x+w}" stroke="{L}" stroke-width="1.3"/>'
+    # entrance arch
+    ex=x+w/2-w*0.09
+    o+=f'<path d="M{ex} {y} V{y-h*0.3} Q{ex+w*0.09} {y-h*0.42} {ex+w*0.18} {y-h*0.3} V{y}"/>'
+    for wx in (x+w*0.12,x+w*0.74):
+        o+=f'<rect x="{wx}" y="{y-h*0.36}" width="{w*0.14}" height="{h*0.2}" stroke="{L}" stroke-width="1.6"/>'
+    return o
+
+def boundary_wall(x0,x1,y,h=44,gate=None):
+    o=f'<path d="M{x0} {y} V{y-h} H{x1} V{y}"/>'
+    xx=x0+40
+    while xx<x1-20:
+        if not(gate and gate-40<xx<gate+60): o+=f'<path d="M{xx} {y-h} v-10 h14 v10" stroke="{L}" stroke-width="1.3"/>'
+        xx+=60
+    if gate: o+=f'<path d="M{gate} {y} V{y-h-14} Q{gate+28} {y-h-38} {gate+56} {y-h-14} V{y}" fill="#fff"/><path d="M{gate+28} {y} V{y-h-26}" stroke="{L}" stroke-width="1.3"/>'
+    return o
+
+def minaret(x,y,h=240,w=26):
+    o=f'<path d="M{x-w/2} {y} V{y-h*0.8} H{x+w/2} V{y}"/>'
+    o+=f'<path d="M{x-w/2-8} {y-h*0.55} H{x+w/2+8} M{x-w/2-8} {y-h*0.8} H{x+w/2+8}"/>'
+    o+=f'<path d="M{x-w/2+4} {y-h*0.8} V{y-h*0.9} H{x+w/2-4} V{y-h*0.8} M{x-w/2+4} {y-h*0.9} Q{x} {y-h*1.02} {x+w/2-4} {y-h*0.9}"/><path d="M{x} {y-h*0.98} V{y-h*1.06}"/>'
+    return o
+
+def small_mosque(x,y,s=1):
+    w=170*s;h=70*s
+    o=f'<path d="M{x} {y} V{y-h} H{x+w} V{y}"/>'
+    cx=x+w/2;r=44*s
+    o+=f'<path d="M{cx-r} {y-h} Q{cx-r} {y-h-r*1.4} {cx} {y-h-r*1.7} Q{cx+r} {y-h-r*1.4} {cx+r} {y-h}"/><path d="M{cx} {y-h-r*1.7} V{y-h-r*2}"/>'
+    for k in range(3):
+        ax=x+22*s+k*48*s
+        o+=f'<path d="M{ax} {y} V{y-34*s} Q{ax+13*s} {y-50*s} {ax+26*s} {y-34*s} V{y}" stroke="{L}" stroke-width="1.4"/>'
+    o+=minaret(x+w+24*s,y,190*s,22*s)
+    return o
+
+def hafeet_ridge(w,b,amp=1):
+    return (f'<path d="M0 {b-90*amp} L140 {b-140*amp} L250 {b-170*amp} L360 {b-240*amp} L460 {b-300*amp} L540 {b-320*amp} L640 {b-280*amp} L760 {b-230*amp} L900 {b-170*amp} L{w} {b-120*amp}"/>'
+            f'<path d="M330 {b-220*amp} L410 {b-250*amp} M560 {b-300*amp} L640 {b-270*amp} M800 {b-205*amp} L870 {b-190*amp}" stroke="{L}" stroke-width="1.4"/>')
+
+def aamerah_scene(w=1080,h=560):
+    # Al Ain housing community impression: Jebel Hafeet ridge, row of Emirati villas behind boundary walls, neighbourhood mosque, palms
+    b=h-90
+    body=DEFS+sun(w*0.22,b-300,160)+hafeet_ridge(w,b-40,0.9)
+    body+=small_mosque(w*0.42,b-4,0.9)
+    body+=emirati_villa(70,b,240,130)+emirati_villa(w-330,b,260,140)
+    body+=boundary_wall(40,350,b,40,170)+boundary_wall(w-350,w-40,b,40,w-210)
+    for x,hh,sg in ((380,150,1),(410,110,-1),(700,160,1),(735,120,-1),(30,120,1)):
+        body+=palm(x,b,hh,sg)
+    body+=f'<path d="M10 {b} H{w-10}"/><path d="M60 {b+26} H{w-60}" stroke="{L}" stroke-width="1.4"/><path d="M140 {b+44} H{w-140}" stroke="{L}" stroke-width="1.2" stroke-dasharray="18 14"/>'
+    return _svg(w,h,body)
+
+def hafeet_road_scene(w=1080,h=700):
+    # Jebel Hafeet with the winding mountain road, sunrise, oasis palms at the foot
+    b=h-110
+    body=DEFS+sun(w*0.5,b-430,200)+f'<circle cx="{w*0.5}" cy="{b-430}" r="58"/>'
+    body+=f'<path d="M0 {b-60} L180 {b-150} L320 {b-260} L450 {b-370} L540 {b-400} L640 {b-360} L780 {b-260} L920 {b-150} L{w} {b-90}"/>'
+    # switchback road
+    body+=f'<path d="M300 {b} C420 {b-30} 560 {b-40} 620 {b-80} C660 {b-110} 480 {b-120} 450 {b-160} C430 {b-190} 600 {b-200} 640 {b-240} C670 {b-280} 520 {b-290} 510 {b-330} C505 {b-360} 560 {b-380} 545 {b-398}" stroke="{L}" stroke-width="3" stroke-dasharray="1 0"/>'
+    body+=f'<path d="M300 {b} C420 {b-30} 560 {b-40} 620 {b-80} C660 {b-110} 480 {b-120} 450 {b-160} C430 {b-190} 600 {b-200} 640 {b-240} C670 {b-280} 520 {b-290} 510 {b-330} C505 {b-360} 560 {b-380} 545 {b-398}" stroke="#fff" stroke-width="1" stroke-dasharray="6 8"/>'
+    for x,hh,sg in ((80,150,1),(150,120,-1),(220,170,1),(860,160,1),(930,130,-1),(1000,180,1)):
+        body+=palm(x,b,hh,sg)
+    body+=f'<path d="M20 {b} H{w-20}"/>'+falaj(160,w-160,b+34)
+    return _svg(w,h,body)
+
+def map_pin(cx,tip,r=60,fill='#fff',dot=True):
+    return (f'<path d="M{cx} {tip} C{cx-r*0.4} {tip-r*0.9} {cx-r} {tip-r*1.3} {cx-r} {tip-r*1.9} A{r} {r} 0 1 1 {cx+r} {tip-r*1.9} C{cx+r} {tip-r*1.3} {cx+r*0.4} {tip-r*0.9} {cx} {tip} Z" fill="{fill}" stroke-width="2.6"/>'+
+            (f'<circle cx="{cx}" cy="{tip-r*1.9}" r="{r*0.38}"/>' if dot else ''))
+
+def villa_extension(x,y,w=520,h=200):
+    # villa elevation + dashed planned extension wing on the right + dimension line
+    o=emirati_villa(x,y,w*0.62,h)
+    ex=x+w*0.62; ew=w*0.38; eh=h*0.62
+    o+=f'<path d="M{ex} {y-eh} H{ex+ew} V{y}" stroke-dasharray="10 9" stroke-width="2.2"/>'
+    o+=f'<rect x="{ex+ew*0.25}" y="{y-eh*0.7}" width="{ew*0.5}" height="{eh*0.4}" stroke="{L}" stroke-dasharray="6 6" stroke-width="1.6"/>'
+    o+=f'<path d="M{x-30} {y} H{x+w+40}"/>'
+    o+=f'<path d="M{ex} {y+34} H{ex+ew}" stroke="{L}" stroke-width="1.5"/><path d="M{ex} {y+22} V{y+46} M{ex+ew} {y+22} V{y+46}"/>'
+    o+=f'<path d="M{ex+ew-20} {y-eh-50} l20 20 l40 -40" stroke-width="0"/>'
+    return o
+
+def plot_setback(x,y,w=560,h=420,m=70):
+    # top view of a plot: outer boundary, dashed buildable zone, house footprint, setback dimension arrows
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" stroke-width="2.6"/>'
+    o+=f'<rect x="{x+m}" y="{y+m}" width="{w-2*m}" height="{h-2*m}" stroke="{L}" stroke-dasharray="12 10" stroke-width="2"/>'
+    o+=f'<rect x="{x+m+30}" y="{y+m+30}" width="{w*0.42}" height="{h*0.4}" fill="#F6EEDB" stroke-width="2.2"/>'
+    o+=f'<rect x="{x+m+30+w*0.42}" y="{y+m+30}" width="{w*0.16}" height="{h*0.24}" fill="#F6EEDB" stroke-width="2.2"/>'
+    for (a,b_,c,d) in ((x,y+h/2+90,x+m,y+h/2+90),(x+w-m,y+h-60,x+w,y+h-60),(x+w/2+80,y,x+w/2+80,y+m),(x+w/2-120,y+h-m,x+w/2-120,y+h)):
+        o+=f'<path d="M{a} {b_} L{c} {d}" stroke-width="2"/>'
+        if b_==d: o+=f'<path d="M{a} {b_-10} V{b_+10} M{c} {d-10} V{d+10}"/>'
+        else: o+=f'<path d="M{a-10} {b_} H{a+10} M{c-10} {d} H{c+10}"/>'
+    # street
+    o+=f'<path d="M{x-60} {y+h+50} H{x+w+60}" stroke="{L}" stroke-width="1.6"/><path d="M{x-60} {y+h+80} H{x+w+60}" stroke="{L}" stroke-width="1.2" stroke-dasharray="16 12"/>'
+    return o
+
+def masterplan(cx,cy,r=300,seed=3):
+    # stylised top-view community masterplan in a circle: ring road, radial streets, plot blocks, a central green with a mosque dot
+    import math
+    o=f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-width="2.6"/><circle cx="{cx}" cy="{cy}" r="{r*0.62}" stroke="{L}" stroke-width="2"/>'
+    o+=f'<circle cx="{cx}" cy="{cy}" r="{r*0.2}" fill="#F6EEDB"/>'
+    for k in range(8):
+        a=k*math.pi/4+0.2
+        o+=f'<path d="M{cx+r*0.2*math.cos(a)} {cy+r*0.2*math.sin(a)} L{cx+r*math.cos(a)} {cy+r*math.sin(a)}" stroke="{L}" stroke-width="1.6"/>'
+    # plots: small squares along two rings
+    for ring,n,sz in ((0.42,16,22),(0.82,28,22)):
+        for i in range(n):
+            a=(i+0.5)*2*math.pi/n+0.2
+            if i%((n//8))==0: continue
+            px=cx+r*ring*math.cos(a); py=cy+r*ring*math.sin(a)
+            deg=math.degrees(a)
+            o+=f'<rect x="{px-sz/2}" y="{py-sz/2}" width="{sz}" height="{sz}" transform="rotate({deg:.1f} {px:.1f} {py:.1f})" stroke-width="1.6"/>'
+    return o
