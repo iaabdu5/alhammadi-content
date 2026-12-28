@@ -2738,3 +2738,102 @@ def masterplan(cx,cy,r=300,seed=3):
             deg=math.degrees(a)
             o+=f'<rect x="{px-sz/2}" y="{py-sz/2}" width="{sz}" height="{sz}" transform="rotate({deg:.1f} {px:.1f} {py:.1f})" stroke-width="1.6"/>'
     return o
+
+# ---------- added 28 Dec 2026 ----------
+def mist_drops(cx,y,spread=60,n=9,seed=1):
+    # little mist droplets falling under a canopy edge
+    out=''
+    for k in range(n):
+        dx=((k*37+seed*13)%int(spread*2))-spread; dy=((k*53+seed*7)%70)
+        r=2.2+((k+seed)%3)*0.8
+        out+=f'<circle cx="{cx+dx}" cy="{y+dy}" r="{r}" fill="{L}" stroke="none"/>'
+    return out
+
+def mist_canopy(x,y,w=220,h=300,mist=True,seed=1):
+    # single-column shade canopy: slim column + shallow inverted-umbrella top with reflective edge + mist nozzles
+    top=y-h; out=f'<path d="M{x-6} {y} L{x-4} {top+40} M{x+6} {y} L{x+4} {top+40}"/>'
+    out+=f'<path d="M{x-w/2} {top} L{x+w/2} {top} L{x+w*0.36} {top+26} L{x-w*0.36} {top+26} Z" fill="#fff" stroke-width="2.4"/>'
+    out+=f'<path d="M{x-w*0.36} {top+26} L{x-4} {top+40} M{x+w*0.36} {top+26} L{x+4} {top+40}" stroke="{L}"/>'
+    out+=f'<path d="M{x-w/2+10} {top-7} L{x+w/2-10} {top-7}" stroke="{L}" stroke-width="1.4"/>'
+    for f in (-0.3,0,0.3):
+        out+=f'<circle cx="{x+w*f}" cy="{top+30}" r="3.5" fill="{G}" stroke="none"/>'
+    if mist:
+        for i,f in enumerate((-0.3,0,0.3)): out+=mist_drops(x+w*f,top+44,w*0.12,7,seed+i)
+    return out
+
+def bench(x,y,w=200):
+    return (f'<path d="M{x} {y-40} H{x+w} M{x} {y-52} H{x+w} M{x+4} {y-40} L{x+14} {y} M{x+w-4} {y-40} L{x+w-14} {y}"/>'
+            f'<path d="M{x+8} {y-52} V{y-96} H{x+w-8} V{y-52} M{x+8} {y-74} H{x+w-8}" stroke="{L}"/>')
+
+def footprints(x0,y0,x1,y1,n=8):
+    # alternating shoe prints (sole + heel) along a line, last one filled
+    out=''
+    for k in range(n):
+        t=k/(n-1); cx=x0+(x1-x0)*t+(18 if k%2 else -18); cy=y0+(y1-y0)*t
+        f=G if k==n-1 else '#fff'
+        out+=f'<ellipse cx="{cx}" cy="{cy-14}" rx="13" ry="22" fill="{f}"/><ellipse cx="{cx}" cy="{cy+22}" rx="10" ry="11" fill="{f}"/>'
+    return out
+
+def cooled_walk_scene(w=1080,h=600):
+    # Saadiyat Cultural District impression: distant band of Guggenheim cones (left), teamLab box, Louvre dome (right) on a far horizon; row of misting shade canopies over a planted path in front
+    b=h-70; hz=b-200; body=DEFS+sun(w*0.5,hz-150,190)
+    # far museums sit on the horizon line hz
+    body+=f'<rect x="90" y="{hz-70}" width="120" height="70" fill="#fff"/><rect x="205" y="{hz-95}" width="110" height="95" fill="#fff"/>'
+    body+=_cone(150,hz-70,30,130,hz-230,84)+_cone(260,hz-95,26,285,hz-270,74)+_cone(330,hz-40,20,350,hz-160,58)
+    body+=f'<rect x="{w*0.5-85}" y="{hz-150}" width="170" height="150" fill="#fff"/>'
+    for i in range(6):
+        for j in range(4): body+=f'<circle cx="{w*0.5-62+i*25}" cy="{hz-122+j*30}" r="3" fill="{L}" stroke="none"/>'
+    body+=louvre(w-420,hz,360)
+    body+=f'<path d="M20 {hz} H{w-20}" stroke="{L}" stroke-width="1.6"/>'+water(hz+16,w,2,12)
+    for k,tx in enumerate((110,325,540,755,970)): body+=mist_canopy(tx,b,190,175,True,k)
+    for tx in (218,432,648,862): body+=tree(tx,b,74,28)
+    for p in ((70,.62),(290,.66),(360,.6),(585,.66),(800,.62),(1020,.6)): body+=person(p[0],b,p[1])
+    for k in range(0,w,26): body+=f'<path d="M{k} {b+10} q6 -12 12 0" stroke="{L}" stroke-width="1.3"/>'
+    body+=f'<path d="M10 {b} H{w-10}" stroke-width="2.6"/><path d="M40 {b+30} H{w-40}" stroke="{L}"/>'
+    return _svg(w,h,body)
+
+def route_map(w=900,h=520,nodes=((130,390),(430,200),(700,330)),tail=(880,140)):
+    # illustrative walking route: solid planted path through 3 nodes (open phase), dashed continuation (later phases)
+    (x0,y0),(x1,y1),(x2,y2)=nodes
+    p=f'M{x0} {y0} C{x0+120} {y0-40} {x1-160} {y1+90} {x1} {y1} C{x1+130} {y1-70} {x2-80} {y2-120} {x2} {y2}'
+    p3=f'M{x2} {y2} C{x2+90} {y2+60} {tail[0]-40} {tail[1]+120} {tail[0]} {tail[1]}'
+    body=f'<path d="M20 {h-50} Q{w*0.4} {h-100} {w-20} {h-70}" stroke="{L}" stroke-width="1.4"/>'+water(h-36,w,2,12)
+    body+=f'<path d="{p}" stroke-width="14" stroke="#EFE3C8"/><path d="{p}" stroke-width="3"/>'
+    body+=f'<path d="{p3}" stroke-width="3" stroke-dasharray="10 12"/><path d="M{tail[0]} {tail[1]} l-20 2 M{tail[0]} {tail[1]} l-4 20"/>'
+    for (x,y) in nodes: body+=f'<circle cx="{x}" cy="{y}" r="44" stroke="{L}"/><circle cx="{x}" cy="{y}" r="34" fill="#fff" stroke-width="2.4"/>'
+    for (tx,ty) in ((250,330),(330,270),(530,190),(610,240)): body+=tree(tx,ty,46,16)
+    return body
+
+def reflect_canopy(cx,cy,w=640):
+    # cross-section: sun rays hitting the reflective canopy top and bouncing back, mist below
+    out=sun(cx-w*0.42,cy-230,90)+f'<circle cx="{cx-w*0.42}" cy="{cy-230}" r="34" fill="#fff"/>'
+    for k in range(3):
+        sx=cx-w*0.32+k*40; ex=cx-w*0.1+k*90
+        out+=f'<path d="M{sx} {cy-180+k*6} L{ex} {cy-8}"/><path d="M{ex} {cy-8} L{ex+70} {cy-120}" stroke-dasharray="6 8"/><path d="M{ex+70} {cy-120} l-4 18 M{ex+70} {cy-120} l-16 8"/>'
+    out+=mist_canopy(cx,cy+340,w,340,True,3)
+    return out
+
+def bracket_towers(x,y,s=1):
+    # two slim residential towers with stepped duplex-penthouse crowns (generic impression)
+    out=''
+    for i,(dx,h) in enumerate(((0,420),(150,360))):
+        bx=x+dx*s; tw=110*s; H=h*s
+        out+=f'<path d="M{bx} {y} V{y-H+40*s} H{bx+tw*0.25} V{y-H} H{bx+tw} V{y}" fill="#fff"/>'
+        for k in range(1,int((H-50*s)/22/s)):
+            yy=y-k*22*s; out+=f'<path d="M{bx+6} {yy} H{bx+tw-6}" stroke="{L}" stroke-width="1"/>'
+            if k%2==0: out+=f'<path d="M{bx+tw} {yy} h{10*s} v{-14*s} h{-10*s}" stroke="{L}" stroke-width="1"/>'
+    return out
+
+def reem_trio_scene(w=1080,h=600):
+    # Al Reem waterfront impression: two towers (left), three towers + townhouses (right), cranes, water
+    b=h-110; body=DEFS+sun(w*0.5,b-300,170)
+    body+=bracket_towers(80,b,0.82)
+    for i,(dx,hh) in enumerate(((560,300),(680,350),(800,260))):
+        body+=f'<rect x="{dx}" y="{b-hh}" width="96" height="{hh}" fill="#fff"/>'
+        for k in range(1,int(hh/24)): body+=f'<path d="M{dx+6} {b-k*24} H{dx+90}" stroke="{L}" stroke-width="1"/>'
+        body+=f'<path d="M{dx+48} {b-hh} V{b}" stroke="{L}" stroke-width="1"/>'
+    for i in range(4):
+        tx=910+i*38; body+=f'<path d="M{tx} {b} V{b-60} L{tx+19} {b-78} L{tx+38} {b-60} V{b}" fill="#fff"/>'
+    body+=crane(440,b,400,220)
+    body+=f'<path d="M20 {b} H{w-20}" stroke-width="2.4"/>'+water(b+24,w,3,16)+dhow(420,b+60,0.6)
+    return _svg(w,h,body)
