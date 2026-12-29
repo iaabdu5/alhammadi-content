@@ -2837,3 +2837,96 @@ def reem_trio_scene(w=1080,h=600):
     body+=crane(440,b,400,220)
     body+=f'<path d="M20 {b} H{w-20}" stroke-width="2.4"/>'+water(b+24,w,3,16)+dhow(420,b+60,0.6)
     return _svg(w,h,body)
+
+# ---- Added 29 Dec 2026 ----
+def firework(cx,cy,r=110,n=14,dots=True):
+    # line-art firework burst: rays with small dots at the tips + inner ring of short dashes
+    import math
+    o=''
+    for k in range(n):
+        a=2*math.pi*k/n
+        x0=cx+r*.28*math.cos(a); y0=cy+r*.28*math.sin(a); x1=cx+r*math.cos(a); y1=cy+r*math.sin(a)
+        o+=f'<path d="M{x0:.1f} {y0:.1f} L{x1:.1f} {y1:.1f}"/>'
+        if dots: o+=f'<circle cx="{cx+(r+12)*math.cos(a):.1f}" cy="{cy+(r+12)*math.sin(a):.1f}" r="3.2" fill="{G}" stroke="none"/>'
+        a2=a+math.pi/n
+        o+=f'<path d="M{cx+r*.5*math.cos(a2):.1f} {cy+r*.5*math.sin(a2):.1f} L{cx+r*.66*math.cos(a2):.1f} {cy+r*.66*math.sin(a2):.1f}" stroke="{L}"/>'
+    return o
+def new_year_scene(w=1080,h=900):
+    # Abu Dhabi skyline at night-ish (line art) with three firework bursts + trails, water reflections
+    b=h-170
+    o=DEFS+firework(300,250,120,16)+firework(760,190,150,18)+firework(560,400,80,12,False)
+    o+=f'<path d="M300 {b-330} Q296 400 300 {250+130}" stroke="{L}" stroke-dasharray="3 9"/><path d="M760 {b-380} Q768 420 760 {190+160}" stroke="{L}" stroke-dasharray="3 9"/>'
+    o+=etihad(70,b,1)+aldarhq(430,b,74)+tower(560,b,64,330)+tower(640,b,52,260,1)+tower(706,b,46,210)+louvre(760,b,250)
+    o+=palm(40,b,110)+palm(1040,b,120,-1)+f'<path d="M20 {b} H{w-20}"/>'+water(b+26,w)
+    return _svg(w,h,o)
+def road_plan(w=1000,h=640,n=5,house=True):
+    # winding road from bottom-left to a house top-right with n numbered milestone circles (numbers drawn)
+    d=f'M60 {h-40} C 320 {h-60}, 420 {h-200}, 300 {h-280} S 180 {h-430}, 470 {h-450} S 820 {h-380}, 860 {h-520}'
+    o=f'<path d="{d}" stroke-width="44" stroke="#F6EEDC"/><path d="{d}" stroke-width="2.4"/><path d="{d}" stroke="{G}" stroke-dasharray="14 14" stroke-width="2" transform="translate(0,0)"/>'
+    pts=[(200,h-60),(380,h-215),(230,h-370),(540,h-445),(800,h-430)][:n]
+    for i,(x,y) in enumerate(pts):
+        f=G if i==n-1 else '#fff'; c='#fff' if i==n-1 else G
+        o+=f'<circle cx="{x}" cy="{y}" r="30" fill="{f}" stroke-width="2.5"/><text x="{x}" y="{y+9}" text-anchor="middle" font-family="MS" font-weight="400" font-size="26" fill="{c}" stroke="none">{i+1}</text>'
+    if house:
+        x,y=860,h-528
+        o+=f'<path d="M{x-80} {y} V{y-110} L{x} {y-180} L{x+80} {y-110} V{y} Z" fill="#fff" stroke-width="2.6"/><path d="M{x-96} {y-100} L{x} {y-196} L{x+96} {y-100}" stroke-width="2.6"/><rect x="{x-22}" y="{y-62}" width="44" height="62" stroke="{L}"/><rect x="{x-62}" y="{y-96}" width="30" height="30" stroke="{L}"/><rect x="{x+32}" y="{y-96}" width="30" height="30" stroke="{L}"/>'
+        o+=palm(x+130,y,120,-1)+palm(x-140,y,96)
+    return o
+def smoke_detector(cx,cy,r=200,beam=True):
+    # ceiling smoke detector seen from below at an angle: disc, vent rings, LED, test button
+    o=f'<path d="M{cx-r*1.5} {cy-r*.45} H{cx+r*1.5}" stroke="{L}" stroke-width="2"/>'
+    o+=f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r*.42}" fill="#fff" stroke-width="3"/><path d="M{cx-r} {cy} V{cy+r*.2} A{r} {r*.42} 0 0 0 {cx+r} {cy+r*.2} V{cy}" fill="#fff" stroke-width="3"/>'
+    for k in (.72,.48):
+        o+=f'<ellipse cx="{cx}" cy="{cy}" rx="{r*k}" ry="{r*.42*k}" stroke="{L}" stroke-dasharray="8 8"/>'
+    o+=f'<ellipse cx="{cx}" cy="{cy}" rx="{r*.2}" ry="{r*.09}" fill="{G}" stroke="none"/><circle cx="{cx+r*.62}" cy="{cy+r*.02}" r="6" fill="{G}" stroke="none"/>'
+    if beam:
+        for k in range(3):
+            rr=r*(.5+k*.3)
+            o+=f'<path d="M{cx-rr} {cy+r*.6+k*r*.22} Q{cx} {cy+r*.85+k*r*.3} {cx+rr} {cy+r*.6+k*r*.22}" stroke="{L}" stroke-width="2"/>'
+    return o
+def extinguisher(x,y,h=300):
+    # fire extinguisher standing on floor; x = centre, y = floor
+    w=h*.36
+    o=f'<rect x="{x-w/2}" y="{y-h*.78}" width="{w}" height="{h*.78}" rx="{w/2}" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<rect x="{x-w/2+10}" y="{y-h*.55}" width="{w-20}" height="{h*.22}" rx="6" fill="#F6EEDC" stroke="{L}"/>'
+    o+=f'<path d="M{x-10} {y-h*.78} V{y-h*.88} H{x+10} V{y-h*.78}" stroke-width="2.6"/><path d="M{x-28} {y-h*.9} H{x+34} L{x+46} {y-h*.97}" stroke-width="3"/>'
+    o+=f'<path d="M{x+10} {y-h*.86} C{x+w*1.1} {y-h*.86} {x+w*1.1} {y-h*.45} {x+w*.58} {y-h*.35}" stroke-width="3"/><path d="M{x+w*.58} {y-h*.35} l-14 8" stroke-width="5"/>'
+    o+=f'<circle cx="{x-14}" cy="{y-h*.86}" r="10" fill="#fff"/><path d="M{x-14} {y-h*.86} l5 -5" stroke-width="1.6"/>'
+    return o
+def safe_house(w=1000,h=640):
+    # cut-away house: living room + kitchen; smoke detector on ceiling, extinguisher by kitchen, first-aid box, dashed exit arrow to door
+    x0,x1,fl=90,w-90,h-60; top=200
+    o=f'<path d="M{x0} {fl} V{top} L{w/2} {top-150} L{x1} {top} V{fl}" fill="#fff" stroke-width="3"/><path d="M{x0-30} {top+14} L{w/2} {top-170} L{x1+30} {top+14}" stroke-width="3"/>'
+    o+=f'<path d="M{x0} {fl} H{x1}" stroke-width="3"/><path d="M{w/2+60} {top} V{fl}" stroke="{L}" stroke-width="2"/><path d="M{x0} {top} H{x1}" stroke="{L}"/>'
+    # door on left wall
+    o+=f'<rect x="{x0+30}" y="{fl-190}" width="96" height="190" fill="#FBF5E6"/><circle cx="{x0+112}" cy="{fl-95}" r="5" fill="{G}" stroke="none"/>'
+    # sofa + window living room
+    o+=f'<rect x="{x0+190}" y="{top+80}" width="150" height="110" stroke="{L}"/><path d="M{x0+265} {top+80} V{top+190} M{x0+190} {top+135} H{x0+340}" stroke="{L}"/>'
+    o+=f'<path d="M{x0+170} {fl} V{fl-70} Q{x0+170} {fl-100} {x0+200} {fl-100} H{x0+330} Q{x0+360} {fl-100} {x0+360} {fl-70} V{fl}" fill="#fff"/><path d="M{x0+170} {fl-50} H{x0+360}" stroke="{L}"/>'
+    # kitchen counter + hob + hood
+    kx=w/2+100
+    o+=f'<rect x="{kx}" y="{fl-120}" width="{x1-kx-30}" height="120" fill="#fff"/><path d="M{kx} {fl-120} H{x1-30}" stroke-width="3"/><circle cx="{kx+70}" cy="{fl-132}" r="10" stroke="{L}"/><circle cx="{kx+110}" cy="{fl-132}" r="10" stroke="{L}"/>'
+    o+=f'<path d="M{kx+40} {top+40} H{kx+140} L{kx+160} {top+110} H{kx+20} Z" fill="#fff"/><rect x="{kx+180}" y="{fl-100}" width="60" height="80" stroke="{L}"/>'
+    o+=extinguisher(w/2+30,fl,170)
+    # smoke detectors on ceiling (small)
+    for cx in (x0+120,kx+130):
+        o+=f'<ellipse cx="{cx}" cy="{top+12}" rx="34" ry="12" fill="#fff" stroke-width="2.4"/><circle cx="{cx}" cy="{top+12}" r="4" fill="{G}" stroke="none"/><path d="M{cx-22} {top+34} q22 10 44 0 M{cx-34} {top+50} q34 14 68 0" stroke="{L}"/>'
+    # first aid box on wall
+    fx=x0+400; o+=f'<rect x="{fx}" y="{top+70}" width="70" height="52" rx="8" fill="#fff"/>'+plus(fx+35,top+96,14,6,G,0,'none')
+    # dashed escape arrow toward door
+    o+=f'<path d="M{kx+60} {fl-170} C{w/2} {fl-230} {x0+300} {fl-170} {x0+150} {fl-120}" stroke="{G}" stroke-dasharray="10 10" stroke-width="2.6"/><path d="M{x0+170} {fl-138} L{x0+148} {fl-119} L{x0+176} {fl-110}" stroke-width="2.6"/>'
+    return o
+def coin_jar(cx,bottom,w=360,h=440,fill=.55):
+    # glass jar with lid, coins filling up to `fill`, a coin dropping in
+    x0=cx-w/2; top=bottom-h
+    o=f'<rect x="{cx-w*.38}" y="{top-46}" width="{w*.76}" height="46" rx="10" fill="#F6EEDC" stroke-width="2.6"/>'
+    o+=f'<path d="M{x0+30} {top} H{x0+w-30} Q{x0+w} {top} {x0+w} {top+40} V{bottom-30} Q{x0+w} {bottom} {x0+w-30} {bottom} H{x0+30} Q{x0} {bottom} {x0} {bottom-30} V{top+40} Q{x0} {top} {x0+30} {top} Z" fill="#fff" stroke-width="3"/>'
+    lvl=bottom-h*fill
+    for r in range(int((bottom-lvl)//34)):
+        y=bottom-24-r*34
+        for c in range(4):
+            xx=x0+50+c*(w-100)/3+(14 if r%2 else 0)
+            if xx<x0+w-40: o+=f'<ellipse cx="{xx:.0f}" cy="{y}" rx="40" ry="13" fill="#fff"/>'
+    o+=f'<path d="M{x0+24} {top+60} V{top+h*.42}" stroke="{L}" stroke-width="5"/>'
+    o+=f'<ellipse cx="{cx+20}" cy="{top-140}" rx="44" ry="44" fill="#fff" stroke-width="2.6"/><ellipse cx="{cx+20}" cy="{top-140}" rx="30" ry="30" stroke="{L}"/><path d="M{cx+20} {top-80} V{top-62} M{cx+6} {top-76} l14 14 l14 -14" stroke="{L}"/>'
+    return o
