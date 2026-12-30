@@ -2930,3 +2930,69 @@ def coin_jar(cx,bottom,w=360,h=440,fill=.55):
     o+=f'<path d="M{x0+24} {top+60} V{top+h*.42}" stroke="{L}" stroke-width="5"/>'
     o+=f'<ellipse cx="{cx+20}" cy="{top-140}" rx="44" ry="44" fill="#fff" stroke-width="2.6"/><ellipse cx="{cx+20}" cy="{top-140}" rx="30" ry="30" stroke="{L}"/><path d="M{cx+20} {top-80} V{top-62} M{cx+6} {top-76} l14 14 l14 -14" stroke="{L}"/>'
     return o
+
+# ---- added 30 Dec 2026 ----
+def balance_scale(cx,top,w=520,h=460,tilt=0,left='',right=''):
+    # balance scale: pillar + base + beam (tilt deg) + two hanging pans; left/right = callables f(px,py) returning svg drawn standing on the pan
+    import math
+    by=top+60; a=math.radians(tilt); hw=w/2
+    lx,ly=cx-hw*math.cos(a),by-hw*math.sin(a); rx,ry=cx+hw*math.cos(a),by+hw*math.sin(a)
+    o=f'<path d="M{cx} {top+20} V{top+h}"/><path d="M{cx-110} {top+h} H{cx+110} M{cx-70} {top+h} Q{cx} {top+h-40} {cx+70} {top+h}" stroke-width="2.4"/>'
+    o+=f'<circle cx="{cx}" cy="{top+14}" r="12" fill="#fff"/><path d="M{lx:.1f} {ly:.1f} L{rx:.1f} {ry:.1f}" stroke-width="3"/><circle cx="{cx}" cy="{by}" r="7" fill="{G}" stroke="none"/>'
+    for (px,py,c) in ((lx,ly,left),(rx,ry,right)):
+        pd=py+170
+        o+=f'<path d="M{px:.1f} {py:.1f} L{px-90:.1f} {pd:.1f} M{px:.1f} {py:.1f} L{px+90:.1f} {pd:.1f}" stroke="{L}" stroke-width="1.5"/>'
+        o+=f'<path d="M{px-110:.1f} {pd:.1f} Q{px:.1f} {pd+50:.1f} {px+110:.1f} {pd:.1f} Z" fill="#fff" stroke-width="2.4"/>'
+        if c: o+=c(px,pd+12)
+    return o
+def mini_house(x,y,s=1):
+    # small pitched-roof house, base centre (x,y)
+    return f'<path d="M{x-50*s} {y} V{y-60*s} L{x} {y-100*s} L{x+50*s} {y-60*s} V{y}" fill="#fff"/><path d="M{x-60*s} {y-52*s} L{x} {y-108*s} L{x+60*s} {y-52*s}"/><rect x="{x-12*s}" y="{y-36*s}" width="{24*s}" height="{36*s}" stroke="{L}"/>'
+def mini_key(x,y,s=1):
+    # key lying flat, base centre (x,y)
+    return f'<circle cx="{x-40*s}" cy="{y-22*s}" r="{20*s}" fill="#fff"/><circle cx="{x-40*s}" cy="{y-22*s}" r="{7*s}" stroke="{L}"/><path d="M{x-20*s} {y-22*s} H{x+55*s} M{x+40*s} {y-22*s} v{12*s} M{x+52*s} {y-22*s} v{16*s}"/>'
+def rent_scale_scene(w=1080,h=640):
+    # rental index: balanced scale (house vs key) in front of two mid-rise blocks + palms
+    b=h-40
+    o=DEFS+sun(w*0.5,b-360,230)+midrise(40,b,160,280,4)+midrise(w-200,b,160,240,4)+palm(320,b,130,1)+palm(w-330,b,120,-1)
+    o+=f'<path d="M20 {b} H{w-20}"/>'
+    o+=balance_scale(w/2,b-520,440,480,0,lambda x,y:mini_house(x,y,0.8),lambda x,y:mini_key(x,y,1.1))
+    return _svg(w,h,o)
+def drop(cx,cy,r=24,fill='#fff'):
+    # water drop, centre of the round part at (cx,cy)
+    return f'<path d="M{cx} {cy-r*2.1} C{cx+r*0.4} {cy-r*1.3} {cx+r} {cy-r*0.7} {cx+r} {cy} A{r} {r} 0 0 1 {cx-r} {cy} C{cx-r} {cy-r*0.7} {cx-r*0.4} {cy-r*1.3} {cx} {cy-r*2.1} Z" fill="{fill}"/>'
+def rain_cloud(cx,cy,w=420,rain=True,n=9,lh=60,seed=2):
+    # puffy line-art cloud with slanted rain dashes below
+    import random; R=random.Random(seed); s=w/420
+    o=f'<path d="M{cx-200*s} {cy+60*s} H{cx+200*s} A{60*s} {60*s} 0 0 0 {cx+170*s} {cy-40*s} A{90*s} {90*s} 0 0 0 {cx+20*s} {cy-90*s} A{110*s} {110*s} 0 0 0 {cx-150*s} {cy-30*s} A{60*s} {60*s} 0 0 0 {cx-200*s} {cy+60*s} Z" fill="#fff" stroke-width="2.6"/>'
+    o+=f'<path d="M{cx-60*s} {cy-30*s} A{60*s} {60*s} 0 0 1 {cx+40*s} {cy-50*s}" stroke="{L}" stroke-width="1.5"/>'
+    if rain:
+        for i in range(n):
+            x=cx-170*s+i*(340*s/(n-1))+R.uniform(-8,8); y=cy+90*s+R.uniform(0,40)
+            for k in range(2):
+                yy=y+k*(lh+30)
+                o+=f'<path d="M{x:.1f} {yy:.1f} l{-12*s:.1f} {lh*s:.1f}" stroke="{G if (i+k)%2 else L}" stroke-width="2"/>'
+    return o
+def rain_house_scene(w=1080,h=700):
+    # villa under a rain cloud, gutter downpipe, puddle rings, palm bending in wind
+    b=h-110
+    o=rain_cloud(w*0.56,150,460,True,10,50)
+    o+=villa(300,b,1.2)
+    o+=f'<path d="M{300+180*1.2+4} {b-90*1.2} V{b-6} q0 8 12 8" stroke-width="2.2"/>'
+    o+=f'<path d="M150 {b} q40 -150 10 -230 M160 {b-230} q-60 -10 -90 30 M160 {b-230} q-40 -40 -100 -40 M160 {b-230} q20 -50 70 -60 M160 {b-230} q50 -10 80 20"/>'
+    o+=f'<path d="M20 {b} H{w-20}"/>'
+    for (x,r) in ((620,40),(800,26),(240,22)): o+=f'<ellipse cx="{x}" cy="{b+30}" rx="{r*2}" ry="{r*0.4}" stroke="{L}" stroke-width="1.5"/><ellipse cx="{x}" cy="{b+30}" rx="{r}" ry="{r*0.2}" stroke="{L}" stroke-width="1.2"/>'
+    o+=f'<path d="M{w-220} {b-300} q60 -10 120 0 M{w-240} {b-260} q80 -12 150 0 M{w-200} {b-220} q50 -8 100 0" stroke="{L}" stroke-width="1.6"/>'
+    return _svg(w,h,o)
+def tape_measure(x,y,w=860,h=120,start=0,step=5,major=5):
+    # unrolled tape measure strip with case on the left; tick numbers in %
+    o=f'<rect x="{x-150}" y="{y-60}" width="190" height="190" rx="40" fill="#fff" stroke-width="2.6"/><circle cx="{x-55}" cy="{y+35}" r="40" stroke="{L}"/><circle cx="{x-55}" cy="{y+35}" r="10"/>'
+    o+=f'<rect x="{x+40}" y="{y}" width="{w}" height="{h}" fill="#FBF5E6" stroke-width="2.2"/><path d="M{x+40+w} {y-10} V{y+h+10}" stroke-width="4"/>'
+    n=int(w/18)
+    for i in range(n+1):
+        xx=x+40+i*18; L2=46 if i%major==0 else 22
+        o+=f'<path d="M{xx} {y} v{L2}" stroke="{G if i%major==0 else L}" stroke-width="{1.8 if i%major==0 else 1.2}"/>'
+        if i%major==0 and i>0: o+=f'<text x="{xx}" y="{y+86}" text-anchor="middle" font-family="MS" font-weight="400" font-size="24" fill="#B99A5B" stroke="none">{start+i//major*step}</text>'
+    return o
+def phone_frame(x,y,w=560,h=1040):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="60" fill="#fff" stroke-width="3"/><rect x="{x+18}" y="{y+18}" width="{w-36}" height="{h-36}" rx="44" stroke="{L}" stroke-width="1.4"/><rect x="{x+w/2-60}" y="{y+34}" width="120" height="26" rx="13" fill="{G}" stroke="none"/>'
