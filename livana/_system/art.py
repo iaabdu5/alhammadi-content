@@ -2996,3 +2996,84 @@ def tape_measure(x,y,w=860,h=120,start=0,step=5,major=5):
     return o
 def phone_frame(x,y,w=560,h=1040):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="60" fill="#fff" stroke-width="3"/><rect x="{x+18}" y="{y+18}" width="{w-36}" height="{h-36}" rx="44" stroke="{L}" stroke-width="1.4"/><rect x="{x+w/2-60}" y="{y+34}" width="120" height="26" rx="13" fill="{G}" stroke="none"/>'
+
+# ---- 31 Dec 2026 ----
+def build_tower(x,y,w=260,h=820,pct=0.5,floors=22,crane_on=True):
+    """Tower under construction (x,y = bottom-left). Lower pct built (windows, gold-tinted), upper part dashed scaffold outline + crane on top."""
+    fh=h/floors; nb=int(floors*pct); out=''
+    top_b=y-nb*fh
+    out+=f'<rect x="{x}" y="{top_b}" width="{w}" height="{nb*fh}" fill="#FBF6EC" stroke-width="2.4"/>'
+    for k in range(nb):
+        yy=y-(k+1)*fh
+        out+=f'<path d="M{x} {yy} H{x+w}" stroke="{L}" stroke-width="1.2"/>'
+        for c in range(4):
+            wx=x+16+c*(w-32)/4
+            out+=f'<rect x="{wx+4}" y="{yy+7}" width="{(w-32)/4-8}" height="{fh-14}" stroke="{L}" stroke-width="1.2"/>'
+    # scaffold: columns + dashed floors above
+    for c in range(5):
+        cx=x+c*w/4
+        out+=f'<path d="M{cx} {top_b} V{y-h}" stroke-dasharray="6 8" stroke-width="1.6"/>'
+    for k in range(nb,floors+1,2):
+        yy=y-k*fh
+        out+=f'<path d="M{x} {yy} H{x+w}" stroke="{L}" stroke-dasharray="4 8" stroke-width="1.2"/>'
+    out+=f'<path d="M{x} {top_b} H{x+w}" stroke-width="5"/>'
+    if crane_on:
+        mx=x+w*0.7; mt=y-h-170
+        out+=f'<path d="M{mx} {top_b} V{mt} M{mx+18} {top_b} V{mt}" stroke-width="2"/>'
+        for k in range(int((top_b-mt)/36)):
+            yy=top_b-k*36; out+=f'<path d="M{mx} {yy} L{mx+18} {yy-36}" stroke="{L}" stroke-width="1.2"/>'
+        out+=f'<path d="M{mx-200} {mt} H{mx+120} M{mx+9} {mt} L{mx+9} {mt-50} L{mx-200} {mt} M{mx+9} {mt-50} L{mx+120} {mt}" stroke-width="2"/>'
+        out+=f'<rect x="{mx+80}" y="{mt+2}" width="34" height="24" fill="{L}" stroke="none"/>'
+        out+=f'<path d="M{mx-150} {mt} V{mt+120}" stroke-width="1.4"/><rect x="{mx-170}" y="{mt+120}" width="40" height="30" fill="#fff"/>'
+    out+=f'<path d="M{x-60} {y} H{x+w+60}" stroke-width="2.4"/>'
+    return out
+
+def ledger(x,y,w=640,h=420,rows=7,stamp=True):
+    """Open register book (x,y top-left of the spread)."""
+    m=x+w/2
+    out=f'<path d="M{x} {y+20} Q{m-w*0.25} {y-10} {m} {y+20} Q{m+w*0.25} {y-10} {x+w} {y+20} V{y+h} Q{m+w*0.25} {y+h-30} {m} {y+h} Q{m-w*0.25} {y+h-30} {x} {y+h} Z" fill="#fff" stroke-width="2.6"/>'
+    out+=f'<path d="M{m} {y+20} V{y+h}" stroke-width="2"/>'
+    out+=f'<path d="M{x-14} {y+34} V{y+h+14} Q{m-w*0.25} {y+h-14} {m} {y+h+14} Q{m+w*0.25} {y+h-14} {x+w+14} {y+h+14} V{y+34}" stroke="{L}" stroke-width="1.6"/>'
+    for i in range(rows):
+        yy=y+70+i*(h-110)/rows
+        out+=f'<path d="M{x+34} {yy} H{m-26}" stroke="{L}" stroke-width="1.3"/><path d="M{m+26} {yy} H{x+w-34}" stroke="{L}" stroke-width="1.3"/>'
+        out+=f'<path d="M{x+34} {yy-12} h{40+(i*37)%90}" stroke-width="2"/>'
+    if stamp:
+        sx=x+w*0.76; sy=y+h*0.62
+        out+=f'<circle cx="{sx}" cy="{sy}" r="58" fill="#fff" stroke-width="3"/><circle cx="{sx}" cy="{sy}" r="46" stroke="{L}" stroke-width="1.4"/><path d="M{sx-20} {sy} l14 15 l28 -30" stroke-width="5"/>'
+    return out
+
+def gift_key(cx,cy,s=1):
+    """Big house key with a ribbon bow tied on the bow ring (cx,cy = centre of ring)."""
+    r=110*s
+    out=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke-width="4"/><circle cx="{cx}" cy="{cy}" r="{r*0.42}" stroke-width="2.5"/>'
+    # house cut-out inside ring
+    out+=f'<path d="M{cx-r*0.22} {cy+r*0.16} V{cy-r*0.04} L{cx} {cy-r*0.24} L{cx+r*0.22} {cy-r*0.04} V{cy+r*0.16} Z" stroke-width="2.4"/>'
+    sx=cx; sy=cy+r; L2=420*s
+    out+=f'<path d="M{sx-20*s} {sy} V{sy+L2} M{sx+20*s} {sy} V{sy+L2-40*s}" stroke-width="4"/>'
+    out+=f'<path d="M{sx+20*s} {sy+L2-170*s} h50 v30 h-24 v30 h34 v34 h-60 M{sx+20*s} {sy+L2-40*s} L{sx-20*s} {sy+L2}" stroke-width="4"/>'
+    out+=f'<path d="M{sx-20*s} {sy+L2} h40" stroke-width="4"/>'
+    # ribbon bow on top of ring
+    by=cy-r
+    out+=f'<path d="M{cx} {by} C{cx-60*s} {by-110*s} {cx-170*s} {by-40*s} {cx-110*s} {by+10*s} C{cx-70*s} {by+40*s} {cx-20*s} {by+10*s} {cx} {by} Z" fill="#F6EEDC" stroke-width="3"/>'
+    out+=f'<path d="M{cx} {by} C{cx+60*s} {by-110*s} {cx+170*s} {by-40*s} {cx+110*s} {by+10*s} C{cx+70*s} {by+40*s} {cx+20*s} {by+10*s} {cx} {by} Z" fill="#F6EEDC" stroke-width="3"/>'
+    out+=f'<path d="M{cx-6} {by+8} C{cx-50*s} {by+90*s} {cx-90*s} {by+150*s} {cx-130*s} {by+200*s} M{cx+6} {by+8} C{cx+60*s} {by+80*s} {cx+80*s} {by+150*s} {cx+140*s} {by+180*s}" stroke-width="3"/>'
+    out+=f'<circle cx="{cx}" cy="{by}" r="{16*s}" fill="{G}" stroke="none"/>'
+    return out
+
+def confetti(w,h,n=40,seed=7):
+    import random; R=random.Random(seed); out=''
+    for i in range(n):
+        x=R.uniform(30,w-30); y=R.uniform(20,h-20); k=R.random(); a=R.uniform(0,180)
+        if k<0.4: out+=f'<rect x="{x}" y="{y}" width="14" height="6" fill="{G if i%2 else L}" stroke="none" transform="rotate({a} {x} {y})"/>'
+        elif k<0.7: out+=f'<circle cx="{x}" cy="{y}" r="4" fill="{L}" stroke="none"/>'
+        else: out+=f'<path d="M{x} {y} q8 -10 16 0 t16 0" stroke-width="2" transform="rotate({a} {x} {y})"/>'
+    return out
+
+def countdown_flip(x,y,digits='2027',cw=170,ch=230,gap=22):
+    """Flip-clock cards showing digits (text added as HTML). Draws card frames + split line + hinges."""
+    out=''
+    for i,_ in enumerate(digits):
+        cx=x+i*(cw+gap)
+        out+=f'<rect x="{cx}" y="{y}" width="{cw}" height="{ch}" rx="16" fill="#fff" stroke-width="3"/><path d="M{cx} {y+ch/2} H{cx+cw}" stroke="{L}" stroke-width="2"/><rect x="{cx-5}" y="{y+ch/2-14}" width="10" height="28" rx="4" fill="{G}" stroke="none"/><rect x="{cx+cw-5}" y="{y+ch/2-14}" width="10" height="28" rx="4" fill="{G}" stroke="none"/>'
+    return out
