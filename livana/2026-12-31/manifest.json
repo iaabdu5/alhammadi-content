@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-31",
+ "account": "17841475505929053",
+ "slots": {
+  "09:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-1-goodmorning-clock.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-2-word-initial-register.jpg"
+   }
+  ],
+  "12:30": [
+   {
+    "type": "carousel",
+    "image_urls": [
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/post-a1.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/post-a2.jpg",
+     "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/post-a3.jpg"
+    ],
+    "caption": "شاري على الخريطة في أبوظبي؟ تقدر تاخذ تمويل قبل التسليم 🏗️🔑\n\nضمن إطار مركز أبوظبي العقاري للرهن على الوحدات قيد الإنشاء:\n1. تدفع 50% من سعر الوحدة للمطور\n2. البنك يموّل الأقساط الباقية ودفعة التسليم\n3. يتسجّل الرهن في السجل العقاري المبدئي لدى مركز أبوظبي العقاري\n\nقبل ما تقدّم اسأل: الوحدة مؤهلة؟ بنكك من البنوك المشاركة؟ دفعت فعلاً نص السعر؟ وكم بيكون القسط الشهري قبل التسليم وبعده؟\nأول تسجيل تم بين الدار وبنك أبوظبي التجاري في سبتمبر 2026.\n\nBought off-plan in Abu Dhabi? Under ADREC's off-plan mortgage framework, once you have paid 50% of an eligible unit's price, a participating bank can fund the remaining instalments and the handover payment, with the mortgage recorded in the Initial Real Estate Register. The first registration was completed by Aldar and ADCB in September 2026.\n\nالمصدر: مركز أبوظبي العقاري عبر Khaleej Times وGulf News (4 سبتمبر 2026) وThe National (13 سبتمبر 2026)\nSource: ADREC, via Khaleej Times & Gulf News (4 Sep 2026) and The National (13 Sep 2026). General guidance, not financial advice.\n\n#عقارات_أبوظبي #أبوظبي #على_الخريطة #تمويل_عقاري #AbuDhabiRealEstate #OffPlan #AbuDhabiMortgage #ADREC #LivanaRealEstate"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-3-teaser-offplan-mortgage.jpg"
+   }
+  ],
+  "16:30": [
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-4-didyouknow-1-jan.jpg"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-5-checklist-home-resolutions.jpg"
+   }
+  ],
+  "19:30": [
+   {
+    "type": "image",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/post-b1.jpg",
+    "caption": "كل عام وأنتم بخير 🤍✨\n\nشكراً لثقتكم فينا طول 2026، ونتمنى لكم سنة جديدة مليانة فرح واستقرار، وبيوت تجمعكم بأحبابكم.\nفريق ليفانا العقارية يتمنى لكم 2027 سعيدة 🔑\n\nHappy New Year from all of us at Livana Real Estate. Thank you for your trust in 2026, and wishing you a 2027 full of joy and new beginnings.\n\n#سنة_جديدة #كل_عام_وأنتم_بخير #أبوظبي #عقارات_أبوظبي #HappyNewYear #NewYear2027 #AbuDhabi #LivanaRealEstate"
+   },
+   {
+    "type": "story",
+    "image_url": "https://raw.githubusercontent.com/iaabdu5/alhammadi-content/3d5f1a3564805d39856ed28cf1734c31b1f9e229/livana/2026-12-31/story-6-teaser-new-year-2027.jpg"
+   }
+  ]
+ }
+}
