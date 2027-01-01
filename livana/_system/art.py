@@ -3077,3 +3077,98 @@ def countdown_flip(x,y,digits='2027',cw=170,ch=230,gap=22):
         cx=x+i*(cw+gap)
         out+=f'<rect x="{cx}" y="{y}" width="{cw}" height="{ch}" rx="16" fill="#fff" stroke-width="3"/><path d="M{cx} {y+ch/2} H{cx+cw}" stroke="{L}" stroke-width="2"/><rect x="{cx-5}" y="{y+ch/2-14}" width="10" height="28" rx="4" fill="{G}" stroke="none"/><rect x="{cx+cw-5}" y="{y+ch/2-14}" width="10" height="28" rx="4" fill="{G}" stroke="none"/>'
     return out
+
+# ---------- added 1 Jan 2027 ----------
+def prayer_mat(x,y,w=520,h=820):
+    """Prayer rug seen flat (x,y = top-left): fringe top/bottom, double border with diamond pattern, mihrab arch + hanging lamp inside."""
+    o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FBF6EA" stroke-width="2.6"/>'
+    o+=f'<rect x="{x+22}" y="{y+22}" width="{w-44}" height="{h-44}" stroke="{L}" stroke-width="1.6"/>'
+    o+=f'<rect x="{x+46}" y="{y+46}" width="{w-92}" height="{h-92}" fill="#fff" stroke-width="1.8"/>'
+    # diamond band between borders
+    n=int((w-44)/34)
+    for i in range(n):
+        cx=x+22+17+i*((w-44)/n); 
+        for cy in (y+34,y+h-34):
+            o+=f'<path d="M{cx} {cy-7} L{cx+7} {cy} L{cx} {cy+7} L{cx-7} {cy} Z" stroke="{L}" stroke-width="1.2"/>'
+    m=int((h-116)/34)
+    for i in range(m):
+        cy=y+58+17+i*((h-116)/m)
+        for cx in (x+34,x+w-34):
+            o+=f'<path d="M{cx} {cy-7} L{cx+7} {cy} L{cx} {cy+7} L{cx-7} {cy} Z" stroke="{L}" stroke-width="1.2"/>'
+    # fringe
+    for i in range(0,int(w/14)+1):
+        fx=x+i*(w/int(w/14))
+        o+=f'<path d="M{fx} {y} v-22 M{fx} {y+h} v22" stroke="{L}" stroke-width="1.3"/>'
+    # mihrab arch
+    ax,aw=x+100,w-200; ab=y+h-130; at=y+150
+    mid=ax+aw/2
+    o+=f'<path d="M{ax} {ab} V{at+aw*0.45} Q{ax} {at+aw*0.1} {mid} {at} Q{ax+aw} {at+aw*0.1} {ax+aw} {at+aw*0.45} V{ab} Z" stroke-width="2.2"/>'
+    o+=f'<path d="M{ax+24} {ab} V{at+aw*0.48} Q{ax+24} {at+aw*0.16} {mid} {at+30} Q{ax+aw-24} {at+aw*0.16} {ax+aw-24} {at+aw*0.48} V{ab}" stroke="{L}" stroke-width="1.4"/>'
+    # hanging lamp
+    ly=at+aw*0.42
+    o+=f'<path d="M{mid} {at+30} V{ly}" stroke="{L}" stroke-width="1.3"/><path d="M{mid-26} {ly} H{mid+26} L{mid+14} {ly+46} H{mid-14} Z" fill="#fff" stroke-width="2"/><path d="M{mid-10} {ly+46} Q{mid} {ly+62} {mid+10} {ly+46}"/>'
+    # base steps
+    o+=f'<path d="M{ax-20} {ab} H{ax+aw+20} M{ax-36} {ab+24} H{ax+aw+36}" stroke="{L}" stroke-width="1.6"/>'
+    return o
+
+def fork_road(cx,y,top,spread=300,w0=260,w1=70):
+    """Road from the bottom centre (cx,y) forking into two branches that end at height 'top', left/right of centre by 'spread'. Dashed centre lines."""
+    lx,rx=cx-spread,cx+spread; fy=y-(y-top)*0.42
+    o=f'<path d="M{cx-w0} {y} Q{cx-w0} {fy} {lx-w1} {top}" stroke-width="2.4"/>'
+    o+=f'<path d="M{cx+w0} {y} Q{cx+w0} {fy} {rx+w1} {top}" stroke-width="2.4"/>'
+    o+=f'<path d="M{lx+w1} {top} Q{cx-20} {fy-40} {cx} {fy} Q{cx+20} {fy-40} {rx-w1} {top}" stroke-width="2.4"/>'
+    o+=f'<path d="M{cx} {y} V{fy+40}" stroke="{L}" stroke-width="3" stroke-dasharray="26 22"/>'
+    o+=f'<path d="M{cx-w0/2} {y-30} Q{cx-w0/2} {fy} {lx} {top+8}" stroke="{L}" stroke-width="2" stroke-dasharray="16 16"/>'
+    o+=f'<path d="M{cx+w0/2} {y-30} Q{cx+w0/2} {fy} {rx} {top+8}" stroke="{L}" stroke-width="2" stroke-dasharray="16 16"/>'
+    return o
+
+def rent_buy_scene(w=1080,h=620,rent_label=True):
+    """Fork in the road: left branch leads to a mid-rise apartment block with a key (RENT), right branch to a villa with a house sign (BUY). Sun between."""
+    cx=w/2; top=h*0.40
+    o=sun(cx,top-40,70)
+    o+=midrise(cx-330-110,top+4,220,240,4)
+    o+=emirati_villa(cx+330-150,top+4,300,140)+palm(cx+330+190,top+4,110,-1)
+    o+=f'<path d="M40 {top+4} H{w-40}" stroke="{L}"/>'
+    o+=fork_road(cx,h,top+8,330,300,60)
+    o+=tree(cx-60,top+4,80,30)+tree(cx+70,top+4,60,24)
+    return o
+
+def dot_grid(x,y,n_fill=69,cols=10,rows=10,gap=44,r=13):
+    """10x10 dot grid; first n_fill dots (reading right-to-left, top-down) filled gold, the rest thin rings."""
+    o=''
+    for i in range(cols*rows):
+        rr,cc=divmod(i,cols)
+        px=x+(cols-1-cc)*gap; py=y+rr*gap
+        if i<n_fill: o+=f'<circle cx="{px}" cy="{py}" r="{r}" fill="#B99A5B" stroke="none"/>'
+        else: o+=f'<circle cx="{px}" cy="{py}" r="{r}" stroke="{L}" stroke-width="1.6"/>'
+    return o
+
+def yield_art(cx,cy,s=1):
+    """House sitting on a stack of coins with a circular arrow looping around it (rental yield)."""
+    o=coins(cx,cy,6,110*s)
+    o+=mini_house(cx,cy-96*s,1.5*s)
+    r=260*s
+    o+=f'<path d="M{cx+r*0.94} {cy-130*s-r*0.34} A{r} {r} 0 1 1 {cx+r*0.34} {cy-130*s-r*0.94}" stroke-width="2.2" stroke-dasharray="2 10"/>'
+    o+=f'<path d="M{cx+r*0.34} {cy-130*s-r*0.94} l-4 -26 M{cx+r*0.34} {cy-130*s-r*0.94} l-26 6" stroke-width="2.6"/>'
+    return o
+
+def stepping_stones(x0,y0,x1,y1,n=5,r=40):
+    """Curvy dashed path with n stepping-stone ellipses (returns svg); last stone filled."""
+    o=f'<path d="M{x0} {y0} C{x0+180} {y0+(y1-y0)*0.3} {x1-180} {y0+(y1-y0)*0.7} {x1} {y1}" stroke="{L}" stroke-width="1.6" stroke-dasharray="4 12"/>'
+    pts=[]
+    for k in range(n):
+        t=k/(n-1); mt=1-t
+        px=mt**3*x0+3*mt*mt*t*(x0+180)+3*mt*t*t*(x1-180)+t**3*x1
+        py=mt**3*y0+3*mt*mt*t*(y0+(y1-y0)*0.3)+3*mt*t*t*(y0+(y1-y0)*0.7)+t**3*y1
+        pts.append((px,py))
+        o+=f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="{r}" ry="{r*0.55}" fill="{"#B99A5B" if k==n-1 else "#fff"}" stroke-width="2.2"/>'
+    return o,pts
+
+def apt_villa_split(w=1080,h=520):
+    """Apartment tower (left) vs villa with garden (right), dashed divider with VS circle in the middle."""
+    cx=w/2; gy=h-40
+    o=balcony_tower(120,gy,200,7,56)+midrise(330,gy,140,220,3)
+    o+=villa(cx+70,gy,1.15)+palm(cx+440,gy,130,-1)+tree(cx+30,gy,80,30)
+    o+=f'<path d="M40 {gy} H{w-40}"/>'+grass(cx+150,gy,1)+grass(cx+300,gy,1)
+    o+=f'<path d="M{cx} 30 V{gy-10}" stroke="{L}" stroke-dasharray="6 10"/>'
+    return o
