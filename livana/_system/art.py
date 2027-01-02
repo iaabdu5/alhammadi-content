@@ -3172,3 +3172,92 @@ def apt_villa_split(w=1080,h=520):
     o+=f'<path d="M40 {gy} H{w-40}"/>'+grass(cx+150,gy,1)+grass(cx+300,gy,1)
     o+=f'<path d="M{cx} 30 V{gy-10}" stroke="{L}" stroke-dasharray="6 10"/>'
     return o
+
+# ---- added 2 Jan 2027 ----
+def telescope(x,y,s=1):
+    # brass telescope on a tripod, x,y = tripod foot centre; tube points up-right
+    return (f'<g transform="translate({x},{y}) scale({s})">'
+      f'<path d="M0 -260 L-120 0 M0 -260 L120 0 M0 -260 L14 0" stroke-width="3"/><path d="M-70 -105 H80" stroke="{L}"/>'
+      f'<circle cx="0" cy="-262" r="14" fill="#fff" stroke-width="3"/>'
+      f'<g transform="translate(0,-262) rotate(-28)"><rect x="-150" y="-26" width="190" height="52" rx="6" fill="#fff" stroke-width="3"/>'
+      f'<rect x="40" y="-34" width="170" height="68" rx="6" fill="#FDFBF6" stroke-width="3"/><rect x="210" y="-42" width="40" height="84" rx="8" fill="#fff" stroke-width="3"/>'
+      f'<rect x="-190" y="-14" width="40" height="28" rx="4" fill="#fff" stroke-width="2.6"/><path d="M-100 -26 V26 M90 -34 V34 M150 -34 V34" stroke="{L}"/></g></g>')
+
+def outlook_scene(w=1080,h=620):
+    # telescope on a terrace looking at the skyline, sun upper right, sea below
+    b=h-120
+    o=DEFS+sun(w*0.74,b-330,210)
+    o+=etihad(w*0.40,b,0.78)+aldarhq(w*0.72,b,62)+tower(w*0.80,b,60,260)+tower(w*0.87,b,46,200,1)+tower(w*0.93,b,40,150)
+    o+=water(b+18,w,3,16)
+    o+=f'<path d="M40 {b+4} H{w-40}" stroke-width="2.4"/>'
+    o+=f'<path d="M60 {h-20} H{w*0.36}" stroke-width="2.4"/>'+''.join(f'<path d="M{70+k*34} {h-20} V{h-96}" stroke="{L}"/>' for k in range(11))+f'<path d="M60 {h-96} H{w*0.36}" stroke-width="3"/>'
+    o+=telescope(w*0.18,h-100,0.95)
+    for dx in (0.55,0.62): o+=f'<path d="M{w*dx} {b-420} q10 -10 20 0 q10 -10 20 0" stroke="{L}"/>'
+    return o
+
+def sqm_tile(cx,cy,a=300,label1='1 m',label2='1 m'):
+    # isometric square floor tile with dimension lines on two edges (labels as svg text)
+    import math
+    c=math.cos(math.radians(30)); s=0.5
+    p=[(cx,cy-a*s),(cx+a*c,cy),(cx,cy+a*s),(cx-a*c,cy)]
+    d='M'+' L'.join(f'{x:.0f} {y:.0f}' for x,y in p)+' Z'
+    o=f'<path d="{d}" fill="#FDFBF6" stroke-width="3"/>'
+    # faint grid inside
+    for k in range(1,4):
+        t=k/4
+        o+=f'<path d="M{p[0][0]+(p[3][0]-p[0][0])*t:.0f} {p[0][1]+(p[3][1]-p[0][1])*t:.0f} L{p[1][0]+(p[2][0]-p[1][0])*t:.0f} {p[1][1]+(p[2][1]-p[1][1])*t:.0f}" stroke="{L}" stroke-width="1.2"/>'
+        o+=f'<path d="M{p[0][0]+(p[1][0]-p[0][0])*t:.0f} {p[0][1]+(p[1][1]-p[0][1])*t:.0f} L{p[3][0]+(p[2][0]-p[3][0])*t:.0f} {p[3][1]+(p[2][1]-p[3][1])*t:.0f}" stroke="{L}" stroke-width="1.2"/>'
+    # thickness
+    o+=f'<path d="M{p[3][0]:.0f} {p[3][1]:.0f} v16 L{p[2][0]:.0f} {p[2][1]+16:.0f} L{p[1][0]:.0f} {p[1][1]+16:.0f} V{p[1][1]:.0f}" stroke-width="2.4"/>'
+    off=44
+    # left-bottom edge dim
+    o+=f'<path d="M{p[3][0]-off*0.5:.0f} {p[3][1]+off:.0f} L{p[2][0]-off*0.5:.0f} {p[2][1]+off:.0f}" stroke-width="1.6"/>'
+    o+=f'<path d="M{p[3][0]-off*0.5-8:.0f} {p[3][1]+off-10:.0f} l16 20 M{p[2][0]-off*0.5-8:.0f} {p[2][1]+off-10:.0f} l16 20" stroke-width="1.6"/>'
+    o+=f'<path d="M{p[1][0]+off*0.5:.0f} {p[1][1]+off:.0f} L{p[2][0]+off*0.5:.0f} {p[2][1]+off:.0f}" stroke-width="1.6"/>'
+    o+=f'<path d="M{p[1][0]+off*0.5-8:.0f} {p[1][1]+off+10:.0f} l16 -20 M{p[2][0]+off*0.5-8:.0f} {p[2][1]+off+10:.0f} l16 -20" stroke-width="1.6"/>'
+    fx=(p[3][0]+p[2][0])/2-off; fy=(p[3][1]+p[2][1])/2+off+34
+    gx=(p[1][0]+p[2][0])/2+off; gy=(p[1][1]+p[2][1])/2+off+34
+    o+=f'<text x="{fx:.0f}" y="{fy:.0f}" text-anchor="middle" font-family="MS" font-weight="400" font-size="{a*0.11:.0f}" fill="{G}" stroke="none">{label1}</text>'
+    o+=f'<text x="{gx:.0f}" y="{gy:.0f}" text-anchor="middle" font-family="MS" font-weight="400" font-size="{a*0.11:.0f}" fill="{G}" stroke="none">{label2}</text>'
+    return o
+
+def diamond(cx,cy,r=200):
+    # cut gem: crown + pavilion facets
+    t=cy-r*0.55; g=cy-r*0.18; b=cy+r*0.9
+    x=[cx-r,cx-r*0.5,cx,cx+r*0.5,cx+r]
+    o=f'<path d="M{cx-r*0.62} {t} H{cx+r*0.62} L{cx+r} {g} L{cx} {b} L{cx-r} {g} Z" fill="#FDFBF6" stroke-width="3"/>'
+    o+=f'<path d="M{cx-r} {g} H{cx+r}" stroke-width="2.4"/>'
+    o+=f'<path d="M{cx-r*0.62} {t} L{cx-r*0.5} {g} L{cx-r*0.2} {t} L{cx} {g} L{cx+r*0.2} {t} L{cx+r*0.5} {g} L{cx+r*0.62} {t}" stroke="{L}" stroke-width="1.8"/>'
+    o+=f'<path d="M{cx-r*0.5} {g} L{cx} {b} L{cx+r*0.5} {g} M{cx} {g} L{cx} {b}" stroke="{L}" stroke-width="1.8"/>'
+    for dx,dy,rr in ((-r*1.2,-r*0.7,18),(r*1.15,-r*0.85,24),(r*1.25,r*0.3,12)):
+        o+=star4(cx+dx,cy+dy,rr)
+    return o
+
+def hanging_sign(x,y,w=760,h=520,drop=150):
+    # wall bracket with two chains holding a board; x,y = top-left of bracket
+    o=f'<path d="M{x-40} {y} H{x+w+40}" stroke-width="5"/><path d="M{x+w+40} {y-30} V{y+30}" stroke-width="5"/><path d="M{x+w+40} {y+20} L{x+w-60} {y}" stroke="{L}" stroke-width="2"/>'
+    for cx in (x+80,x+w-80):
+        for k in range(int(drop/26)):
+            o+=f'<ellipse cx="{cx}" cy="{y+14+k*26}" rx="{6 if k%2 else 9}" ry="13" stroke-width="2"/>'
+    by=y+drop
+    o+=f'<rect x="{x}" y="{by}" width="{w}" height="{h}" rx="14" fill="#fff" stroke-width="3"/><rect x="{x+20}" y="{by+20}" width="{w-40}" height="{h-40}" rx="8" stroke="{L}" stroke-width="1.4"/>'
+    for cx in (x+80,x+w-80): o+=f'<circle cx="{cx}" cy="{by}" r="9" fill="#fff" stroke-width="2.4"/>'
+    return o
+
+def donut_split(cx,cy,r=230,pct=81,sw=54):
+    # ring: solid gold arc for pct, hatched light remainder
+    import math
+    a0=-90; a1=-90+360*pct/100
+    def pt(a): return cx+r*math.cos(math.radians(a)), cy+r*math.sin(math.radians(a))
+    x0,y0=pt(a0); x1,y1=pt(a1)
+    large=1 if pct>50 else 0
+    o=f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="#EFE3C8" stroke-width="{sw}"/>'
+    o+=f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{L}" stroke-width="{sw-6}" stroke-dasharray="3 9"/>'
+    o+=f'<path d="M{x0:.1f} {y0:.1f} A{r} {r} 0 {large} 1 {x1:.1f} {y1:.1f}" stroke="{G}" stroke-width="{sw}" stroke-linecap="butt"/>'
+    o+=f'<circle cx="{cx}" cy="{cy}" r="{r+sw/2+14}" stroke="{L}" stroke-width="1.2"/><circle cx="{cx}" cy="{cy}" r="{r-sw/2-14}" stroke="{L}" stroke-width="1.2"/>'
+    return o
+
+def coffee_table(cx,y,w=640):
+    # low majlis tray table; y = top surface
+    return (f'<ellipse cx="{cx}" cy="{y}" rx="{w/2}" ry="{w*0.07}" fill="#fff" stroke-width="3"/><ellipse cx="{cx}" cy="{y}" rx="{w/2-24}" ry="{w*0.07-8}" stroke="{L}"/>'
+      f'<path d="M{cx-w*0.38} {y+w*0.05} L{cx-w*0.32} {y+w*0.22} M{cx+w*0.38} {y+w*0.05} L{cx+w*0.32} {y+w*0.22} M{cx} {y+w*0.07} V{y+w*0.24}" stroke-width="3"/>')
